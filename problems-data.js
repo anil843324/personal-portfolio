@@ -1,5 +1,5 @@
 /*
- * DSA question catalog
+ * Legacy DSA question catalog. The practice page now loads problems-data.json.
  * Add new questions here. The coding page reads this file automatically.
  * Fields: title, category, description, input, output, sampleInput, sampleOutput.
  */
