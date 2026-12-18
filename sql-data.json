@@ -1,0 +1,679 @@
+{
+  "source": "SQL Mastery for QA Engineers and SDETs - 2026 study edition",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Database, DBMS and RDBMS"
+    },
+    {
+      "number": 2,
+      "title": "MySQL installation and setup"
+    },
+    {
+      "number": 3,
+      "title": "Tables and data types"
+    },
+    {
+      "number": 4,
+      "title": "CREATE, INSERT, UPDATE and DELETE"
+    },
+    {
+      "number": 5,
+      "title": "SELECT and DISTINCT"
+    },
+    {
+      "number": 6,
+      "title": "WHERE and comparison operators"
+    },
+    {
+      "number": 7,
+      "title": "AND, OR and NOT"
+    },
+    {
+      "number": 8,
+      "title": "LIKE, IN, BETWEEN and NULL"
+    },
+    {
+      "number": 9,
+      "title": "ORDER BY, LIMIT and OFFSET"
+    },
+    {
+      "number": 10,
+      "title": "Aggregate functions"
+    },
+    {
+      "number": 11,
+      "title": "GROUP BY"
+    },
+    {
+      "number": 12,
+      "title": "HAVING"
+    },
+    {
+      "number": 13,
+      "title": "String, date and numeric functions"
+    },
+    {
+      "number": 14,
+      "title": "Primary keys, foreign keys and constraints"
+    },
+    {
+      "number": 15,
+      "title": "INNER JOIN"
+    },
+    {
+      "number": 16,
+      "title": "LEFT JOIN"
+    },
+    {
+      "number": 17,
+      "title": "RIGHT JOIN"
+    },
+    {
+      "number": 18,
+      "title": "FULL OUTER JOIN in MySQL"
+    },
+    {
+      "number": 19,
+      "title": "SELF JOIN and CROSS JOIN"
+    },
+    {
+      "number": 20,
+      "title": "Joining multiple tables"
+    },
+    {
+      "number": 21,
+      "title": "Subqueries"
+    },
+    {
+      "number": 22,
+      "title": "Correlated subqueries"
+    },
+    {
+      "number": 23,
+      "title": "UNION and UNION ALL"
+    },
+    {
+      "number": 24,
+      "title": "CASE WHEN"
+    },
+    {
+      "number": 25,
+      "title": "Common Table Expressions (CTEs)"
+    },
+    {
+      "number": 26,
+      "title": "Window functions"
+    },
+    {
+      "number": 27,
+      "title": "ROW_NUMBER, RANK and DENSE_RANK"
+    },
+    {
+      "number": 28,
+      "title": "Views, indexes and query performance"
+    },
+    {
+      "number": 29,
+      "title": "Transactions and ACID"
+    },
+    {
+      "number": 30,
+      "title": "Stored procedures and triggers"
+    },
+    {
+      "number": 31,
+      "title": "Database testing fundamentals"
+    },
+    {
+      "number": 32,
+      "title": "API response versus database validation"
+    },
+    {
+      "number": 33,
+      "title": "Data integrity and duplicate validation"
+    },
+    {
+      "number": 34,
+      "title": "Banking, loans and transaction testing"
+    },
+    {
+      "number": 35,
+      "title": "Database testing with Playwright and TypeScript"
+    },
+    {
+      "number": 36,
+      "title": "Real-world database testing scenarios"
+    },
+    {
+      "number": 37,
+      "title": "100 SQL interview questions"
+    },
+    {
+      "number": 38,
+      "title": "50 practical SQL coding problems"
+    },
+    {
+      "number": 39,
+      "title": "Scenario-based SDET interview questions"
+    },
+    {
+      "number": 40,
+      "title": "Mock SQL technical interviews"
+    }
+  ],
+  "modules": [
+    {
+      "number": "01",
+      "title": "Foundations",
+      "summary": "Understand tables, data types, safe changes and how a SELECT result is shaped.",
+      "chapterRange": "Chapters 1-6",
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "number": "02",
+      "title": "Query fluency",
+      "summary": "Filter, sort, handle NULL and summarise data with predictable result sets.",
+      "chapterRange": "Chapters 7-13",
+      "chapters": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "number": "03",
+      "title": "Relationships",
+      "summary": "Use keys and joins without accidentally losing rows or multiplying records.",
+      "chapterRange": "Chapters 14-20",
+      "chapters": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "number": "04",
+      "title": "Advanced SQL",
+      "summary": "Solve unfamiliar questions with subqueries, CTEs, windows and transaction reasoning.",
+      "chapterRange": "Chapters 21-30",
+      "chapters": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    },
+    {
+      "number": "05",
+      "title": "QA data validation",
+      "summary": "Compare API, UI and database data; find duplicates, missing records and broken business rules.",
+      "chapterRange": "Chapters 31-36",
+      "chapters": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "number": "06",
+      "title": "Interview readiness",
+      "summary": "Practise explanation, timed query construction and scenario-based trade-offs.",
+      "chapterRange": "Chapters 37-40",
+      "chapters": [
+        37,
+        38,
+        39,
+        40
+      ]
+    }
+  ],
+  "capstones": [
+    {
+      "number": "01",
+      "title": "Employee reporting",
+      "description": "Create payroll and salary-ranking reports, including empty departments and tied salary levels."
+    },
+    {
+      "number": "02",
+      "title": "Banking reconciliation",
+      "description": "Reconcile stored balances with ledger movement and summarise successful loan repayments."
+    },
+    {
+      "number": "03",
+      "title": "E-commerce reporting",
+      "description": "Produce daily revenue reporting and identify inventory that was never sold in a paid order."
+    },
+    {
+      "number": "04",
+      "title": "QA automation evidence",
+      "description": "Report API total mismatches, missing orders and repeated request keys with clear reasons."
+    }
+  ],
+  "practiceProblems": [
+    {
+      "id": 1,
+      "level": 1,
+      "topic": "SELECT and filters",
+      "title": "Find the employee with ID 4, including name and salary.",
+      "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
+      "solution": "SELECT emp_name,salary FROM employees WHERE emp_id=4;"
+    },
+    {
+      "id": 2,
+      "level": 1,
+      "topic": "SELECT and filters",
+      "title": "List customers in Delhi by ID.",
+      "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
+      "solution": "SELECT customer_id, customer_name\nFROM customers\nWHERE city='Delhi'\nORDER BY customer_id;"
+    },
+    {
+      "id": 3,
+      "level": 1,
+      "topic": "SELECT and filters",
+      "title": "Show loans with principal from 8000 to 15000.",
+      "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
+      "solution": "SELECT loan_id, principal\nFROM loans\nWHERE principal BETWEEN 8000 AND 15000\nORDER BY loan_id;"
+    },
+    {
+      "id": 4,
+      "level": 1,
+      "topic": "SELECT and filters",
+      "title": "List products priced below 500 with stock above zero.",
+      "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
+      "solution": "SELECT product_name,price FROM products WHERE price<500 AND stock>0 ORDER BY price;"
+    },
+    {
+      "id": 5,
+      "level": 1,
+      "topic": "SELECT and filters",
+      "title": "Get employees with names containing the letter e (case-insensitive).",
+      "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
+      "solution": "SELECT emp_name FROM employees WHERE LOWER(emp_name) LIKE '%e%' ORDER BY emp_id;"
+    },
+    {
+      "id": 6,
+      "level": 1,
+      "topic": "SELECT and filters",
+      "title": "Show employee IDs with no email or no department.",
+      "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
+      "solution": "SELECT emp_id\nFROM employees\nWHERE email IS NULL OR dept_id IS NULL\nORDER BY emp_id;"
+    },
+    {
+      "id": 7,
+      "level": 1,
+      "topic": "SELECT and filters",
+      "title": "Return the four highest-paid employees, using ID to break ties.",
+      "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
+      "solution": "SELECT emp_name,salary FROM employees ORDER BY salary DESC,emp_id LIMIT 4;"
+    },
+    {
+      "id": 8,
+      "level": 1,
+      "topic": "SELECT and filters",
+      "title": "Get the third page of customers, page size two.",
+      "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
+      "solution": "SELECT customer_id, customer_name\nFROM customers\nORDER BY customer_id\nLIMIT 2 OFFSET 4;"
+    },
+    {
+      "id": 9,
+      "level": 1,
+      "topic": "SELECT and filters",
+      "title": "Find distinct order statuses.",
+      "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
+      "solution": "SELECT DISTINCT status FROM orders ORDER BY status;"
+    },
+    {
+      "id": 10,
+      "level": 1,
+      "topic": "SELECT and filters",
+      "title": "Show annual salary of employees earning over 80000 per month.",
+      "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
+      "solution": "SELECT emp_name, salary*12 AS annual_salary\nFROM employees\nWHERE salary>80000\nORDER BY emp_id;"
+    },
+    {
+      "id": 11,
+      "level": 2,
+      "topic": "Aggregation",
+      "title": "Count customers with missing email.",
+      "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
+      "solution": "SELECT COUNT(*) AS missing FROM customers WHERE email IS NULL;"
+    },
+    {
+      "id": 12,
+      "level": 2,
+      "topic": "Aggregation",
+      "title": "Find total value of PAID orders.",
+      "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
+      "solution": "SELECT SUM(total) AS revenue FROM orders WHERE status='PAID';"
+    },
+    {
+      "id": 13,
+      "level": 2,
+      "topic": "Aggregation",
+      "title": "Find total inventory value at current price.",
+      "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
+      "solution": "SELECT SUM(price*stock) AS inventory_value FROM products;"
+    },
+    {
+      "id": 14,
+      "level": 2,
+      "topic": "Aggregation",
+      "title": "Count employees by department, including unassigned.",
+      "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
+      "solution": "SELECT dept_id,COUNT(*) AS n FROM employees GROUP BY dept_id ORDER BY dept_id;"
+    },
+    {
+      "id": 15,
+      "level": 2,
+      "topic": "Aggregation",
+      "title": "Find highest salary per assigned department.",
+      "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
+      "solution": "SELECT dept_id, MAX(salary) AS maximum\nFROM employees\nWHERE dept_id IS NOT NULL\nGROUP BY dept_id\nORDER BY dept_id;"
+    },
+    {
+      "id": 16,
+      "level": 2,
+      "topic": "Aggregation",
+      "title": "Find cities with two or more customers.",
+      "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
+      "solution": "SELECT city, COUNT(*) AS n\nFROM customers\nGROUP BY city\nHAVING COUNT(*)>=2\nORDER BY city;"
+    },
+    {
+      "id": 17,
+      "level": 2,
+      "topic": "Aggregation",
+      "title": "Find dates with paid order value above 500.",
+      "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
+      "solution": "SELECT order_date, SUM(total) AS revenue\nFROM orders\nWHERE status='PAID'\nGROUP BY order_date\nHAVING SUM(total)>500\nORDER BY order_date;"
+    },
+    {
+      "id": 18,
+      "level": 2,
+      "topic": "Aggregation",
+      "title": "Count distinct customers with approved loans.",
+      "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
+      "solution": "SELECT COUNT(DISTINCT customer_id) AS n FROM loans WHERE status='APPROVED';"
+    },
+    {
+      "id": 19,
+      "level": 2,
+      "topic": "Aggregation",
+      "title": "Return the average principal per loan status.",
+      "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
+      "solution": "SELECT status, ROUND(AVG(principal), 2) AS avg_principal\nFROM loans\nGROUP BY status\nORDER BY status;"
+    },
+    {
+      "id": 20,
+      "level": 2,
+      "topic": "Aggregation",
+      "title": "Find duplicate non-null business keys in employee_stage.",
+      "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
+      "solution": "SELECT email, COUNT(*) AS n\nFROM employee_stage\nWHERE email IS NOT NULL\nGROUP BY email\nHAVING COUNT(*)>1;"
+    },
+    {
+      "id": 21,
+      "level": 3,
+      "topic": "Joins",
+      "title": "Find all accounts with customer names and balances.",
+      "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
+      "solution": "SELECT a.account_id, c.customer_name, a.balance\nFROM accounts a\nJOIN customers c ON a.customer_id=c.customer_id\nORDER BY a.account_id;"
+    },
+    {
+      "id": 22,
+      "level": 3,
+      "topic": "Joins",
+      "title": "Show each department with its highest salary, including empty departments.",
+      "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
+      "solution": "SELECT d.dept_name, MAX(e.salary) AS maximum\nFROM departments d\nLEFT JOIN employees e ON d.dept_id=e.dept_id\nGROUP BY d.dept_id, d.dept_name\nORDER BY d.dept_id;"
+    },
+    {
+      "id": 23,
+      "level": 3,
+      "topic": "Joins",
+      "title": "Find customers without any accounts.",
+      "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
+      "solution": "SELECT c.customer_name\nFROM customers c\nLEFT JOIN accounts a ON c.customer_id=a.customer_id\nWHERE a.account_id IS NULL\nORDER BY c.customer_id;"
+    },
+    {
+      "id": 24,
+      "level": 3,
+      "topic": "Joins",
+      "title": "Find employees managed by Meera.",
+      "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
+      "solution": "SELECT e.emp_name\nFROM employees e\nJOIN employees m ON e.manager_id=m.emp_id\nWHERE m.emp_name='Meera'\nORDER BY e.emp_id;"
+    },
+    {
+      "id": 25,
+      "level": 3,
+      "topic": "Joins",
+      "title": "Get every customer and their total approved principal, including zero.",
+      "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
+      "solution": "SELECT c.customer_name, COALESCE(SUM(l.principal), 0) AS approved_total\nFROM customers c\nLEFT JOIN loans l ON c.customer_id=l.customer_id AND l.status='APPROVED'\nGROUP BY c.customer_id, c.customer_name\nORDER BY c.customer_id;"
+    },
+    {
+      "id": 26,
+      "level": 3,
+      "topic": "Joins",
+      "title": "Find every paid order line with customer, product and line value for order 701.",
+      "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
+      "solution": "SELECT c.customer_name, p.product_name, i.qty*i.unit_price AS line_value\nFROM orders o\nJOIN customers c ON o.customer_id=c.customer_id\nJOIN order_items i ON o.order_id=i.order_id\nJOIN products p ON i.product_id=p.product_id\nWHERE o.order_id=701 AND o.status='PAID'\nORDER BY p.product_id;"
+    },
+    {
+      "id": 27,
+      "level": 3,
+      "topic": "Joins",
+      "title": "Calculate units sold for each product on paid orders.",
+      "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
+      "solution": "SELECT p.product_name, SUM(i.qty) AS units\nFROM order_items i\nJOIN orders o ON i.order_id=o.order_id\nJOIN products p ON i.product_id=p.product_id\nWHERE o.status='PAID'\nGROUP BY p.product_id, p.product_name\nORDER BY p.product_id;"
+    },
+    {
+      "id": 28,
+      "level": 3,
+      "topic": "Joins",
+      "title": "Find loans with payments whose status is FAILED.",
+      "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
+      "solution": "SELECT DISTINCT l.loan_id\nFROM loans l\nJOIN payments p ON l.loan_id=p.loan_id\nWHERE p.status='FAILED'\nORDER BY l.loan_id;"
+    },
+    {
+      "id": 29,
+      "level": 3,
+      "topic": "Joins",
+      "title": "Find customers who placed orders but have no loans.",
+      "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
+      "solution": "SELECT c.customer_name\nFROM customers c\nWHERE EXISTS (SELECT 1\nFROM orders o\nWHERE o.customer_id=c.customer_id) AND NOT EXISTS (SELECT 1\nFROM loans l\nWHERE l.customer_id=c.customer_id)\nORDER BY c.customer_id;"
+    },
+    {
+      "id": 30,
+      "level": 3,
+      "topic": "Joins",
+      "title": "Find pairs of products in the same category.",
+      "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
+      "solution": "SELECT a.product_name AS p1, b.product_name AS p2\nFROM products a\nJOIN products b ON a.category=b.category AND a.product_id<b.product_id\nORDER BY a.product_id, b.product_id;"
+    },
+    {
+      "id": 31,
+      "level": 4,
+      "topic": "Advanced SQL",
+      "title": "Find all employees who earn more than Rahul.",
+      "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
+      "solution": "SELECT emp_name, salary\nFROM employees\nWHERE salary>(SELECT salary\nFROM employees\nWHERE emp_id=2)\nORDER BY salary DESC, emp_id;"
+    },
+    {
+      "id": 32,
+      "level": 4,
+      "topic": "Advanced SQL",
+      "title": "Find employees with the third-highest distinct salary without windows.",
+      "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
+      "solution": "SELECT emp_name, salary\nFROM employees\nWHERE salary=(SELECT DISTINCT salary\nFROM employees\nORDER BY salary DESC\nLIMIT 1 OFFSET 2)\nORDER BY emp_id;"
+    },
+    {
+      "id": 33,
+      "level": 4,
+      "topic": "Advanced SQL",
+      "title": "Find highest priced product in each category using a correlated subquery.",
+      "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
+      "solution": "SELECT p.product_name, p.price\nFROM products p\nWHERE p.price=(SELECT MAX(q.price)\nFROM products q\nWHERE q.category=p.category)\nORDER BY p.product_id;"
+    },
+    {
+      "id": 34,
+      "level": 4,
+      "topic": "Advanced SQL",
+      "title": "Find customers having loans but no successful loan repayment.",
+      "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
+      "solution": "SELECT c.customer_name\nFROM customers c\nWHERE EXISTS (SELECT 1\nFROM loans l\nWHERE l.customer_id=c.customer_id) AND NOT EXISTS (SELECT 1\nFROM loans l\nJOIN payments p ON l.loan_id=p.loan_id\nWHERE l.customer_id=c.customer_id AND p.status='SUCCESS')\nORDER BY c.customer_id;"
+    },
+    {
+      "id": 35,
+      "level": 4,
+      "topic": "Advanced SQL",
+      "title": "Use CASE to count success and failure repayment records.",
+      "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
+      "solution": "SELECT SUM(CASE WHEN status='SUCCESS' THEN 1 ELSE 0 END) AS successes, SUM(CASE WHEN\nstatus='FAILED' THEN 1 ELSE 0 END) AS failures\nFROM payments;"
+    },
+    {
+      "id": 36,
+      "level": 4,
+      "topic": "Advanced SQL",
+      "title": "Use a CTE to find customers whose total order value exceeds 1000 (all statuses).",
+      "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
+      "solution": "WITH t AS (SELECT customer_id, SUM(total) AS total\nFROM orders\nGROUP BY customer_id) SELECT customer_id, total\nFROM t\nWHERE total>1000\nORDER BY customer_id;"
+    },
+    {
+      "id": 37,
+      "level": 4,
+      "topic": "Advanced SQL",
+      "title": "Find top two distinct salary levels in each assigned department, including ties.",
+      "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
+      "solution": "WITH r AS (SELECT dept_id, emp_name, salary, DENSE_RANK() OVER(PARTITION BY dept_id\nORDER BY salary DESC) AS dr\nFROM employees\nWHERE dept_id IS NOT NULL) SELECT dept_id, emp_name, salary\nFROM r\nWHERE dr<=2\nORDER BY dept_id, salary DESC, emp_name;"
+    },
+    {
+      "id": 38,
+      "level": 4,
+      "topic": "Advanced SQL",
+      "title": "Calculate each employee salary difference from their department average (rounded).",
+      "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
+      "solution": "SELECT emp_name, ROUND(salary-AVG(salary) OVER(PARTITION BY dept_id), 2) AS difference\nFROM employees\nORDER BY emp_id;"
+    },
+    {
+      "id": 39,
+      "level": 4,
+      "topic": "Advanced SQL",
+      "title": "Get each customer's latest loan using applied date and ID.",
+      "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
+      "solution": "WITH r AS (SELECT customer_id, loan_id, ROW_NUMBER() OVER(PARTITION BY customer_id\nORDER BY applied_on DESC, loan_id DESC) AS rn\nFROM loans) SELECT customer_id, loan_id\nFROM r\nWHERE rn=1\nORDER BY customer_id;"
+    },
+    {
+      "id": 40,
+      "level": 4,
+      "topic": "Advanced SQL",
+      "title": "Calculate cumulative successful credits by transaction date and ID.",
+      "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
+      "solution": "SELECT txn_id, amount, SUM(amount) OVER(ORDER BY txn_date, txn_id ROWS BETWEEN UNBOUNDED\nPRECEDING AND CURRENT ROW) AS running_credit\nFROM ledger\nWHERE status='SUCCESS' AND txn_type='CREDIT'\nORDER BY txn_date, txn_id;"
+    },
+    {
+      "id": 41,
+      "level": 5,
+      "topic": "QA validation",
+      "title": "Identify all staged records that violate non-null email, positive salary or valid department.",
+      "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
+      "solution": "SELECT s.stage_id\nFROM employee_stage s\nLEFT JOIN departments d ON s.dept_id=d.dept_id\nWHERE s.email IS NULL OR s.salary IS NULL OR s.salary<=0 OR s.dept_id IS NULL OR\nd.dept_id IS NULL\nORDER BY s.stage_id;"
+    },
+    {
+      "id": 42,
+      "level": 5,
+      "topic": "QA validation",
+      "title": "Return API rows with mismatched or missing totals for matched orders (NULL-safe).",
+      "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
+      "solution": "SELECT a.event_id\nFROM api_audit a\nJOIN orders o ON a.order_id=o.order_id\nWHERE NOT(a.reported_total<=>o.total)\nORDER BY a.event_id;"
+    },
+    {
+      "id": 43,
+      "level": 5,
+      "topic": "QA validation",
+      "title": "Find successful API requests whose order is missing.",
+      "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
+      "solution": "SELECT a.event_id\nFROM api_audit a\nLEFT JOIN orders o ON a.order_id=o.order_id\nWHERE a.http_status BETWEEN 200 AND 299 AND o.order_id IS NULL\nORDER BY a.event_id;"
+    },
+    {
+      "id": 44,
+      "level": 5,
+      "topic": "QA validation",
+      "title": "Find orders with duplicate request audit events.",
+      "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
+      "solution": "SELECT order_id, COUNT(*) AS hits\nFROM api_audit\nWHERE order_id IS NOT NULL\nGROUP BY order_id\nHAVING COUNT(*)>1\nORDER BY order_id;"
+    },
+    {
+      "id": 45,
+      "level": 5,
+      "topic": "QA validation",
+      "title": "Find orders whose total differs from sum of line items, treating missing items as zero.",
+      "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
+      "solution": "SELECT o.order_id\nFROM orders o\nLEFT JOIN order_items i ON o.order_id=i.order_id\nGROUP BY o.order_id, o.total\nHAVING o.total<>COALESCE(SUM(i.qty*i.unit_price), 0);"
+    },
+    {
+      "id": 46,
+      "level": 5,
+      "topic": "QA validation",
+      "title": "Find paid orders with insufficient successful payment sum.",
+      "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
+      "solution": "WITH p AS (SELECT order_id, SUM(amount) AS paid\nFROM order_payments\nWHERE status='SUCCESS'\nGROUP BY order_id) SELECT o.order_id\nFROM orders o\nLEFT JOIN p ON o.order_id=p.order_id\nWHERE o.status='PAID' AND COALESCE(p.paid, 0)<o.total;"
+    },
+    {
+      "id": 47,
+      "level": 5,
+      "topic": "QA validation",
+      "title": "Find orders with successful refund exceeding their stored total.",
+      "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
+      "solution": "SELECT o.order_id\nFROM orders o\nJOIN refunds r ON o.order_id=r.order_id\nWHERE r.status='SUCCESS'\nGROUP BY o.order_id, o.total\nHAVING SUM(r.amount)>o.total;"
+    },
+    {
+      "id": 48,
+      "level": 5,
+      "topic": "QA validation",
+      "title": "Find accounts whose recorded balance violates the demo ledger equation.",
+      "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
+      "solution": "WITH n AS (SELECT account_id, SUM(CASE WHEN txn_type='CREDIT' THEN amount WHEN\ntxn_type='DEBIT' THEN -amount ELSE 0 END) AS movement\nFROM ledger\nWHERE status='SUCCESS'\nGROUP BY account_id) SELECT a.account_id\nFROM accounts a\nLEFT JOIN n ON a.account_id=n.account_id\nWHERE a.balance<>a.opening_balance+COALESCE(n.movement, 0);"
+    },
+    {
+      "id": 49,
+      "level": 5,
+      "topic": "QA validation",
+      "title": "Find closed accounts that have nonzero balances (review against actual close rules).",
+      "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
+      "solution": "SELECT account_id,balance FROM accounts WHERE status='CLOSED' AND balance<>0;"
+    },
+    {
+      "id": 50,
+      "level": 5,
+      "topic": "QA validation",
+      "title": "Produce a daily paid-order dashboard with count, total and average ticket.",
+      "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
+      "solution": "SELECT order_date, COUNT(*) AS n, SUM(total) AS total, ROUND(AVG(total), 2) AS avg_ticket\nFROM orders\nWHERE status='PAID'\nGROUP BY order_date\nORDER BY order_date;"
+    }
+  ]
+}

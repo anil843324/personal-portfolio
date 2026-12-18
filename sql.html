@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An original browser-based SQL practice workspace for QA engineers and SDETs.">
+  <title>Query Forge | SQL Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sql.css">
+  <link rel="stylesheet" href="sql-interactions.css">
+</head>
+<body data-mode="practice">
+  <a class="skip-link" href="#sqlEditor">Skip to SQL editor</a>
+  <header class="app-header">
+    <a class="brand" href="index.html" aria-label="Anil Kumar, home">anil<span>.</span></a><i class="header-divider" aria-hidden="true"></i><span class="header-title">SQL practice</span>
+    <nav class="mode-switcher" aria-label="Practice mode">
+      <button type="button" data-mode="learn" aria-pressed="false">Learn</button>
+      <button type="button" data-mode="practice" aria-pressed="true">Practice</button>
+      <button type="button" data-mode="mock" aria-pressed="false">Mock interview</button>
+    </nav>
+    <div class="header-links"><a href="compiler.html">DSA</a><a href="index.html">Portfolio</a></div>
+  </header>
+
+  <section class="control-bar" aria-label="SQL practice controls">
+    <div class="control-group"><label for="challengeSelect">Challenge</label><select id="challengeSelect" disabled></select></div>
+    <div class="control-group topic-control"><span>Topic</span><strong id="challengeTopic">Loading</strong></div>
+    <div class="control-group engine-control"><span>Engine</span><strong>SQLite browser lab</strong></div>
+    <button id="resetLab" class="utility-button" type="button">Reset data</button>
+  </section>
+
+  <section class="task-banner" aria-live="polite"><span>YOUR SQL TASK</span><p id="challengePrompt">Loading the SQL practice path...</p></section>
+
+  <section id="learningView" class="learning-view" hidden aria-labelledby="learningHeading">
+    <header class="learning-hero">
+      <div>
+        <span class="learning-eyebrow">SQL MASTERY PATH</span>
+        <h1 id="learningHeading">Learn the foundations.<br><em>Then make them useful.</em></h1>
+        <p>Follow the complete path from relational database basics to interview-ready QA validation. Every module comes from your SQL study guide and leads into hands-on practice.</p>
+        <div class="learning-actions"><button id="startLearningPractice" type="button">Start practising</button><span id="learningProgress">Preparing your progress...</span></div>
+      </div>
+      <aside class="learning-promise"><span>YOUR OUTCOME</span><strong>Write, test and explain SQL with confidence.</strong><p>40 lessons · 50 practical challenges · 4 capstone projects</p></aside>
+    </header>
+
+    <div class="learning-layout">
+      <section class="curriculum-panel" aria-labelledby="curriculumHeading">
+        <div class="learning-section-heading"><div><span>CURRICULUM</span><h2 id="curriculumHeading">Your guided SQL route</h2></div><p>Open a module, learn the concepts, then switch to Practice and prove them in the browser lab.</p></div>
+        <div id="learningModules" class="learning-modules"></div>
+      </section>
+      <aside class="learning-sidebar">
+        <section class="learning-checklist"><span>HOW TO LEARN</span><ol><li>Read one lesson and write down the result you expect.</li><li>Use the synthetic tables to test that expectation.</li><li>Check the answer only after your first attempt.</li><li>Explain your query before marking it complete.</li></ol></section>
+        <section class="learning-callout"><span>TIP</span><p>SQL becomes memorable when you predict the rows before you run the query.</p></section>
+      </aside>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <aside class="schema-sidebar" aria-label="Practice database">
+      <div class="sidebar-heading"><div><span>DATABASE</span><h1>sql_sdet_lab</h1></div><i title="Synthetic data ready"></i></div>
+      <p>Fictional data for safe QA and SDET practice.</p>
+      <div class="rail-label"><span>TABLES</span><span>14</span></div>
+      <div id="schemaExplorer" class="schema-explorer" aria-label="Database tables">
+        <details class="table-card" open><summary><span>employees</span><small>9 rows</small></summary><ul><li><b>emp_id</b><em>INTEGER · PK</em></li><li><b>emp_name</b><em>TEXT</em></li><li><b>dept_id</b><em>INTEGER · FK</em></li><li><b>manager_id</b><em>INTEGER · FK</em></li><li><b>salary</b><em>INTEGER</em></li><li><b>email</b><em>TEXT</em></li></ul><button type="button" data-table="employees">View sample rows →</button></details>
+        <details class="table-card"><summary><span>departments</span><small>5 rows</small></summary><ul><li><b>dept_id</b><em>INTEGER · PK</em></li><li><b>dept_name</b><em>TEXT</em></li></ul><button type="button" data-table="departments">View sample rows →</button></details>
+        <details class="table-card"><summary><span>customers</span><small>5 rows</small></summary><ul><li><b>customer_id</b><em>INTEGER · PK</em></li><li><b>customer_name</b><em>TEXT</em></li><li><b>city</b><em>TEXT</em></li><li><b>email</b><em>TEXT</em></li></ul><button type="button" data-table="customers">View sample rows →</button></details>
+        <details class="table-card"><summary><span>accounts</span><small>4 rows</small></summary><ul><li><b>account_id</b><em>INTEGER · PK</em></li><li><b>customer_id</b><em>INTEGER · FK</em></li><li><b>opening_balance</b><em>NUMERIC</em></li><li><b>balance</b><em>NUMERIC</em></li><li><b>status</b><em>TEXT</em></li></ul><button type="button" data-table="accounts">View sample rows →</button></details>
+        <details class="table-card"><summary><span>loans</span><small>5 rows</small></summary><ul><li><b>loan_id</b><em>INTEGER · PK</em></li><li><b>customer_id</b><em>INTEGER · FK</em></li><li><b>principal</b><em>NUMERIC</em></li><li><b>status</b><em>TEXT</em></li><li><b>applied_on</b><em>DATE</em></li></ul><button type="button" data-table="loans">View sample rows →</button></details>
+        <details class="table-card"><summary><span>payments</span><small>4 rows</small></summary><ul><li><b>payment_id</b><em>INTEGER · PK</em></li><li><b>loan_id</b><em>INTEGER · FK</em></li><li><b>amount</b><em>NUMERIC</em></li><li><b>paid_on</b><em>DATE</em></li><li><b>status</b><em>TEXT</em></li></ul><button type="button" data-table="payments">View sample rows →</button></details>
+        <details class="table-card"><summary><span>ledger</span><small>5 rows</small></summary><ul><li><b>txn_id</b><em>INTEGER · PK</em></li><li><b>account_id</b><em>INTEGER · FK</em></li><li><b>txn_type</b><em>TEXT</em></li><li><b>amount</b><em>NUMERIC</em></li><li><b>status</b><em>TEXT</em></li></ul><button type="button" data-table="ledger">View sample rows →</button></details>
+        <details class="table-card"><summary><span>products</span><small>5 rows</small></summary><ul><li><b>product_id</b><em>INTEGER · PK</em></li><li><b>product_name</b><em>TEXT</em></li><li><b>category</b><em>TEXT</em></li><li><b>price</b><em>NUMERIC</em></li><li><b>stock</b><em>INTEGER</em></li></ul><button type="button" data-table="products">View sample rows →</button></details>
+        <details class="table-card"><summary><span>orders</span><small>5 rows</small></summary><ul><li><b>order_id</b><em>INTEGER · PK</em></li><li><b>customer_id</b><em>INTEGER · FK</em></li><li><b>order_date</b><em>DATE</em></li><li><b>status</b><em>TEXT</em></li><li><b>total</b><em>NUMERIC</em></li></ul><button type="button" data-table="orders">View sample rows →</button></details>
+        <details class="table-card"><summary><span>order_items</span><small>7 rows</small></summary><ul><li><b>order_id</b><em>INTEGER · FK</em></li><li><b>product_id</b><em>INTEGER · FK</em></li><li><b>qty</b><em>INTEGER</em></li><li><b>unit_price</b><em>NUMERIC</em></li></ul><button type="button" data-table="order_items">View sample rows →</button></details>
+        <details class="table-card"><summary><span>order_payments</span><small>5 rows</small></summary><ul><li><b>receipt_id</b><em>INTEGER · PK</em></li><li><b>order_id</b><em>INTEGER · FK</em></li><li><b>amount</b><em>NUMERIC</em></li><li><b>status</b><em>TEXT</em></li></ul><button type="button" data-table="order_payments">View sample rows →</button></details>
+        <details class="table-card"><summary><span>refunds</span><small>1 row</small></summary><ul><li><b>refund_id</b><em>INTEGER · PK</em></li><li><b>order_id</b><em>INTEGER · FK</em></li><li><b>amount</b><em>NUMERIC</em></li><li><b>status</b><em>TEXT</em></li></ul><button type="button" data-table="refunds">View sample rows →</button></details>
+        <details class="table-card"><summary><span>api_audit</span><small>6 rows</small></summary><ul><li><b>event_id</b><em>INTEGER · PK</em></li><li><b>request_key</b><em>TEXT</em></li><li><b>order_id</b><em>INTEGER</em></li><li><b>http_status</b><em>INTEGER</em></li><li><b>reported_total</b><em>NUMERIC</em></li></ul><button type="button" data-table="api_audit">View sample rows →</button></details>
+        <details class="table-card"><summary><span>employee_stage</span><small>4 rows</small></summary><ul><li><b>stage_id</b><em>INTEGER · PK</em></li><li><b>email</b><em>TEXT</em></li><li><b>dept_id</b><em>INTEGER</em></li><li><b>salary</b><em>NUMERIC</em></li></ul><button type="button" data-table="employee_stage">View sample rows →</button></details>
+      </div>
+      <div class="schema-note"><span>START HERE</span><p>Use <code>employees</code> for fundamentals, then move to joins and QA validation tables.</p></div>
+      <div id="roadmapModules" hidden></div>
+    </aside>
+
+    <section class="studio-pane" aria-label="SQL editor and output">
+      <header class="editor-toolbar">
+        <div class="file-tab"><b>SQL</b><span>challenge.sql</span></div>
+        <div class="editor-actions">
+          <button id="runQuery" class="run-button" type="button" disabled>Run <kbd>Ctrl/Cmd Enter</kbd></button>
+          <button id="checkQuery" class="tool-button" type="button" disabled>Check</button>
+          <button id="showHint" class="tool-button" type="button">Hint</button>
+          <button id="showSolution" class="reference-button" type="button">Reference</button>
+        </div>
+      </header>
+      <div class="editor-wrap"><span>1</span><label class="sr-only" for="sqlEditor">SQL query</label><textarea id="sqlEditor" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="-- Write your SQL query here"></textarea></div>
+      <section class="output-pane" aria-labelledby="outputHeading">
+        <div class="output-heading"><span id="outputHeading">Query output</span><span>Run the query to view a result grid</span></div>
+        <div id="resultPanel" class="result-panel"><p class="empty-state">Your query result will appear here.</p></div>
+      </section>
+    </section>
+
+    <aside class="challenge-sidebar" aria-label="Challenge details">
+      <section class="challenge-card">
+        <div class="card-topline"><span id="challengeLevel">LEVEL</span><span>PDF challenge</span></div>
+        <h2 id="challengeTitle">Loading challenge...</h2>
+        <p id="modeMessage">Write the query yourself. Use the reference only after you can explain your approach.</p>
+        <button id="markComplete" class="complete-button" type="button" disabled>Mark complete</button>
+        <p id="progressText">0 of 50 challenges completed</p>
+      </section>
+
+      <section id="hintBox" class="assist-box" hidden></section>
+      <section id="solutionBox" class="reference-box" hidden>
+        <div class="panel-title"><span>REFERENCE QUERY</span><button id="copySolution" type="button">Copy</button></div>
+        <pre id="solutionQuery"></pre>
+      </section>
+
+      <section class="expected-panel">
+        <div class="panel-title"><span>EXPECTED OUTPUT</span><small>Reveal after an honest attempt</small></div>
+        <p>Use <strong>Reference</strong> to compare the SQL approach. Then run it in the editor and inspect the same synthetic result grid.</p>
+      </section>
+
+      <section class="lab-status">
+        <span>LAB STATUS</span>
+        <p id="labStatus" role="status">Preparing local SQL engine...</p>
+      </section>
+      <div id="capstoneList" hidden></div>
+    </aside>
+  </main>
+  <div id="tableModal" class="table-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tableModalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card">
+      <header><div><span>SAMPLE DATA</span><h2 id="tableModalTitle">Table rows</h2></div><button id="closeTableModal" type="button" aria-label="Close sample data">×</button></header>
+      <div id="tableModalBody" class="modal-body"></div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.16.0/sql-wasm.js" crossorigin="anonymous"></script>
+  <script src="sql.js"></script>
+</body>
+</html>
