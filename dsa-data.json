@@ -1,0 +1,3737 @@
+{
+  "easy": [
+    {
+      "title": "Capitalize the first letter of each word",
+      "category": "strings",
+      "description": "Capitalize every word in a sentence.",
+      "input": "A single line containing a sentence.",
+      "output": "The sentence with each word capitalized.",
+      "constraints": [
+        "Words contain English letters and are separated by single spaces; capitalize only the first letter of each word."
+      ],
+      "examples": [
+        {
+          "input": "hello world from dsa",
+          "output": "Hello World From Dsa"
+        },
+        {
+          "input": "hELLO world",
+          "output": "HELLO World"
+        }
+      ]
+    },
+    {
+      "title": "Check whether a number is a palindrome",
+      "category": "numbers",
+      "description": "Determine whether a number reads the same forwards and backwards.",
+      "input": "One integer N.",
+      "output": "true if N is a palindrome; otherwise false.",
+      "constraints": [
+        "Input is an integer; negative integers are not palindromes."
+      ],
+      "examples": [
+        {
+          "input": "121",
+          "output": "true"
+        },
+        {
+          "input": "-121",
+          "output": "false"
+        }
+      ]
+    },
+    {
+      "title": "Check whether a number is a perfect number",
+      "category": "numbers",
+      "description": "Check if a number equals the sum of its positive divisors excluding itself.",
+      "input": "One positive integer N.",
+      "output": "true or false.",
+      "constraints": [
+        "N is a positive integer no greater than 1000000."
+      ],
+      "examples": [
+        {
+          "input": "28",
+          "output": "true"
+        },
+        {
+          "input": "1",
+          "output": "false"
+        }
+      ]
+    },
+    {
+      "title": "Check whether a number is an Armstrong number",
+      "category": "numbers",
+      "description": "Check whether a number equals the sum of each digit raised to the number of digits.",
+      "input": "One non-negative integer N.",
+      "output": "true or false.",
+      "constraints": [
+        "N is a non-negative integer no greater than 1000000; 0 is an Armstrong number."
+      ],
+      "examples": [
+        {
+          "input": "153",
+          "output": "true"
+        },
+        {
+          "input": "0",
+          "output": "true"
+        }
+      ]
+    },
+    {
+      "title": "Check whether a number is even or odd",
+      "category": "numbers",
+      "description": "Identify whether the given integer is even or odd.",
+      "input": "One integer N.",
+      "output": "Even or Odd.",
+      "constraints": [
+        "N is an integer within JavaScript's safe integer range."
+      ],
+      "examples": [
+        {
+          "input": "17",
+          "output": "Odd"
+        },
+        {
+          "input": "-4",
+          "output": "Even"
+        }
+      ]
+    },
+    {
+      "title": "Check whether a number is prime",
+      "category": "numbers",
+      "description": "Determine whether a number has exactly two positive factors.",
+      "input": "One integer N.",
+      "output": "true or false.",
+      "constraints": [
+        "N is an integer between -1000000 and 1000000; numbers below 2 are not prime."
+      ],
+      "examples": [
+        {
+          "input": "29",
+          "output": "true"
+        },
+        {
+          "input": "1",
+          "output": "false"
+        }
+      ]
+    },
+    {
+      "title": "Check whether a string contains only digits",
+      "category": "strings",
+      "description": "Check whether every character in a string is a digit.",
+      "input": "A string S.",
+      "output": "true or false.",
+      "constraints": [
+        "Input is nonempty; only ASCII digits 0 through 9 count as digits."
+      ],
+      "examples": [
+        {
+          "input": "12345",
+          "output": "true"
+        },
+        {
+          "input": "12a",
+          "output": "false"
+        }
+      ]
+    },
+    {
+      "title": "Check whether a string is palindrome",
+      "category": "strings",
+      "description": "Determine whether a string is the same when reversed.",
+      "input": "A string S.",
+      "output": "true or false.",
+      "constraints": [
+        "Comparison is case-sensitive; input is a nonempty string of English letters."
+      ],
+      "examples": [
+        {
+          "input": "level",
+          "output": "true"
+        },
+        {
+          "input": "Level",
+          "output": "false"
+        }
+      ]
+    },
+    {
+      "title": "Check whether two strings are anagrams",
+      "category": "strings",
+      "description": "Determine whether two strings use the same characters with the same frequency.",
+      "input": "Two strings on separate lines.",
+      "output": "true or false.",
+      "constraints": [
+        "Comparison is case-sensitive; both lines contain lowercase English letters only."
+      ],
+      "examples": [
+        {
+          "input": "listen\nsilent",
+          "output": "true"
+        },
+        {
+          "input": "aab\nabb",
+          "output": "false"
+        }
+      ]
+    },
+    {
+      "title": "Count frequency of each character in a string",
+      "category": "strings",
+      "description": "Count how often each character occurs in a string.",
+      "input": "A string S.",
+      "output": "Print a compact JSON object of character counts.",
+      "constraints": [
+        "Input is a nonempty lowercase string; output keys follow first-appearance order."
+      ],
+      "examples": [
+        {
+          "input": "aab",
+          "output": "{\"a\":2,\"b\":1}"
+        },
+        {
+          "input": "zzz",
+          "output": "{\"z\":3}"
+        }
+      ]
+    },
+    {
+      "title": "Count occurrences of a substring in a string",
+      "category": "strings",
+      "description": "Count all non-overlapping occurrences of a substring.",
+      "input": "A string followed by its substring.",
+      "output": "The occurrence count.",
+      "constraints": [
+        "Input consists of two nonempty strings on separate lines; count non-overlapping matches."
+      ],
+      "examples": [
+        {
+          "input": "banana\nana",
+          "output": "1"
+        },
+        {
+          "input": "aaaa\naa",
+          "output": "2"
+        }
+      ]
+    },
+    {
+      "title": "Count the number of digits in a number",
+      "category": "numbers",
+      "description": "Count the digits in an integer.",
+      "input": "One integer N.",
+      "output": "The digit count.",
+      "constraints": [
+        "Ignore a leading minus sign; 0 has one digit. Input is a safe integer."
+      ],
+      "examples": [
+        {
+          "input": "2026",
+          "output": "4"
+        },
+        {
+          "input": "-100",
+          "output": "3"
+        }
+      ]
+    },
+    {
+      "title": "Count the number of words in a sentence",
+      "category": "strings",
+      "description": "Count words separated by spaces.",
+      "input": "One sentence.",
+      "output": "The number of words.",
+      "constraints": [
+        "Words are separated by one or more spaces; ignore leading and trailing spaces."
+      ],
+      "examples": [
+        {
+          "input": "Learn DSA every day",
+          "output": "4"
+        },
+        {
+          "input": "  one   two  ",
+          "output": "2"
+        }
+      ]
+    },
+    {
+      "title": "Count vowels and consonants in a string",
+      "category": "strings",
+      "description": "Count alphabetic vowels and consonants.",
+      "input": "A string S.",
+      "output": "Vowel and consonant counts.",
+      "constraints": [
+        "Count English letters only; comparison is case-insensitive; ignore other characters."
+      ],
+      "examples": [
+        {
+          "input": "hello",
+          "output": "vowels: 2, consonants: 3"
+        },
+        {
+          "input": "A!b",
+          "output": "vowels: 1, consonants: 1"
+        }
+      ]
+    },
+    {
+      "title": "Find duplicate characters in a string",
+      "category": "strings",
+      "description": "Find characters that occur more than once.",
+      "input": "A string S.",
+      "output": "The duplicate characters.",
+      "constraints": [
+        "Output each duplicate once, in first-appearance order, separated by comma and space; output none if no duplicates."
+      ],
+      "examples": [
+        {
+          "input": "programming",
+          "output": "r, g, m"
+        },
+        {
+          "input": "abcd",
+          "output": "none"
+        }
+      ]
+    },
+    {
+      "title": "Find the factorial of a number",
+      "category": "numbers",
+      "description": "Calculate N factorial.",
+      "input": "A non-negative integer N.",
+      "output": "N!.",
+      "constraints": [
+        "0 ≤ N ≤ 18; 0! equals 1."
+      ],
+      "examples": [
+        {
+          "input": "5",
+          "output": "120"
+        },
+        {
+          "input": "0",
+          "output": "1"
+        }
+      ]
+    },
+    {
+      "title": "Find the first non-repeated character in a string",
+      "category": "strings",
+      "description": "Return the first character occurring exactly once.",
+      "input": "A string S.",
+      "output": "The first non-repeated character or -1.",
+      "constraints": [
+        "Comparison is case-sensitive; return -1 if no character occurs exactly once."
+      ],
+      "examples": [
+        {
+          "input": "swiss",
+          "output": "w"
+        },
+        {
+          "input": "aabb",
+          "output": "-1"
+        }
+      ]
+    },
+    {
+      "title": "Find the largest and smallest number in an array",
+      "category": "arrays",
+      "description": "Find the minimum and maximum values in an array.",
+      "input": "Space-separated integers.",
+      "output": "Smallest and largest values.",
+      "constraints": [
+        "The first line contains at least one space-separated integer."
+      ],
+      "examples": [
+        {
+          "input": "4 9 1 7",
+          "output": "min: 1, max: 9"
+        },
+        {
+          "input": "7",
+          "output": "min: 7, max: 7"
+        }
+      ]
+    },
+    {
+      "title": "Find the largest digit in a number",
+      "category": "numbers",
+      "description": "Return the largest digit in a number.",
+      "input": "One non-negative integer N.",
+      "output": "The largest digit.",
+      "constraints": [
+        "N is a non-negative integer within JavaScript's safe integer range."
+      ],
+      "examples": [
+        {
+          "input": "58392",
+          "output": "9"
+        },
+        {
+          "input": "0",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "title": "Find the LCM of two numbers",
+      "category": "numbers",
+      "description": "Find the least common multiple of two integers.",
+      "input": "Two integers separated by a space.",
+      "output": "Their LCM.",
+      "constraints": [
+        "Both inputs are positive integers no greater than 1000000."
+      ],
+      "examples": [
+        {
+          "input": "12 18",
+          "output": "36"
+        },
+        {
+          "input": "1 7",
+          "output": "7"
+        }
+      ]
+    },
+    {
+      "title": "Find the longest word in a sentence",
+      "category": "strings",
+      "description": "Find the longest word in a sentence.",
+      "input": "One sentence.",
+      "output": "The longest word.",
+      "constraints": [
+        "Words are separated by spaces; return the first longest word if lengths tie."
+      ],
+      "examples": [
+        {
+          "input": "Code every single day",
+          "output": "single"
+        },
+        {
+          "input": "red big fox",
+          "output": "red"
+        }
+      ]
+    },
+    {
+      "title": "Generate the Fibonacci series up to N terms",
+      "category": "numbers",
+      "description": "Generate the first N Fibonacci numbers.",
+      "input": "One positive integer N.",
+      "output": "The Fibonacci sequence.",
+      "constraints": [
+        "1 ≤ N ≤ 79; start the sequence with 0 and 1."
+      ],
+      "examples": [
+        {
+          "input": "6",
+          "output": "0 1 1 2 3 5"
+        },
+        {
+          "input": "1",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "title": "Implement linear search on an array",
+      "category": "arrays",
+      "description": "Find the first index of a target in an array.",
+      "input": "Array on first line; target on second line.",
+      "output": "Index or -1.",
+      "constraints": [
+        "The first line contains space-separated integers; use zero-based indexing; return -1 if absent."
+      ],
+      "examples": [
+        {
+          "input": "4 8 2 9\n2",
+          "output": "2"
+        },
+        {
+          "input": "3 4 5\n8",
+          "output": "-1"
+        }
+      ]
+    },
+    {
+      "title": "Print all prime numbers between 1 and N",
+      "category": "numbers",
+      "description": "List every prime number from 1 through N.",
+      "input": "One integer N.",
+      "output": "Space-separated primes.",
+      "constraints": [
+        "1 ≤ N ≤ 100000; print primes in ascending order separated by a single space."
+      ],
+      "examples": [
+        {
+          "input": "10",
+          "output": "2 3 5 7"
+        },
+        {
+          "input": "1",
+          "output": ""
+        }
+      ]
+    },
+    {
+      "title": "Remove all spaces from a string",
+      "category": "strings",
+      "description": "Remove every space from a string.",
+      "input": "A string S.",
+      "output": "The string without spaces.",
+      "constraints": [
+        "Remove space characters only; leave other characters unchanged."
+      ],
+      "examples": [
+        {
+          "input": "a b c",
+          "output": "abc"
+        },
+        {
+          "input": "a  b",
+          "output": "ab"
+        }
+      ]
+    },
+    {
+      "title": "Remove duplicate characters from a string",
+      "category": "strings",
+      "description": "Keep only the first occurrence of each character.",
+      "input": "A string S.",
+      "output": "The de-duplicated string.",
+      "constraints": [
+        "Comparison is case-sensitive; preserve the order of first appearances."
+      ],
+      "examples": [
+        {
+          "input": "programming",
+          "output": "progamin"
+        },
+        {
+          "input": "aaaa",
+          "output": "a"
+        }
+      ]
+    },
+    {
+      "title": "Remove duplicates from a list using set",
+      "category": "arrays",
+      "description": "Remove repeated values while preserving first occurrence order.",
+      "input": "Space-separated values.",
+      "output": "Unique values.",
+      "constraints": [
+        "Values are separated by single spaces; preserve first-appearance order."
+      ],
+      "examples": [
+        {
+          "input": "1 2 2 3 1",
+          "output": "1 2 3"
+        },
+        {
+          "input": "x x y",
+          "output": "x y"
+        }
+      ]
+    },
+    {
+      "title": "Remove duplicates from an array using Set",
+      "category": "arrays",
+      "description": "Use Set to make an array of unique values.",
+      "input": "Space-separated integers.",
+      "output": "Unique values.",
+      "constraints": [
+        "Values are space-separated integers; preserve first-appearance order."
+      ],
+      "examples": [
+        {
+          "input": "4 4 2 1 2",
+          "output": "4 2 1"
+        },
+        {
+          "input": "2 2 2",
+          "output": "2"
+        }
+      ]
+    },
+    {
+      "title": "Reverse a number",
+      "category": "numbers",
+      "description": "Reverse the digits of an integer.",
+      "input": "One integer N.",
+      "output": "The reversed number.",
+      "constraints": [
+        "Input is a safe integer; preserve its sign and omit leading zeros in the reversed result."
+      ],
+      "examples": [
+        {
+          "input": "12340",
+          "output": "4321"
+        },
+        {
+          "input": "-120",
+          "output": "-21"
+        }
+      ]
+    },
+    {
+      "title": "Reverse a string in JavaScript without using built-in reverse()",
+      "category": "strings",
+      "description": "Reverse a string using a loop rather than Array.reverse().",
+      "input": "A string S.",
+      "output": "The reversed string.",
+      "constraints": [
+        "Input contains lowercase English letters only; do not use Array.reverse()."
+      ],
+      "examples": [
+        {
+          "input": "coding",
+          "output": "gnidoc"
+        },
+        {
+          "input": "abc",
+          "output": "cba"
+        }
+      ]
+    },
+    {
+      "title": "Reverse a string using recursion",
+      "category": "strings",
+      "description": "Reverse a string using a recursive function.",
+      "input": "A string S.",
+      "output": "The reversed string.",
+      "constraints": [
+        "Input contains lowercase English letters only; solve using recursion."
+      ],
+      "examples": [
+        {
+          "input": "python",
+          "output": "nohtyp"
+        },
+        {
+          "input": "a",
+          "output": "a"
+        }
+      ]
+    },
+    {
+      "title": "Reverse each word in a sentence",
+      "category": "strings",
+      "description": "Reverse characters in every word while keeping word order.",
+      "input": "One sentence.",
+      "output": "Sentence with each word reversed.",
+      "constraints": [
+        "Words contain lowercase English letters and are separated by single spaces."
+      ],
+      "examples": [
+        {
+          "input": "code daily",
+          "output": "edoc yliad"
+        },
+        {
+          "input": "a bc",
+          "output": "a cb"
+        }
+      ]
+    },
+    {
+      "title": "Sum of all elements of an array",
+      "category": "arrays",
+      "description": "Calculate the sum of all array elements.",
+      "input": "Space-separated integers.",
+      "output": "The sum.",
+      "constraints": [
+        "The input contains one or more space-separated integers and their sum is a safe integer."
+      ],
+      "examples": [
+        {
+          "input": "2 4 6 8",
+          "output": "20"
+        },
+        {
+          "input": "0 0",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "title": "Sum of digits of a number",
+      "category": "numbers",
+      "description": "Calculate the sum of an integer’s digits.",
+      "input": "One non-negative integer N.",
+      "output": "The digit sum.",
+      "constraints": [
+        "N is a non-negative safe integer; the digit sum of 0 is 0."
+      ],
+      "examples": [
+        {
+          "input": "482",
+          "output": "14"
+        },
+        {
+          "input": "0",
+          "output": "0"
+        }
+      ]
+    },
+    {
+      "title": "Swap two numbers without using a third variable",
+      "category": "numbers",
+      "description": "Swap two values without declaring an additional variable.",
+      "input": "Two integers separated by a space.",
+      "output": "The swapped values.",
+      "constraints": [
+        "Both inputs are safe integers; print the two values separated by a space."
+      ],
+      "examples": [
+        {
+          "input": "3 7",
+          "output": "7 3"
+        },
+        {
+          "input": "-1 0",
+          "output": "0 -1"
+        }
+      ]
+    },
+    {
+      "title": "Sum one or two numbers with a class method",
+      "category": "numbers",
+      "description": "Create a class with a method that returns the sum of one or two numbers.",
+      "input": "One or two space-separated numbers.",
+      "output": "Print their sum.",
+      "constraints": [
+        "Accept one or two space-separated numbers and return their sum; use one class method for both cases."
+      ],
+      "examples": [
+        {
+          "input": "3 7",
+          "output": "10"
+        },
+        {
+          "input": "7",
+          "output": "7"
+        }
+      ]
+    },
+    {
+      "title": "Reverse a string",
+      "category": "strings",
+      "description": "Return the characters in reverse order (ASCII input).",
+      "input": "Function arguments, illustrated by: [\"hello\"]",
+      "output": "Return the result described in the problem statement. Example output: \"olleh\"",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 01.",
+        "Suggested pattern: Two pointers.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"hello\"]",
+          "output": "\"olleh\""
+        }
+      ]
+    },
+    {
+      "title": "Reverse each word",
+      "category": "strings",
+      "description": "Reverse letters in every word while preserving spaces exactly.",
+      "input": "Function arguments, illustrated by: [\"hi bob\"]",
+      "output": "Return the result described in the problem statement. Example output: \"ih bob\"",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 02.",
+        "Suggested pattern: String traversal.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"hi bob\"]",
+          "output": "\"ih bob\""
+        }
+      ]
+    },
+    {
+      "title": "Valid palindrome",
+      "category": "strings",
+      "description": "Check whether an ASCII string reads identically backward, ignoring punctuation and case.",
+      "input": "Function arguments, illustrated by: [\"A,b,a\"]",
+      "output": "Return the result described in the problem statement. Example output: true",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 04.",
+        "Suggested pattern: Two pointers.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"A,b,a\"]",
+          "output": "true"
+        }
+      ]
+    },
+    {
+      "title": "Valid anagram",
+      "category": "strings",
+      "description": "Check whether two case-sensitive ASCII strings have identical character counts.",
+      "input": "Function arguments, illustrated by: [\"eat\", \"tea\"]",
+      "output": "Return the result described in the problem statement. Example output: true",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 05.",
+        "Suggested pattern: Frequency map.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"eat\", \"tea\"]",
+          "output": "true"
+        }
+      ]
+    },
+    {
+      "title": "Character frequency",
+      "category": "strings",
+      "description": "Return an object containing counts for every character.",
+      "input": "Function arguments, illustrated by: [\"aba\"]",
+      "output": "Return the result described in the problem statement. Example output: {\"a\": 2, \"b\": 1}",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 06.",
+        "Suggested pattern: HashMap.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"aba\"]",
+          "output": "{\"a\": 2, \"b\": 1}"
+        }
+      ]
+    },
+    {
+      "title": "Duplicate characters",
+      "category": "strings",
+      "description": "Return characters occurring more than once, in first-appearance order.",
+      "input": "Function arguments, illustrated by: [\"banana\"]",
+      "output": "Return the result described in the problem statement. Example output: [\"a\", \"n\"]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 07.",
+        "Suggested pattern: HashMap.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"banana\"]",
+          "output": "[\"a\", \"n\"]"
+        }
+      ]
+    },
+    {
+      "title": "First unique character",
+      "category": "strings",
+      "description": "Return the first character whose count is one, or null.",
+      "input": "Function arguments, illustrated by: [\"swiss\"]",
+      "output": "Return the result described in the problem statement. Example output: \"w\"",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 08.",
+        "Suggested pattern: HashMap.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"swiss\"]",
+          "output": "\"w\""
+        }
+      ]
+    },
+    {
+      "title": "First repeating character",
+      "category": "strings",
+      "description": "Return the first character encountered for a second time, or null.",
+      "input": "Function arguments, illustrated by: [\"abcbad\"]",
+      "output": "Return the result described in the problem statement. Example output: \"b\"",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 09.",
+        "Suggested pattern: Set.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"abcbad\"]",
+          "output": "\"b\""
+        }
+      ]
+    },
+    {
+      "title": "Remove duplicate characters",
+      "category": "strings",
+      "description": "Keep the first occurrence of each character in order.",
+      "input": "Function arguments, illustrated by: [\"banana\"]",
+      "output": "Return the result described in the problem statement. Example output: \"ban\"",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 10.",
+        "Suggested pattern: Set.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"banana\"]",
+          "output": "\"ban\""
+        }
+      ]
+    },
+    {
+      "title": "Vowels and consonants",
+      "category": "strings",
+      "description": "Count English vowels and consonants; ignore nonletters.",
+      "input": "Function arguments, illustrated by: [\"QA 1!\"]",
+      "output": "Return the result described in the problem statement. Example output: {\"vowels\": 1, \"consonants\": 1}",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 11.",
+        "Suggested pattern: Scan.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"QA 1!\"]",
+          "output": "{\"vowels\": 1, \"consonants\": 1}"
+        }
+      ]
+    },
+    {
+      "title": "Capitalize each word",
+      "category": "strings",
+      "description": "Uppercase the first ASCII letter of each word, preserving all other characters and spaces.",
+      "input": "Function arguments, illustrated by: [\"hello world\"]",
+      "output": "Return the result described in the problem statement. Example output: \"Hello World\"",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 12.",
+        "Suggested pattern: String transformation.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"hello world\"]",
+          "output": "\"Hello World\""
+        }
+      ]
+    },
+    {
+      "title": "Longest word",
+      "category": "strings",
+      "description": "Return the longest whitespace-separated word; ties favor the first.",
+      "input": "Function arguments, illustrated by: [\"QA automation tests\"]",
+      "output": "Return the result described in the problem statement. Example output: \"automation\"",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 13.",
+        "Suggested pattern: Scan.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"QA automation tests\"]",
+          "output": "\"automation\""
+        }
+      ]
+    },
+    {
+      "title": "Most frequent character",
+      "category": "strings",
+      "description": "Return the most frequent character; ties favor first appearance; empty input returns null.",
+      "input": "Function arguments, illustrated by: [\"bbaa\"]",
+      "output": "Return the result described in the problem statement. Example output: \"b\"",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 14.",
+        "Suggested pattern: HashMap.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"bbaa\"]",
+          "output": "\"b\""
+        }
+      ]
+    },
+    {
+      "title": "Substring occurrences",
+      "category": "strings",
+      "description": "Count overlapping occurrences of a nonempty pattern; an empty pattern returns zero.",
+      "input": "Function arguments, illustrated by: [\"aaaa\", \"aa\"]",
+      "output": "Return the result described in the problem statement. Example output: 3",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 15.",
+        "Suggested pattern: Nested scan.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"aaaa\", \"aa\"]",
+          "output": "3"
+        }
+      ]
+    },
+    {
+      "title": "Longest common prefix",
+      "category": "strings",
+      "description": "Return the longest shared starting substring of all words.",
+      "input": "Function arguments, illustrated by: [[\"flower\", \"flow\", \"flight\"]]",
+      "output": "Return the result described in the problem statement. Example output: \"fl\"",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 20.",
+        "Suggested pattern: Prefix scan.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[\"flower\", \"flow\", \"flight\"]]",
+          "output": "\"fl\""
+        }
+      ]
+    },
+    {
+      "title": "Minimum and maximum",
+      "category": "arrays",
+      "description": "Return min and max for a nonempty numeric array, or null for empty input.",
+      "input": "Function arguments, illustrated by: [[3, -1, 5]]",
+      "output": "Return the result described in the problem statement. Example output: {\"min\": -1, \"max\": 5}",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 21.",
+        "Suggested pattern: Linear scan.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[3, -1, 5]]",
+          "output": "{\"min\": -1, \"max\": 5}"
+        }
+      ]
+    },
+    {
+      "title": "Second largest distinct",
+      "category": "arrays",
+      "description": "Return the second-largest distinct number, or null if fewer than two distinct values.",
+      "input": "Function arguments, illustrated by: [[5, 5, 2, 4]]",
+      "output": "Return the result described in the problem statement. Example output: 4",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 22.",
+        "Suggested pattern: Linear scan.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[5, 5, 2, 4]]",
+          "output": "4"
+        }
+      ]
+    },
+    {
+      "title": "Third largest distinct",
+      "category": "arrays",
+      "description": "Return the third-largest distinct number, or null.",
+      "input": "Function arguments, illustrated by: [[2, 4, 4, 1, 3]]",
+      "output": "Return the result described in the problem statement. Example output: 2",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 23.",
+        "Suggested pattern: Bounded tracking.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[2, 4, 4, 1, 3]]",
+          "output": "2"
+        }
+      ]
+    },
+    {
+      "title": "Reverse an array",
+      "category": "arrays",
+      "description": "Return a reversed copy of an array without changing the original.",
+      "input": "Function arguments, illustrated by: [[1, 2, 3, 4]]",
+      "output": "Return the result described in the problem statement. Example output: [4, 3, 2, 1]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 24.",
+        "Suggested pattern: Two pointers.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[1, 2, 3, 4]]",
+          "output": "[4, 3, 2, 1]"
+        }
+      ]
+    },
+    {
+      "title": "Find duplicate elements",
+      "category": "arrays",
+      "description": "Return distinct duplicate values in order of second encounter.",
+      "input": "Function arguments, illustrated by: [[2, 1, 2, 1, 2]]",
+      "output": "Return the result described in the problem statement. Example output: [2, 1]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 25.",
+        "Suggested pattern: Set.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[2, 1, 2, 1, 2]]",
+          "output": "[2, 1]"
+        }
+      ]
+    },
+    {
+      "title": "Remove duplicate numbers",
+      "category": "arrays",
+      "description": "Return distinct values in first-appearance order.",
+      "input": "Function arguments, illustrated by: [[3, 3, 1, 2, 1]]",
+      "output": "Return the result described in the problem statement. Example output: [3, 1, 2]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 26.",
+        "Suggested pattern: Set.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[3, 3, 1, 2, 1]]",
+          "output": "[3, 1, 2]"
+        }
+      ]
+    },
+    {
+      "title": "Missing number",
+      "category": "arrays",
+      "description": "Given n distinct integers from 0 through n, return the one missing number (safe integer sums).",
+      "input": "Function arguments, illustrated by: [[3, 0, 1]]",
+      "output": "Return the result described in the problem statement. Example output: 2",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 27.",
+        "Suggested pattern: Arithmetic.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[3, 0, 1]]",
+          "output": "2"
+        }
+      ]
+    },
+    {
+      "title": "Multiple missing numbers",
+      "category": "arrays",
+      "description": "Given values in 1..n, possibly repeated, return all missing values ascending.",
+      "input": "Function arguments, illustrated by: [[1, 3, 3, 5], 5]",
+      "output": "Return the result described in the problem statement. Example output: [2, 4]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 28.",
+        "Suggested pattern: Set.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[1, 3, 3, 5], 5]",
+          "output": "[2, 4]"
+        }
+      ]
+    },
+    {
+      "title": "Number frequency",
+      "category": "arrays",
+      "description": "Return counts for numeric elements as an object.",
+      "input": "Function arguments, illustrated by: [[2, 2, -1]]",
+      "output": "Return the result described in the problem statement. Example output: {\"2\": 2, \"-1\": 1}",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 29.",
+        "Suggested pattern: HashMap.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[2, 2, -1]]",
+          "output": "{\"2\": 2, \"-1\": 1}"
+        }
+      ]
+    },
+    {
+      "title": "Move zeros to end",
+      "category": "arrays",
+      "description": "Move all zeros to the end, preserving nonzero order; return a copy.",
+      "input": "Function arguments, illustrated by: [[0, 1, 0, 3]]",
+      "output": "Return the result described in the problem statement. Example output: [1, 3, 0, 0]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 30.",
+        "Suggested pattern: Write pointer.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[0, 1, 0, 3]]",
+          "output": "[1, 3, 0, 0]"
+        }
+      ]
+    },
+    {
+      "title": "Separate even and odd",
+      "category": "arrays",
+      "description": "Return even numbers followed by odd numbers, preserving relative order within each group.",
+      "input": "Function arguments, illustrated by: [[3, 2, 5, 4]]",
+      "output": "Return the result described in the problem statement. Example output: [2, 4, 3, 5]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 31.",
+        "Suggested pattern: Partition.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[3, 2, 5, 4]]",
+          "output": "[2, 4, 3, 5]"
+        }
+      ]
+    },
+    {
+      "title": "Merge sorted arrays",
+      "category": "arrays",
+      "description": "Merge two ascending arrays, retaining duplicates.",
+      "input": "Function arguments, illustrated by: [[1, 4], [2, 3]]",
+      "output": "Return the result described in the problem statement. Example output: [1, 2, 3, 4]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 32.",
+        "Suggested pattern: Two pointers.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[1, 4], [2, 3]]",
+          "output": "[1, 2, 3, 4]"
+        }
+      ]
+    },
+    {
+      "title": "Array intersection",
+      "category": "arrays",
+      "description": "Return distinct common numbers in first-array order.",
+      "input": "Function arguments, illustrated by: [[3, 1, 3, 2], [2, 3]]",
+      "output": "Return the result described in the problem statement. Example output: [3, 2]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 33.",
+        "Suggested pattern: Set.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[3, 1, 3, 2], [2, 3]]",
+          "output": "[3, 2]"
+        }
+      ]
+    },
+    {
+      "title": "Array union",
+      "category": "arrays",
+      "description": "Return distinct values from both arrays in first-appearance order.",
+      "input": "Function arguments, illustrated by: [[2, 1], [1, 3]]",
+      "output": "Return the result described in the problem statement. Example output: [2, 1, 3]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 34.",
+        "Suggested pattern: Set.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[2, 1], [1, 3]]",
+          "output": "[2, 1, 3]"
+        }
+      ]
+    },
+    {
+      "title": "Two Sum",
+      "category": "arrays",
+      "description": "Return indices of the first pair found in left-to-right scan that sums to target, or null.",
+      "input": "Function arguments, illustrated by: [[2, 7, 11], 9]",
+      "output": "Return the result described in the problem statement. Example output: [0, 1]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 35.",
+        "Suggested pattern: HashMap.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[2, 7, 11], 9]",
+          "output": "[0, 1]"
+        }
+      ]
+    },
+    {
+      "title": "Best stock profit",
+      "category": "arrays",
+      "description": "Return the maximum profit from one buy followed by one sell; no trade gives zero.",
+      "input": "Function arguments, illustrated by: [[7, 1, 5, 3, 6, 4]]",
+      "output": "Return the result described in the problem statement. Example output: 5",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 39.",
+        "Suggested pattern: Running minimum.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[7, 1, 5, 3, 6, 4]]",
+          "output": "5"
+        }
+      ]
+    },
+    {
+      "title": "Majority element",
+      "category": "arrays",
+      "description": "Return an element appearing more than n/2 times, or null if none.",
+      "input": "Function arguments, illustrated by: [[2, 2, 1, 2]]",
+      "output": "Return the result described in the problem statement. Example output: 2",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 40.",
+        "Suggested pattern: Boyer-Moore vote.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[2, 2, 1, 2]]",
+          "output": "2"
+        }
+      ]
+    },
+    {
+      "title": "Word frequency",
+      "category": "strings",
+      "description": "Count case-insensitive ASCII words, ignoring punctuation.",
+      "input": "Function arguments, illustrated by: [\"QA, qa! test\"]",
+      "output": "Return the result described in the problem statement. Example output: {\"qa\": 2, \"test\": 1}",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 46.",
+        "Suggested pattern: Map.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"QA, qa! test\"]",
+          "output": "{\"qa\": 2, \"test\": 1}"
+        }
+      ]
+    },
+    {
+      "title": "Unique numbers only",
+      "category": "arrays",
+      "description": "Return values occurring exactly once, in input order.",
+      "input": "Function arguments, illustrated by: [[2, 1, 2, 3]]",
+      "output": "Return the result described in the problem statement. Example output: [1, 3]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 47.",
+        "Suggested pattern: Map.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[2, 1, 2, 3]]",
+          "output": "[1, 3]"
+        }
+      ]
+    },
+    {
+      "title": "Compare multiset frequencies",
+      "category": "arrays",
+      "description": "Determine whether two arrays contain the same values with the same multiplicities, independent of order.",
+      "input": "Function arguments, illustrated by: [[1, 2, 1], [2, 1, 1]]",
+      "output": "Return the result described in the problem statement. Example output: true",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 48.",
+        "Suggested pattern: Map.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[1, 2, 1], [2, 1, 1]]",
+          "output": "true"
+        }
+      ]
+    },
+    {
+      "title": "Distinct intersection with multiplicity",
+      "category": "arrays",
+      "description": "Return common values with multiplicity, following the order of the second array.",
+      "input": "Function arguments, illustrated by: [[1, 2, 2], [2, 2, 2, 1]]",
+      "output": "Return the result described in the problem statement. Example output: [2, 2, 1]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 49.",
+        "Suggested pattern: Map.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[1, 2, 2], [2, 2, 2, 1]]",
+          "output": "[2, 2, 1]"
+        }
+      ]
+    },
+    {
+      "title": "Duplicate record IDs",
+      "category": "arrays",
+      "description": "Return duplicate IDs once, in order of second encounter.",
+      "input": "Function arguments, illustrated by: [[{\"id\": 4}, {\"id\": 2}, {\"id\": 4}]]",
+      "output": "Return the result described in the problem statement. Example output: [4]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 50.",
+        "Suggested pattern: Set.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[{\"id\": 4}, {\"id\": 2}, {\"id\": 4}]]",
+          "output": "[4]"
+        }
+      ]
+    },
+    {
+      "title": "Group records by status",
+      "category": "arrays",
+      "description": "Group numeric record IDs by status; preserve encounter order.",
+      "input": "Function arguments, illustrated by: [[{\"id\": 1, \"status\": \"OPEN\"}, {\"id\": 2, \"status\": \"CLOSED\"}, {\"id\": 3, \"status\": \"OPEN\"}]]",
+      "output": "Return the result described in the problem statement. Example output: {\"OPEN\": [1, 3], \"CLOSED\": [2]}",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 51.",
+        "Suggested pattern: Map.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[{\"id\": 1, \"status\": \"OPEN\"}, {\"id\": 2, \"status\": \"CLOSED\"}, {\"id\": 3, \"status\": \"OPEN\"}]]",
+          "output": "{\"OPEN\": [1, 3], \"CLOSED\": [2]}"
+        }
+      ]
+    },
+    {
+      "title": "Isomorphic strings",
+      "category": "strings",
+      "description": "Check whether characters can be mapped bijectively between two ASCII strings.",
+      "input": "Function arguments, illustrated by: [\"egg\", \"add\"]",
+      "output": "Return the result described in the problem statement. Example output: true",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 54.",
+        "Suggested pattern: Two Maps.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"egg\", \"add\"]",
+          "output": "true"
+        }
+      ]
+    },
+    {
+      "title": "Contains nearby duplicate",
+      "category": "arrays",
+      "description": "Check whether equal values occur at distinct indices at distance at most k (k nonnegative).",
+      "input": "Function arguments, illustrated by: [[1, 2, 1], 2]",
+      "output": "Return the result described in the problem statement. Example output: true",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 55.",
+        "Suggested pattern: Map.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[1, 2, 1], 2]",
+          "output": "true"
+        }
+      ]
+    },
+    {
+      "title": "Maximum fixed window sum",
+      "category": "arrays",
+      "description": "Return the maximum sum of k consecutive values; invalid window size returns null.",
+      "input": "Function arguments, illustrated by: [[2, 1, 5, 1, 3], 2]",
+      "output": "Return the result described in the problem statement. Example output: 6",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 57.",
+        "Suggested pattern: Sliding window.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[2, 1, 5, 1, 3], 2]",
+          "output": "6"
+        }
+      ]
+    },
+    {
+      "title": "Range sum queries",
+      "category": "arrays",
+      "description": "Return sums of inclusive valid index ranges [l,r].",
+      "input": "Function arguments, illustrated by: [[2, 4, 1], [[1, 2], [0, 0]]]",
+      "output": "Return the result described in the problem statement. Example output: [5, 2]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 59.",
+        "Suggested pattern: Prefix sum.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[2, 4, 1], [[1, 2], [0, 0]]]",
+          "output": "[5, 2]"
+        }
+      ]
+    },
+    {
+      "title": "Binary search",
+      "category": "arrays",
+      "description": "Return index of target in sorted distinct array, or -1.",
+      "input": "Function arguments, illustrated by: [[1, 3, 5, 7], 7]",
+      "output": "Return the result described in the problem statement. Example output: 3",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 60.",
+        "Suggested pattern: Binary search.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[1, 3, 5, 7], 7]",
+          "output": "3"
+        }
+      ]
+    },
+    {
+      "title": "Insertion sort",
+      "category": "arrays",
+      "description": "Sort ascending without built-in sort; return copy.",
+      "input": "Function arguments, illustrated by: [[3, 1, 2]]",
+      "output": "Return the result described in the problem statement. Example output: [1, 2, 3]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 63.",
+        "Suggested pattern: Sorting.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[3, 1, 2]]",
+          "output": "[1, 2, 3]"
+        }
+      ]
+    },
+    {
+      "title": "Valid parentheses",
+      "category": "strings",
+      "description": "Check balanced bracket string containing only (), [], and {}.",
+      "input": "Function arguments, illustrated by: [\"([])\"]",
+      "output": "Return the result described in the problem statement. Example output: true",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 65.",
+        "Suggested pattern: Stack.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"([])\"]",
+          "output": "true"
+        }
+      ]
+    },
+    {
+      "title": "Recursive array sum",
+      "category": "arrays",
+      "description": "Sum numeric array recursively; use small inputs to avoid call-stack limits.",
+      "input": "Function arguments, illustrated by: [[1, 2, 3]]",
+      "output": "Return the result described in the problem statement. Example output: 6",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 68.",
+        "Suggested pattern: Recursion.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[1, 2, 3]]",
+          "output": "6"
+        }
+      ]
+    },
+    {
+      "title": "Transpose matrix",
+      "category": "arrays",
+      "description": "Transpose a rectangular matrix; empty input gives empty output.",
+      "input": "Function arguments, illustrated by: [[[1, 2, 3], [4, 5, 6]]]",
+      "output": "Return the result described in the problem statement. Example output: [[1, 4], [2, 5], [3, 6]]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 69.",
+        "Suggested pattern: Matrix.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[[1, 2, 3], [4, 5, 6]]]",
+          "output": "[[1, 4], [2, 5], [3, 6]]"
+        }
+      ]
+    },
+    {
+      "title": "Prime number",
+      "category": "numbers",
+      "description": "Check whether an integer is prime.",
+      "input": "Function arguments, illustrated by: [29]",
+      "output": "Return the result described in the problem statement. Example output: true",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 71.",
+        "Suggested pattern: Trial division.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[29]",
+          "output": "true"
+        }
+      ]
+    },
+    {
+      "title": "Fibonacci sequence",
+      "category": "numbers",
+      "description": "Return first n Fibonacci numbers starting with 0,1; assume nonnegative small integer n.",
+      "input": "Function arguments, illustrated by: [5]",
+      "output": "Return the result described in the problem statement. Example output: [0, 1, 1, 2, 3]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 72.",
+        "Suggested pattern: Iteration.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[5]",
+          "output": "[0, 1, 1, 2, 3]"
+        }
+      ]
+    },
+    {
+      "title": "Factorial",
+      "category": "numbers",
+      "description": "Return n factorial for integer 0..18; reject other inputs with null.",
+      "input": "Function arguments, illustrated by: [5]",
+      "output": "Return the result described in the problem statement. Example output: 120",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 73.",
+        "Suggested pattern: Iteration.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[5]",
+          "output": "120"
+        }
+      ]
+    },
+    {
+      "title": "Armstrong number",
+      "category": "numbers",
+      "description": "Check if a nonnegative safe integer equals sum of digits raised to digit count.",
+      "input": "Function arguments, illustrated by: [153]",
+      "output": "Return the result described in the problem statement. Example output: true",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 74.",
+        "Suggested pattern: Digits.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[153]",
+          "output": "true"
+        }
+      ]
+    },
+    {
+      "title": "Number palindrome",
+      "category": "numbers",
+      "description": "Check nonnegative integer for decimal palindrome; negative is false.",
+      "input": "Function arguments, illustrated by: [1221]",
+      "output": "Return the result described in the problem statement. Example output: true",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 75.",
+        "Suggested pattern: Digits.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[1221]",
+          "output": "true"
+        }
+      ]
+    },
+    {
+      "title": "Reverse number",
+      "category": "numbers",
+      "description": "Reverse decimal digits of signed integer; assume reversed result safe.",
+      "input": "Function arguments, illustrated by: [-120]",
+      "output": "Return the result described in the problem statement. Example output: -21",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 76.",
+        "Suggested pattern: Arithmetic.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[-120]",
+          "output": "-21"
+        }
+      ]
+    },
+    {
+      "title": "Sum of digits",
+      "category": "numbers",
+      "description": "Sum decimal digits ignoring sign, for safe integers.",
+      "input": "Function arguments, illustrated by: [-507]",
+      "output": "Return the result described in the problem statement. Example output: 12",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 77.",
+        "Suggested pattern: Arithmetic.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[-507]",
+          "output": "12"
+        }
+      ]
+    },
+    {
+      "title": "Greatest common divisor",
+      "category": "numbers",
+      "description": "Return nonnegative GCD for integer inputs, including gcd(0,0)=0.",
+      "input": "Function arguments, illustrated by: [48, 18]",
+      "output": "Return the result described in the problem statement. Example output: 6",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 78.",
+        "Suggested pattern: Euclid.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[48, 18]",
+          "output": "6"
+        }
+      ]
+    },
+    {
+      "title": "Least common multiple",
+      "category": "numbers",
+      "description": "Return nonnegative LCM, zero if either input zero; result assumed safe.",
+      "input": "Function arguments, illustrated by: [12, 18]",
+      "output": "Return the result described in the problem statement. Example output: 36",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 79.",
+        "Suggested pattern: Euclid.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[12, 18]",
+          "output": "36"
+        }
+      ]
+    },
+    {
+      "title": "Perfect number",
+      "category": "numbers",
+      "description": "Check positive integer equal to sum of proper positive divisors.",
+      "input": "Function arguments, illustrated by: [28]",
+      "output": "Return the result described in the problem statement. Example output: true",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 80.",
+        "Suggested pattern: Divisor pairs.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[28]",
+          "output": "true"
+        }
+      ]
+    },
+    {
+      "title": "Sort records by price",
+      "category": "arrays",
+      "description": "Sort products by price ascending and ID ascending for ties; do not mutate original array.",
+      "input": "Function arguments, illustrated by: [[{\"id\": 3, \"price\": 5}, {\"id\": 1, \"price\": 5}, {\"id\": 2, \"price\": 2}]]",
+      "output": "Return the result described in the problem statement. Example output: [2, 1, 3]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 82.",
+        "Suggested pattern: Comparator.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[{\"id\": 3, \"price\": 5}, {\"id\": 1, \"price\": 5}, {\"id\": 2, \"price\": 2}]]",
+          "output": "[2, 1, 3]"
+        }
+      ]
+    },
+    {
+      "title": "Find duplicate customer emails",
+      "category": "arrays",
+      "description": "Find repeated emails after trimming and lowercase normalization, in order of second encounter.",
+      "input": "Function arguments, illustrated by: [[{\"email\": \" A@x.test \"}, {\"email\": \"a@x.test\"}]]",
+      "output": "Return the result described in the problem statement. Example output: [\"a@x.test\"]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 83.",
+        "Suggested pattern: Set.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[{\"email\": \" A@x.test \"}, {\"email\": \"a@x.test\"}]]",
+          "output": "[\"a@x.test\"]"
+        }
+      ]
+    },
+    {
+      "title": "Deduplicate customer records",
+      "category": "arrays",
+      "description": "Return first record for each ID, preserving original order.",
+      "input": "Function arguments, illustrated by: [[{\"id\": 1, \"name\": \"Alice\"}, {\"id\": 1, \"name\": \"Bob\"}, {\"id\": 2, \"name\": \"Eve\"}]]",
+      "output": "Return the result described in the problem statement. Example output: [{\"id\": 1, \"name\": \"Alice\"}, {\"id\": 2, \"name\": \"Eve\"}]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 84.",
+        "Suggested pattern: Set.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[{\"id\": 1, \"name\": \"Alice\"}, {\"id\": 1, \"name\": \"Bob\"}, {\"id\": 2, \"name\": \"Eve\"}]]",
+          "output": "[{\"id\": 1, \"name\": \"Alice\"}, {\"id\": 2, \"name\": \"Eve\"}]"
+        }
+      ]
+    },
+    {
+      "title": "Validate required fields",
+      "category": "arrays",
+      "description": "Return required keys that are absent, null or undefined; zero, false and empty string count as present.",
+      "input": "Function arguments, illustrated by: [{\"id\": 0, \"active\": false, \"name\": null}, [\"id\", \"active\", \"name\", \"email\"]]",
+      "output": "Return the result described in the problem statement. Example output: [\"name\", \"email\"]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 85.",
+        "Suggested pattern: Object checks.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[{\"id\": 0, \"active\": false, \"name\": null}, [\"id\", \"active\", \"name\", \"email\"]]",
+          "output": "[\"name\", \"email\"]"
+        }
+      ]
+    },
+    {
+      "title": "Compare API and database IDs",
+      "category": "arrays",
+      "description": "Return IDs missing from API and unexpected in API, as distinct values in their respective input order.",
+      "input": "Function arguments, illustrated by: [[2, 4], [1, 2]]",
+      "output": "Return the result described in the problem statement. Example output: {\"missing\": [1], \"unexpected\": [4]}",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 86.",
+        "Suggested pattern: Set difference.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[2, 4], [1, 2]]",
+          "output": "{\"missing\": [1], \"unexpected\": [4]}"
+        }
+      ]
+    },
+    {
+      "title": "Group transaction totals",
+      "category": "arrays",
+      "description": "Sum integer minor-unit amounts per account ID; assume totals safe integers.",
+      "input": "Function arguments, illustrated by: [[{\"account\": \"A\", \"amount\": 100}, {\"account\": \"B\", \"amount\": 50}, {\"account\": \"A\", \"amount\": -20}]]",
+      "output": "Return the result described in the problem statement. Example output: {\"A\": 80, \"B\": 50}",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 87.",
+        "Suggested pattern: Map aggregation.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[{\"account\": \"A\", \"amount\": 100}, {\"account\": \"B\", \"amount\": 50}, {\"account\": \"A\", \"amount\": -20}]]",
+          "output": "{\"A\": 80, \"B\": 50}"
+        }
+      ]
+    },
+    {
+      "title": "Failed test names",
+      "category": "arrays",
+      "description": "Return names of failed tests in execution order; skip passed and skipped.",
+      "input": "Function arguments, illustrated by: [[{\"name\": \"login\", \"status\": \"passed\"}, {\"name\": \"payment\", \"status\": \"failed\"}]]",
+      "output": "Return the result described in the problem statement. Example output: [\"payment\"]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 89.",
+        "Suggested pattern: Filter.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[{\"name\": \"login\", \"status\": \"passed\"}, {\"name\": \"payment\", \"status\": \"failed\"}]]",
+          "output": "[\"payment\"]"
+        }
+      ]
+    },
+    {
+      "title": "HTTP status counts",
+      "category": "arrays",
+      "description": "Group response status codes into 2xx, 3xx, 4xx, 5xx and other.",
+      "input": "Function arguments, illustrated by: [[200, 201, 404, 500]]",
+      "output": "Return the result described in the problem statement. Example output: {\"2xx\": 2, \"4xx\": 1, \"5xx\": 1}",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 91.",
+        "Suggested pattern: Map.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[200, 201, 404, 500]]",
+          "output": "{\"2xx\": 2, \"4xx\": 1, \"5xx\": 1}"
+        }
+      ]
+    },
+    {
+      "title": "Validate monotonic timestamps",
+      "category": "arrays",
+      "description": "Check whether numeric timestamps are in nondecreasing order (equal timestamps allowed).",
+      "input": "Function arguments, illustrated by: [[10, 10, 12]]",
+      "output": "Return the result described in the problem statement. Example output: true",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 93.",
+        "Suggested pattern: Adjacent comparison.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[10, 10, 12]]",
+          "output": "true"
+        }
+      ]
+    },
+    {
+      "title": "Find slowest endpoint",
+      "category": "arrays",
+      "description": "Return endpoint of the slowest observed request; ties use first, empty returns null.",
+      "input": "Function arguments, illustrated by: [[{\"url\": \"/a\", \"ms\": 20}, {\"url\": \"/b\", \"ms\": 90}, {\"url\": \"/c\", \"ms\": 90}]]",
+      "output": "Return the result described in the problem statement. Example output: \"/b\"",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 94.",
+        "Suggested pattern: Running maximum.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[{\"url\": \"/a\", \"ms\": 20}, {\"url\": \"/b\", \"ms\": 90}, {\"url\": \"/c\", \"ms\": 90}]]",
+          "output": "\"/b\""
+        }
+      ]
+    }
+  ],
+  "medium": [
+    {
+      "title": "Check balanced parentheses using a stack",
+      "category": "strings",
+      "description": "Decide whether every opening parenthesis has a matching closing parenthesis in the correct order.",
+      "input": "A string containing only ( and ).",
+      "output": "Print true if balanced; otherwise false.",
+      "constraints": [
+        "The string contains only parentheses."
+      ],
+      "examples": [
+        {
+          "input": "(()())",
+          "output": "true"
+        },
+        {
+          "input": ")(",
+          "output": "false"
+        }
+      ]
+    },
+    {
+      "title": "Check whether brackets in a string are balanced",
+      "category": "strings",
+      "description": "Check whether (), [] and {} brackets are properly nested and matched.",
+      "input": "One string containing only bracket characters.",
+      "output": "Print true or false.",
+      "constraints": [
+        "Only (), [] and {} brackets appear."
+      ],
+      "examples": [
+        {
+          "input": "{[()]}",
+          "output": "true"
+        },
+        {
+          "input": "([)]",
+          "output": "false"
+        }
+      ]
+    },
+    {
+      "title": "Check brackets in a string with other characters",
+      "category": "strings",
+      "description": "Ignore non-bracket characters and check whether all (), [] and {} brackets are properly nested.",
+      "input": "One line of text.",
+      "output": "Print true or false.",
+      "constraints": [
+        "Ignore every character except brackets."
+      ],
+      "examples": [
+        {
+          "input": "a+(b*[c-d])",
+          "output": "true"
+        },
+        {
+          "input": "x + (y]",
+          "output": "false"
+        }
+      ]
+    },
+    {
+      "title": "Check whether two sentences contain the same words",
+      "category": "strings",
+      "description": "Compare two sentences as sets of words, ignoring case and repeated words.",
+      "input": "Two sentences on separate lines.",
+      "output": "Print true if their word sets match; otherwise false.",
+      "constraints": [
+        "Words are separated by spaces; ignore letter case."
+      ],
+      "examples": [
+        {
+          "input": "Code daily code\nDAILY code",
+          "output": "true"
+        },
+        {
+          "input": "one two\none three",
+          "output": "false"
+        }
+      ]
+    },
+    {
+      "title": "Compress a string using run-length encoding",
+      "category": "strings",
+      "description": "Replace each consecutive run with the character followed by its count.",
+      "input": "One nonempty string of lowercase letters.",
+      "output": "Print the encoded string.",
+      "constraints": [
+        "Input contains lowercase letters only."
+      ],
+      "examples": [
+        {
+          "input": "aaabbc",
+          "output": "a3b2c1"
+        },
+        {
+          "input": "a",
+          "output": "a1"
+        }
+      ]
+    },
+    {
+      "title": "Convert a list of objects to a map keyed by id",
+      "category": "arrays",
+      "description": "Create an object whose keys are each item's id and whose values are the corresponding objects.",
+      "input": "A JSON array of objects, each with a unique id.",
+      "output": "Print the resulting JSON object.",
+      "constraints": [
+        "Each id is a unique string."
+      ],
+      "examples": [
+        {
+          "input": "[{\"id\":\"a\",\"name\":\"Ana\"},{\"id\":\"b\",\"name\":\"Ben\"}]",
+          "output": "{\"a\":{\"id\":\"a\",\"name\":\"Ana\"},\"b\":{\"id\":\"b\",\"name\":\"Ben\"}}"
+        },
+        {
+          "input": "[]",
+          "output": "{}"
+        }
+      ]
+    },
+    {
+      "title": "Convert an object to a JSON string",
+      "category": "strings",
+      "description": "Parse the supplied JSON object and serialize it as compact JSON.",
+      "input": "One valid JSON object on a single line.",
+      "output": "Print the JSON text without extra whitespace.",
+      "constraints": [
+        "Input object keys are nonnumeric strings; preserve property order."
+      ],
+      "examples": [
+        {
+          "input": "{\"name\": \"Ana\", \"age\": 25}",
+          "output": "{\"name\":\"Ana\",\"age\":25}"
+        },
+        {
+          "input": "{\"a\":1}",
+          "output": "{\"a\":1}"
+        }
+      ]
+    },
+    {
+      "title": "Convert CSV rows into employee objects",
+      "category": "arrays",
+      "description": "Convert CSV text with id and name columns into an array of employee objects.",
+      "input": "A header line id,name followed by one or more CSV rows.",
+      "output": "Print a JSON array with numeric id and string name.",
+      "constraints": [
+        "Fields contain no commas, quotes or newlines."
+      ],
+      "examples": [
+        {
+          "input": "id,name\n1,Ana\n2,Ben",
+          "output": "[{\"id\":1,\"name\":\"Ana\"},{\"id\":2,\"name\":\"Ben\"}]"
+        },
+        {
+          "input": "id,name\n9,Zoe",
+          "output": "[{\"id\":9,\"name\":\"Zoe\"}]"
+        }
+      ]
+    },
+    {
+      "title": "Count character frequency",
+      "category": "strings",
+      "description": "Count the occurrences of each character, keeping keys in first-appearance order.",
+      "input": "One string of lowercase letters.",
+      "output": "Print a JSON object mapping each character to its count.",
+      "constraints": [
+        "Input contains lowercase letters only."
+      ],
+      "examples": [
+        {
+          "input": "banana",
+          "output": "{\"b\":1,\"a\":3,\"n\":2}"
+        },
+        {
+          "input": "aa",
+          "output": "{\"a\":2}"
+        }
+      ]
+    },
+    {
+      "title": "Count word frequency in a sentence",
+      "category": "strings",
+      "description": "Count words ignoring case; keep keys in the order first seen.",
+      "input": "A sentence containing words separated by spaces.",
+      "output": "Print a JSON object of word counts.",
+      "constraints": [
+        "Words contain letters only; comparison is case-insensitive."
+      ],
+      "examples": [
+        {
+          "input": "Go go code",
+          "output": "{\"go\":2,\"code\":1}"
+        },
+        {
+          "input": "Hi hi HI",
+          "output": "{\"hi\":3}"
+        }
+      ]
+    },
+    {
+      "title": "Create a reusable string utility",
+      "category": "strings",
+      "description": "Write a reusable function that returns a string with its first character uppercased.",
+      "input": "A nonempty lowercase word.",
+      "output": "Print the word with its first letter uppercase.",
+      "constraints": [
+        "Input contains lowercase English letters."
+      ],
+      "examples": [
+        {
+          "input": "testing",
+          "output": "Testing"
+        },
+        {
+          "input": "a",
+          "output": "A"
+        }
+      ]
+    },
+    {
+      "title": "Invert a dictionary",
+      "category": "arrays",
+      "description": "Swap the keys and values of the input object.",
+      "input": "A JSON object with distinct string values.",
+      "output": "Print the inverted JSON object.",
+      "constraints": [
+        "All values are unique strings."
+      ],
+      "examples": [
+        {
+          "input": "{\"a\":\"one\",\"b\":\"two\"}",
+          "output": "{\"one\":\"a\",\"two\":\"b\"}"
+        },
+        {
+          "input": "{}",
+          "output": "{}"
+        }
+      ]
+    },
+    {
+      "title": "Expand a run-length encoded string",
+      "category": "strings",
+      "description": "Expand each letter and its following count into repeated characters.",
+      "input": "One encoded string containing lowercase letters followed by positive counts.",
+      "output": "Print the decoded string.",
+      "constraints": [
+        "Counts may contain multiple digits; decoded length is at most 10000."
+      ],
+      "examples": [
+        {
+          "input": "a3b2c1",
+          "output": "aaabbc"
+        },
+        {
+          "input": "z10",
+          "output": "zzzzzzzzzz"
+        }
+      ]
+    },
+    {
+      "title": "Find a missing number from 1 to N",
+      "category": "numbers",
+      "description": "Find the one number missing from a collection of integers from 1 through N.",
+      "input": "First line: N. Second line: N-1 space-separated integers.",
+      "output": "Print the missing number.",
+      "constraints": [
+        "2 ≤ N ≤ 100000; all provided values are distinct and within 1..N."
+      ],
+      "examples": [
+        {
+          "input": "5\n1 2 3 5",
+          "output": "4"
+        },
+        {
+          "input": "2\n2",
+          "output": "1"
+        }
+      ]
+    },
+    {
+      "title": "Find all pairs with a target sum",
+      "category": "arrays",
+      "description": "Find unique pairs of values whose sum is the target.",
+      "input": "First line: space-separated integers. Second line: target integer.",
+      "output": "Print JSON pairs [a,b] with a ≤ b, sorted by a then b.",
+      "constraints": [
+        "Use each value at most as many times as it appears; no duplicate pairs."
+      ],
+      "examples": [
+        {
+          "input": "1 2 3 4 5\n6",
+          "output": "[[1,5],[2,4]]"
+        },
+        {
+          "input": "1 2 3\n10",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Find common elements between two arrays",
+      "category": "arrays",
+      "description": "Find distinct values present in both arrays, in the order they first appear in the first array.",
+      "input": "Two lines of space-separated integers.",
+      "output": "Print the common values as a JSON array.",
+      "constraints": [
+        "Each line contains at least one integer."
+      ],
+      "examples": [
+        {
+          "input": "1 2 2 3\n2 3 4",
+          "output": "[2,3]"
+        },
+        {
+          "input": "1 2\n3 4",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Find common objects between two lists",
+      "category": "arrays",
+      "description": "Find objects from the first list whose ids also occur in the second list.",
+      "input": "Two JSON arrays of objects on separate lines.",
+      "output": "Print matching objects from the first list as a JSON array.",
+      "constraints": [
+        "Ids are unique within each list; preserve the first list's order."
+      ],
+      "examples": [
+        {
+          "input": "[{\"id\":1},{\"id\":2}]\n[{\"id\":2},{\"id\":3}]",
+          "output": "[{\"id\":2}]"
+        },
+        {
+          "input": "[{\"id\":1}]\n[{\"id\":2}]",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Find duplicate characters using a map",
+      "category": "strings",
+      "description": "Find characters appearing more than once in a string.",
+      "input": "One lowercase string.",
+      "output": "Print the duplicate characters as a JSON array in first-appearance order.",
+      "constraints": [
+        "Input contains lowercase letters only."
+      ],
+      "examples": [
+        {
+          "input": "banana",
+          "output": "[\"a\",\"n\"]"
+        },
+        {
+          "input": "abc",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Find duplicate elements in a list",
+      "category": "arrays",
+      "description": "Return the distinct values that occur at least twice.",
+      "input": "One line of space-separated integers.",
+      "output": "Print a JSON array ordered by each value's first appearance.",
+      "constraints": [
+        "The list contains at least one integer."
+      ],
+      "examples": [
+        {
+          "input": "3 1 3 2 1",
+          "output": "[3,1]"
+        },
+        {
+          "input": "1 2 3",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Find duplicate elements in an array",
+      "category": "arrays",
+      "description": "Identify all distinct numbers occurring more than once.",
+      "input": "One JSON array of integers.",
+      "output": "Print the duplicate numbers in ascending order as JSON.",
+      "constraints": [
+        "Return each duplicate only once."
+      ],
+      "examples": [
+        {
+          "input": "[4,2,4,1,2]",
+          "output": "[2,4]"
+        },
+        {
+          "input": "[1,2,3]",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Find duplicate objects in an array by id",
+      "category": "arrays",
+      "description": "Find ids that occur in at least two objects.",
+      "input": "One JSON array of objects with numeric ids.",
+      "output": "Print duplicate ids as a JSON array in order of their first occurrence.",
+      "constraints": [
+        "Each object has an integer id."
+      ],
+      "examples": [
+        {
+          "input": "[{\"id\":2},{\"id\":1},{\"id\":2},{\"id\":1}]",
+          "output": "[2,1]"
+        },
+        {
+          "input": "[{\"id\":1}]",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Find duplicate values in a list",
+      "category": "arrays",
+      "description": "List each value that occurs more than once.",
+      "input": "One JSON array of strings.",
+      "output": "Print duplicate values once, in first-appearance order.",
+      "constraints": [
+        "Comparisons are case-sensitive."
+      ],
+      "examples": [
+        {
+          "input": "[\"red\",\"blue\",\"red\",\"blue\"]",
+          "output": "[\"red\",\"blue\"]"
+        },
+        {
+          "input": "[\"a\",\"b\"]",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Find duplicate values in a tuple",
+      "category": "arrays",
+      "description": "Treat the input JSON array as a tuple and identify repeated values.",
+      "input": "One JSON array of integers.",
+      "output": "Print duplicate values as a JSON array in first-appearance order.",
+      "constraints": [
+        "Do not output a value more than once."
+      ],
+      "examples": [
+        {
+          "input": "[1,2,3,2,1]",
+          "output": "[1,2]"
+        },
+        {
+          "input": "[1,1,1]",
+          "output": "[1]"
+        }
+      ]
+    },
+    {
+      "title": "Find missing characters needed for a pangram",
+      "category": "strings",
+      "description": "Find which English letters are absent from the sentence, ignoring case.",
+      "input": "One line of text.",
+      "output": "Print missing lowercase letters in alphabetical order.",
+      "constraints": [
+        "Ignore non-letter characters."
+      ],
+      "examples": [
+        {
+          "input": "The quick brown fox jumps over the lazy do",
+          "output": "g"
+        },
+        {
+          "input": "abcdefghijklmnopqrstuvwxyz",
+          "output": ""
+        }
+      ]
+    },
+    {
+      "title": "Find the first duplicate element in an array",
+      "category": "arrays",
+      "description": "Return the first value whose second occurrence is encountered while scanning left to right.",
+      "input": "One JSON array of integers.",
+      "output": "Print the first repeated value, or -1 if none exists.",
+      "constraints": [
+        "Return -1 if no value repeats."
+      ],
+      "examples": [
+        {
+          "input": "[2,1,3,1,2]",
+          "output": "1"
+        },
+        {
+          "input": "[1,2,3]",
+          "output": "-1"
+        }
+      ]
+    },
+    {
+      "title": "Find the first repeated word in a sentence",
+      "category": "strings",
+      "description": "Find the first word encountered for a second time, ignoring case.",
+      "input": "One sentence of space-separated words.",
+      "output": "Print the repeated lowercase word, or -1 if none exists.",
+      "constraints": [
+        "Words contain only letters; comparisons ignore case."
+      ],
+      "examples": [
+        {
+          "input": "Go and go now",
+          "output": "go"
+        },
+        {
+          "input": "one two",
+          "output": "-1"
+        }
+      ]
+    },
+    {
+      "title": "Find the highest-paid employee",
+      "category": "arrays",
+      "description": "Find the employee with the highest salary.",
+      "input": "One nonempty JSON array of employee objects with name and salary.",
+      "output": "Print the matching employee as JSON.",
+      "constraints": [
+        "Salaries are numeric and unique."
+      ],
+      "examples": [
+        {
+          "input": "[{\"name\":\"Ana\",\"salary\":500},{\"name\":\"Ben\",\"salary\":700}]",
+          "output": "{\"name\":\"Ben\",\"salary\":700}"
+        },
+        {
+          "input": "[{\"name\":\"Ana\",\"salary\":5}]",
+          "output": "{\"name\":\"Ana\",\"salary\":5}"
+        }
+      ]
+    },
+    {
+      "title": "Find the intersection of two arrays (multiset)",
+      "category": "arrays",
+      "description": "Return common values including repeated values up to their minimum counts.",
+      "input": "Two JSON arrays of integers on separate lines.",
+      "output": "Print the common values as a sorted JSON array.",
+      "constraints": [
+        "Input values are integers."
+      ],
+      "examples": [
+        {
+          "input": "[1,2,2,3]\n[2,2,2,3]",
+          "output": "[2,2,3]"
+        },
+        {
+          "input": "[1,1]\n[1]",
+          "output": "[1]"
+        }
+      ]
+    },
+    {
+      "title": "Find the key with the highest value in a map",
+      "category": "numbers",
+      "description": "Find the key associated with the largest numeric value.",
+      "input": "One nonempty JSON object with numeric values.",
+      "output": "Print the key as plain text.",
+      "constraints": [
+        "All values are distinct."
+      ],
+      "examples": [
+        {
+          "input": "{\"a\":3,\"b\":9,\"c\":5}",
+          "output": "b"
+        },
+        {
+          "input": "{\"only\":-1}",
+          "output": "only"
+        }
+      ]
+    },
+    {
+      "title": "Find the middle node of a singly linked list",
+      "category": "arrays",
+      "description": "Construct a linked list from the input and find its middle node.",
+      "input": "One JSON array representing the list in order.",
+      "output": "Print the middle value; for an even length, print the second middle.",
+      "constraints": [
+        "The list is nonempty; use linked nodes rather than direct indexing for the search."
+      ],
+      "examples": [
+        {
+          "input": "[1,2,3,4]",
+          "output": "3"
+        },
+        {
+          "input": "[9]",
+          "output": "9"
+        }
+      ]
+    },
+    {
+      "title": "Find the most repeated word in a sentence",
+      "category": "strings",
+      "description": "Find the word with the highest frequency, ignoring case.",
+      "input": "One sentence of space-separated words.",
+      "output": "Print the most frequent lowercase word.",
+      "constraints": [
+        "Words contain only letters; ties go to the word first encountered."
+      ],
+      "examples": [
+        {
+          "input": "One two two one two",
+          "output": "two"
+        },
+        {
+          "input": "one two one two",
+          "output": "one"
+        }
+      ]
+    },
+    {
+      "title": "Find the second-largest number in an array",
+      "category": "numbers",
+      "description": "Find the second-largest distinct integer.",
+      "input": "One JSON array of integers.",
+      "output": "Print the second-largest distinct value.",
+      "constraints": [
+        "At least two distinct integers are present."
+      ],
+      "examples": [
+        {
+          "input": "[8,4,8,2,6]",
+          "output": "6"
+        },
+        {
+          "input": "[1,1,2]",
+          "output": "1"
+        }
+      ]
+    },
+    {
+      "title": "Find the second-smallest number in an array",
+      "category": "numbers",
+      "description": "Find the second-smallest distinct integer.",
+      "input": "One JSON array of integers.",
+      "output": "Print the second-smallest distinct value.",
+      "constraints": [
+        "At least two distinct integers are present."
+      ],
+      "examples": [
+        {
+          "input": "[8,4,4,2,6]",
+          "output": "4"
+        },
+        {
+          "input": "[1,1,2]",
+          "output": "2"
+        }
+      ]
+    },
+    {
+      "title": "Find the union of two arrays",
+      "category": "arrays",
+      "description": "Return every distinct value appearing in either array.",
+      "input": "Two JSON arrays of integers on separate lines.",
+      "output": "Print a sorted JSON array of the union.",
+      "constraints": [
+        "Output each integer once."
+      ],
+      "examples": [
+        {
+          "input": "[3,1,2]\n[2,4]",
+          "output": "[1,2,3,4]"
+        },
+        {
+          "input": "[]\n[2,2]",
+          "output": "[2]"
+        }
+      ]
+    },
+    {
+      "title": "Find unique elements between two arrays",
+      "category": "arrays",
+      "description": "Return values appearing in exactly one of the two arrays.",
+      "input": "Two JSON arrays of integers on separate lines.",
+      "output": "Print the distinct values in ascending order as JSON.",
+      "constraints": [
+        "Treat each input as a set."
+      ],
+      "examples": [
+        {
+          "input": "[1,2,3]\n[2,4]",
+          "output": "[1,3,4]"
+        },
+        {
+          "input": "[1,1]\n[1]",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Find unique objects between two lists",
+      "category": "arrays",
+      "description": "Find objects whose ids occur in exactly one of the lists.",
+      "input": "Two JSON arrays of objects on separate lines.",
+      "output": "Print matching objects from the first list followed by those from the second.",
+      "constraints": [
+        "Ids are unique within each list; compare only ids."
+      ],
+      "examples": [
+        {
+          "input": "[{\"id\":1},{\"id\":2}]\n[{\"id\":2},{\"id\":3}]",
+          "output": "[{\"id\":1},{\"id\":3}]"
+        },
+        {
+          "input": "[{\"id\":1}]\n[{\"id\":1}]",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Flatten a nested array recursively",
+      "category": "arrays",
+      "description": "Flatten all nested arrays into a single array, preserving order.",
+      "input": "One JSON array containing integers and nested arrays.",
+      "output": "Print the flattened JSON array.",
+      "constraints": [
+        "Elements are integers or arrays; use recursion."
+      ],
+      "examples": [
+        {
+          "input": "[1,[2,[3,4]],5]",
+          "output": "[1,2,3,4,5]"
+        },
+        {
+          "input": "[[],[1,[]]]",
+          "output": "[1]"
+        }
+      ]
+    },
+    {
+      "title": "Find the frequency of each array element",
+      "category": "arrays",
+      "description": "Count how often each integer occurs.",
+      "input": "One JSON array of integers.",
+      "output": "Print a JSON object mapping values to counts.",
+      "constraints": [
+        "Input integers are nonnegative; output keys in ascending numeric order."
+      ],
+      "examples": [
+        {
+          "input": "[1,2,1,3,2,1]",
+          "output": "{\"1\":3,\"2\":2,\"3\":1}"
+        },
+        {
+          "input": "[2,2,1]",
+          "output": "{\"1\":1,\"2\":2}"
+        }
+      ]
+    },
+    {
+      "title": "Implement a generic queue",
+      "category": "arrays",
+      "description": "Implement a FIFO queue that accepts string values and processes operations.",
+      "input": "One JSON array of operations: [\"enqueue\", value] or [\"dequeue\"].",
+      "output": "Print a JSON array of values returned by dequeue operations; use null for an empty queue.",
+      "constraints": [
+        "Operations are valid; dequeue on an empty queue returns null."
+      ],
+      "examples": [
+        {
+          "input": "[[\"enqueue\",\"a\"],[\"enqueue\",\"b\"],[\"dequeue\"],[\"dequeue\"]]",
+          "output": "[\"a\",\"b\"]"
+        },
+        {
+          "input": "[[\"dequeue\"]]",
+          "output": "[null]"
+        }
+      ]
+    },
+    {
+      "title": "Implement a generic stack",
+      "category": "arrays",
+      "description": "Implement a LIFO stack accepting string values.",
+      "input": "One JSON array of operations: [\"push\", value] or [\"pop\"].",
+      "output": "Print a JSON array of values returned by pop operations; use null for an empty stack.",
+      "constraints": [
+        "Operations are valid; pop on an empty stack returns null."
+      ],
+      "examples": [
+        {
+          "input": "[[\"push\",\"a\"],[\"push\",\"b\"],[\"pop\"],[\"pop\"]]",
+          "output": "[\"b\",\"a\"]"
+        },
+        {
+          "input": "[[\"pop\"]]",
+          "output": "[null]"
+        }
+      ]
+    },
+    {
+      "title": "Implement a queue with enqueue and dequeue",
+      "category": "arrays",
+      "description": "Process enqueue and dequeue operations on an initially empty FIFO queue.",
+      "input": "One JSON array of operations: [\"enqueue\", number] or [\"dequeue\"].",
+      "output": "Print a JSON array containing each dequeued value; use null when empty.",
+      "constraints": [
+        "The queue starts empty."
+      ],
+      "examples": [
+        {
+          "input": "[[\"enqueue\",1],[\"enqueue\",2],[\"dequeue\"],[\"dequeue\"],[\"dequeue\"]]",
+          "output": "[1,2,null]"
+        },
+        {
+          "input": "[[\"dequeue\"],[\"enqueue\",9],[\"dequeue\"]]",
+          "output": "[null,9]"
+        }
+      ]
+    },
+    {
+      "title": "Implement a stack with push and pop",
+      "category": "arrays",
+      "description": "Process push and pop operations on an initially empty LIFO stack.",
+      "input": "One JSON array of operations: [\"push\", number] or [\"pop\"].",
+      "output": "Print a JSON array containing each popped value; use null when empty.",
+      "constraints": [
+        "The stack starts empty."
+      ],
+      "examples": [
+        {
+          "input": "[[\"push\",1],[\"push\",2],[\"pop\"],[\"pop\"],[\"pop\"]]",
+          "output": "[2,1,null]"
+        },
+        {
+          "input": "[[\"pop\"],[\"push\",9],[\"pop\"]]",
+          "output": "[null,9]"
+        }
+      ]
+    },
+    {
+      "title": "Implement binary search on a sorted array",
+      "category": "arrays",
+      "description": "Find the index of a target in a sorted array using binary search.",
+      "input": "First line: JSON array. Second line: target integer.",
+      "output": "Print the zero-based index, or -1 when absent.",
+      "constraints": [
+        "The array is sorted in ascending order and contains distinct integers."
+      ],
+      "examples": [
+        {
+          "input": "[1,3,5,7,9]\n7",
+          "output": "3"
+        },
+        {
+          "input": "[1,3,5]\n4",
+          "output": "-1"
+        }
+      ]
+    },
+    {
+      "title": "Find all even numbers in a range",
+      "category": "numbers",
+      "description": "List the even integers from start to end, inclusive.",
+      "input": "Two space-separated integers: start and end.",
+      "output": "Print a JSON array of even integers in ascending order.",
+      "constraints": [
+        "Start ≤ end; range length is at most 10000."
+      ],
+      "examples": [
+        {
+          "input": "3 9",
+          "output": "[4,6,8]"
+        },
+        {
+          "input": "1 1",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Merge two maps into one",
+      "category": "arrays",
+      "description": "Merge two JSON objects; values in the second object overwrite matching keys in the first.",
+      "input": "Two JSON objects on separate lines.",
+      "output": "Print the merged object as compact JSON.",
+      "constraints": [
+        "Keys are nonnumeric strings; preserve insertion order."
+      ],
+      "examples": [
+        {
+          "input": "{\"a\":1,\"b\":2}\n{\"b\":3,\"c\":4}",
+          "output": "{\"a\":1,\"b\":3,\"c\":4}"
+        },
+        {
+          "input": "{\"x\":1}\n{\"x\":2}",
+          "output": "{\"x\":2}"
+        }
+      ]
+    },
+    {
+      "title": "Merge two sorted arrays",
+      "category": "arrays",
+      "description": "Merge two ascending arrays into one ascending array.",
+      "input": "Two JSON arrays of integers on separate lines.",
+      "output": "Print the merged sorted JSON array.",
+      "constraints": [
+        "Both arrays are already sorted; keep duplicate values."
+      ],
+      "examples": [
+        {
+          "input": "[1,3,5]\n[2,4,6]",
+          "output": "[1,2,3,4,5,6]"
+        },
+        {
+          "input": "[]\n[1]",
+          "output": "[1]"
+        }
+      ]
+    },
+    {
+      "title": "Move all zeros to the end of an array",
+      "category": "arrays",
+      "description": "Move zero values to the end while preserving the order of nonzero values.",
+      "input": "One JSON array of integers.",
+      "output": "Print the rearranged JSON array.",
+      "constraints": [
+        "Keep the relative order of nonzero elements."
+      ],
+      "examples": [
+        {
+          "input": "[0,1,0,3,12]",
+          "output": "[1,3,12,0,0]"
+        },
+        {
+          "input": "[0,0]",
+          "output": "[0,0]"
+        }
+      ]
+    },
+    {
+      "title": "Compare objects by id",
+      "category": "arrays",
+      "description": "Determine whether two objects represent the same item by comparing their ids.",
+      "input": "Two JSON objects on separate lines.",
+      "output": "Print true if their ids match; otherwise false.",
+      "constraints": [
+        "Each object contains a numeric id; compare ids only."
+      ],
+      "examples": [
+        {
+          "input": "{\"id\":7,\"name\":\"Ana\"}\n{\"id\":7,\"name\":\"Ann\"}",
+          "output": "true"
+        },
+        {
+          "input": "{\"id\":1}\n{\"id\":2}",
+          "output": "false"
+        }
+      ]
+    },
+    {
+      "title": "Count word frequency in text",
+      "category": "strings",
+      "description": "Count words from the supplied text without accessing the filesystem.",
+      "input": "One line of space-separated words.",
+      "output": "Print a JSON object of lowercase word counts.",
+      "constraints": [
+        "Words contain letters only; preserve first-appearance order."
+      ],
+      "examples": [
+        {
+          "input": "test code test",
+          "output": "{\"test\":2,\"code\":1}"
+        },
+        {
+          "input": "A a",
+          "output": "{\"a\":2}"
+        }
+      ]
+    },
+    {
+      "title": "Remove duplicate elements while preserving order",
+      "category": "arrays",
+      "description": "Remove repeated numbers, keeping the first occurrence of each.",
+      "input": "One JSON array of integers.",
+      "output": "Print the resulting JSON array.",
+      "constraints": [
+        "Preserve the original order of first occurrences."
+      ],
+      "examples": [
+        {
+          "input": "[3,1,3,2,1]",
+          "output": "[3,1,2]"
+        },
+        {
+          "input": "[]",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Remove duplicate objects by id",
+      "category": "arrays",
+      "description": "Keep the first object for each id.",
+      "input": "One JSON array of objects with numeric ids.",
+      "output": "Print the resulting JSON array.",
+      "constraints": [
+        "Compare objects by id; preserve the first occurrence."
+      ],
+      "examples": [
+        {
+          "input": "[{\"id\":1,\"name\":\"A\"},{\"id\":1,\"name\":\"B\"},{\"id\":2,\"name\":\"C\"}]",
+          "output": "[{\"id\":1,\"name\":\"A\"},{\"id\":2,\"name\":\"C\"}]"
+        },
+        {
+          "input": "[]",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Remove duplicate objects by all fields",
+      "category": "arrays",
+      "description": "Remove objects with identical id and name values.",
+      "input": "One JSON array of objects containing id and name.",
+      "output": "Print the resulting JSON array in original order.",
+      "constraints": [
+        "Two objects are equal only if both id and name match."
+      ],
+      "examples": [
+        {
+          "input": "[{\"id\":1,\"name\":\"A\"},{\"id\":1,\"name\":\"A\"},{\"id\":1,\"name\":\"B\"}]",
+          "output": "[{\"id\":1,\"name\":\"A\"},{\"id\":1,\"name\":\"B\"}]"
+        },
+        {
+          "input": "[]",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Remove duplicates from an array",
+      "category": "arrays",
+      "description": "Remove repeated integers and return values in ascending order.",
+      "input": "One JSON array of integers.",
+      "output": "Print the unique values as a sorted JSON array.",
+      "constraints": [
+        "Input may contain repeated integers."
+      ],
+      "examples": [
+        {
+          "input": "[3,1,3,2,1]",
+          "output": "[1,2,3]"
+        },
+        {
+          "input": "[2,2,2]",
+          "output": "[2]"
+        }
+      ]
+    },
+    {
+      "title": "Reverse a singly linked list",
+      "category": "arrays",
+      "description": "Construct a singly linked list, reverse its links and output the values.",
+      "input": "One JSON array representing the list.",
+      "output": "Print the reversed list as a JSON array.",
+      "constraints": [
+        "Reverse linked-node pointers rather than using array reverse."
+      ],
+      "examples": [
+        {
+          "input": "[1,2,3,4]",
+          "output": "[4,3,2,1]"
+        },
+        {
+          "input": "[]",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Reverse a string without a built-in reverse",
+      "category": "strings",
+      "description": "Reverse the characters using a loop.",
+      "input": "One string of lowercase English letters.",
+      "output": "Print the reversed string.",
+      "constraints": [
+        "Do not use Array.reverse()."
+      ],
+      "examples": [
+        {
+          "input": "testing",
+          "output": "gnitset"
+        },
+        {
+          "input": "ab",
+          "output": "ba"
+        }
+      ]
+    },
+    {
+      "title": "Find the longest common prefix",
+      "category": "strings",
+      "description": "Find the longest prefix shared by all strings in the array.",
+      "input": "One JSON array of lowercase strings.",
+      "output": "Print the common prefix, or an empty line if none exists.",
+      "constraints": [
+        "The array is nonempty; strings contain lowercase English letters only."
+      ],
+      "examples": [
+        {
+          "input": "[\"flower\",\"flow\",\"flight\"]",
+          "output": "fl"
+        },
+        {
+          "input": "[\"dog\",\"cat\"]",
+          "output": ""
+        }
+      ]
+    },
+    {
+      "title": "Check whether two strings are one edit apart",
+      "category": "strings",
+      "description": "Determine whether two strings differ by exactly one insertion, deletion or replacement.",
+      "input": "Two strings on separate lines.",
+      "output": "Print true if exactly one edit is needed; otherwise false.",
+      "constraints": [
+        "Strings contain lowercase English letters and may be empty."
+      ],
+      "examples": [
+        {
+          "input": "pale\nple",
+          "output": "true"
+        },
+        {
+          "input": "same\nsame",
+          "output": "false"
+        }
+      ]
+    },
+    {
+      "title": "Rotate an array by k positions",
+      "category": "arrays",
+      "description": "Rotate an array to the right by k positions.",
+      "input": "First line: JSON array. Second line: nonnegative integer k.",
+      "output": "Print the rotated JSON array.",
+      "constraints": [
+        "The array is nonempty; k may exceed its length."
+      ],
+      "examples": [
+        {
+          "input": "[1,2,3,4,5]\n2",
+          "output": "[4,5,1,2,3]"
+        },
+        {
+          "input": "[1,2,3]\n4",
+          "output": "[3,1,2]"
+        }
+      ]
+    },
+    {
+      "title": "Sort a list of dictionaries by a key",
+      "category": "arrays",
+      "description": "Sort objects by their numeric score in ascending order.",
+      "input": "One JSON array of objects with name and score.",
+      "output": "Print the sorted JSON array.",
+      "constraints": [
+        "Scores are distinct numbers."
+      ],
+      "examples": [
+        {
+          "input": "[{\"name\":\"A\",\"score\":9},{\"name\":\"B\",\"score\":4}]",
+          "output": "[{\"name\":\"B\",\"score\":4},{\"name\":\"A\",\"score\":9}]"
+        },
+        {
+          "input": "[]",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Sort employee objects using a comparator",
+      "category": "arrays",
+      "description": "Sort employee objects by numeric id in ascending order using a comparator.",
+      "input": "One JSON array of objects with numeric id and name.",
+      "output": "Print the sorted JSON array.",
+      "constraints": [
+        "Ids are unique integers."
+      ],
+      "examples": [
+        {
+          "input": "[{\"id\":2,\"name\":\"Ben\"},{\"id\":1,\"name\":\"Ana\"}]",
+          "output": "[{\"id\":1,\"name\":\"Ana\"},{\"id\":2,\"name\":\"Ben\"}]"
+        },
+        {
+          "input": "[]",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Sort employees by name",
+      "category": "arrays",
+      "description": "Sort employee objects alphabetically by name.",
+      "input": "One JSON array of objects with name and salary.",
+      "output": "Print the sorted JSON array.",
+      "constraints": [
+        "Names are unique and use English letters."
+      ],
+      "examples": [
+        {
+          "input": "[{\"name\":\"Ben\",\"salary\":10},{\"name\":\"Ana\",\"salary\":20}]",
+          "output": "[{\"name\":\"Ana\",\"salary\":20},{\"name\":\"Ben\",\"salary\":10}]"
+        },
+        {
+          "input": "[]",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Sort employees by salary",
+      "category": "arrays",
+      "description": "Sort employee objects by numeric salary in ascending order.",
+      "input": "One JSON array of objects with name and salary.",
+      "output": "Print the sorted JSON array.",
+      "constraints": [
+        "Salaries are distinct numbers."
+      ],
+      "examples": [
+        {
+          "input": "[{\"name\":\"Ana\",\"salary\":50},{\"name\":\"Ben\",\"salary\":30}]",
+          "output": "[{\"name\":\"Ben\",\"salary\":30},{\"name\":\"Ana\",\"salary\":50}]"
+        },
+        {
+          "input": "[]",
+          "output": "[]"
+        }
+      ]
+    },
+    {
+      "title": "Sort a map by key",
+      "category": "arrays",
+      "description": "Sort an object's keys alphabetically.",
+      "input": "One JSON object with nonnumeric string keys.",
+      "output": "Print a JSON object with keys in alphabetical order.",
+      "constraints": [
+        "Keys contain lowercase English letters only."
+      ],
+      "examples": [
+        {
+          "input": "{\"z\":1,\"a\":2,\"m\":3}",
+          "output": "{\"a\":2,\"m\":3,\"z\":1}"
+        },
+        {
+          "input": "{\"b\":0,\"a\":1}",
+          "output": "{\"a\":1,\"b\":0}"
+        }
+      ]
+    },
+    {
+      "title": "Sort a map by value",
+      "category": "arrays",
+      "description": "Sort an object's entries by their numeric values.",
+      "input": "One JSON object with nonnumeric string keys and distinct numeric values.",
+      "output": "Print a JSON array of [key,value] pairs in ascending value order.",
+      "constraints": [
+        "Values are distinct numbers."
+      ],
+      "examples": [
+        {
+          "input": "{\"a\":3,\"b\":1,\"c\":2}",
+          "output": "[[\"b\",1],[\"c\",2],[\"a\",3]]"
+        },
+        {
+          "input": "{\"a\":-1,\"b\":-2}",
+          "output": "[[\"b\",-2],[\"a\",-1]]"
+        }
+      ]
+    },
+    {
+      "title": "Sort an array without a built-in sort",
+      "category": "arrays",
+      "description": "Sort integers in ascending order by implementing a sorting algorithm.",
+      "input": "One JSON array of integers.",
+      "output": "Print the sorted JSON array.",
+      "constraints": [
+        "Do not use Array.sort(); array length is at most 1000."
+      ],
+      "examples": [
+        {
+          "input": "[5,1,4,2,3]",
+          "output": "[1,2,3,4,5]"
+        },
+        {
+          "input": "[2,2,1]",
+          "output": "[1,2,2]"
+        }
+      ]
+    },
+    {
+      "title": "Reverse word order",
+      "category": "strings",
+      "description": "Reverse the order of words; trim and normalize whitespace to one space.",
+      "input": "Function arguments, illustrated by: [\" QA is fun \"]",
+      "output": "Return the result described in the problem statement. Example output: \"fun is QA\"",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 03.",
+        "Suggested pattern: Tokenization.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\" QA is fun \"]",
+          "output": "\"fun is QA\""
+        }
+      ]
+    },
+    {
+      "title": "Longest unique substring",
+      "category": "strings",
+      "description": "Return the maximum length of a contiguous substring without repeated ASCII characters.",
+      "input": "Function arguments, illustrated by: [\"abba\"]",
+      "output": "Return the result described in the problem statement. Example output: 2",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 16.",
+        "Suggested pattern: Sliding window.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"abba\"]",
+          "output": "2"
+        }
+      ]
+    },
+    {
+      "title": "Longest palindromic substring",
+      "category": "strings",
+      "description": "Return the longest contiguous palindrome, breaking ties by earliest start.",
+      "input": "Function arguments, illustrated by: [\"babad\"]",
+      "output": "Return the result described in the problem statement. Example output: \"bab\"",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 17.",
+        "Suggested pattern: Expand around center.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"babad\"]",
+          "output": "\"bab\""
+        }
+      ]
+    },
+    {
+      "title": "String compression",
+      "category": "strings",
+      "description": "Encode each consecutive run as character followed by count, including count 1.",
+      "input": "Function arguments, illustrated by: [\"aaabbc\"]",
+      "output": "Return the result described in the problem statement. Example output: \"a3b2c1\"",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 18.",
+        "Suggested pattern: Run-length encoding.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[\"aaabbc\"]",
+          "output": "\"a3b2c1\""
+        }
+      ]
+    },
+    {
+      "title": "Group anagrams",
+      "category": "strings",
+      "description": "Group words with the same character multiset; preserve group creation and word order.",
+      "input": "Function arguments, illustrated by: [[\"eat\", \"tea\", \"bat\"]]",
+      "output": "Return the result described in the problem statement. Example output: [[\"eat\", \"tea\"], [\"bat\"]]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 19.",
+        "Suggested pattern: HashMap + sorting.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[\"eat\", \"tea\", \"bat\"]]",
+          "output": "[[\"eat\", \"tea\"], [\"bat\"]]"
+        }
+      ]
+    },
+    {
+      "title": "Three Sum",
+      "category": "arrays",
+      "description": "Return unique ascending triplets summing to zero, ordered by sorted traversal.",
+      "input": "Function arguments, illustrated by: [[-1, 0, 1, 2, -1, -4]]",
+      "output": "Return the result described in the problem statement. Example output: [[-1, -1, 2], [-1, 0, 1]]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 36.",
+        "Suggested pattern: Sorting + two pointers.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[-1, 0, 1, 2, -1, -4]]",
+          "output": "[[-1, -1, 2], [-1, 0, 1]]"
+        }
+      ]
+    },
+    {
+      "title": "Rotate array",
+      "category": "arrays",
+      "description": "Rotate right by k positions; negative k rotates left; do not mutate input.",
+      "input": "Function arguments, illustrated by: [[1, 2, 3, 4], 1]",
+      "output": "Return the result described in the problem statement. Example output: [4, 1, 2, 3]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 37.",
+        "Suggested pattern: Modular indexing.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[1, 2, 3, 4], 1]",
+          "output": "[4, 1, 2, 3]"
+        }
+      ]
+    },
+    {
+      "title": "Maximum subarray sum",
+      "category": "arrays",
+      "description": "Return the maximum sum of a nonempty contiguous subarray, or null for empty input.",
+      "input": "Function arguments, illustrated by: [[-2, 1, -3, 4]]",
+      "output": "Return the result described in the problem statement. Example output: 4",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 38.",
+        "Suggested pattern: Kadane's algorithm.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[-2, 1, -3, 4]]",
+          "output": "4"
+        }
+      ]
+    },
+    {
+      "title": "Sort 0s, 1s and 2s",
+      "category": "arrays",
+      "description": "Sort an array containing only 0, 1 and 2; return a copy.",
+      "input": "Function arguments, illustrated by: [[2, 0, 1]]",
+      "output": "Return the result described in the problem statement. Example output: [0, 1, 2]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 41.",
+        "Suggested pattern: Dutch national flag.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[2, 0, 1]]",
+          "output": "[0, 1, 2]"
+        }
+      ]
+    },
+    {
+      "title": "Kth largest element",
+      "category": "arrays",
+      "description": "Return kth-largest value counting duplicates; invalid k returns null.",
+      "input": "Function arguments, illustrated by: [[3, 2, 3, 1], 2]",
+      "output": "Return the result described in the problem statement. Example output: 3",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 42.",
+        "Suggested pattern: Sorting.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[3, 2, 3, 1], 2]",
+          "output": "3"
+        }
+      ]
+    },
+    {
+      "title": "Product except self",
+      "category": "arrays",
+      "description": "Return at each index the product of all other values, without division; products assumed safe.",
+      "input": "Function arguments, illustrated by: [[1, 2, 3, 4]]",
+      "output": "Return the result described in the problem statement. Example output: [24, 12, 8, 6]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 43.",
+        "Suggested pattern: Prefix and suffix.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[1, 2, 3, 4]]",
+          "output": "[24, 12, 8, 6]"
+        }
+      ]
+    },
+    {
+      "title": "Subarray sum equals K",
+      "category": "arrays",
+      "description": "Count contiguous nonempty subarrays whose sum is k, including negative numbers.",
+      "input": "Function arguments, illustrated by: [[1, 1, 1], 2]",
+      "output": "Return the result described in the problem statement. Example output: 2",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 44.",
+        "Suggested pattern: Prefix sum + Map.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[1, 1, 1], 2]",
+          "output": "2"
+        }
+      ]
+    },
+    {
+      "title": "Merge overlapping intervals",
+      "category": "arrays",
+      "description": "Merge closed intervals [start,end], including touching endpoints; input ranges valid.",
+      "input": "Function arguments, illustrated by: [[[1, 3], [2, 6], [8, 10]]]",
+      "output": "Return the result described in the problem statement. Example output: [[1, 6], [8, 10]]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 45.",
+        "Suggested pattern: Sorting + scan.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[[1, 3], [2, 6], [8, 10]]]",
+          "output": "[[1, 6], [8, 10]]"
+        }
+      ]
+    },
+    {
+      "title": "Top K frequent numbers",
+      "category": "arrays",
+      "description": "Return up to k distinct values ordered by frequency descending, then number ascending.",
+      "input": "Function arguments, illustrated by: [[4, 4, 1, 1, 2], 2]",
+      "output": "Return the result described in the problem statement. Example output: [1, 4]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 52.",
+        "Suggested pattern: Map + sorting.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[4, 4, 1, 1, 2], 2]",
+          "output": "[1, 4]"
+        }
+      ]
+    },
+    {
+      "title": "Longest consecutive sequence",
+      "category": "arrays",
+      "description": "Return length of the longest consecutive integer sequence, in any order.",
+      "input": "Function arguments, illustrated by: [[100, 4, 200, 1, 3, 2]]",
+      "output": "Return the result described in the problem statement. Example output: 4",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 53.",
+        "Suggested pattern: Set.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[100, 4, 200, 1, 3, 2]]",
+          "output": "4"
+        }
+      ]
+    },
+    {
+      "title": "Sorted two sum",
+      "category": "arrays",
+      "description": "Return zero-based indices of any pair in a sorted array whose sum is target, or null.",
+      "input": "Function arguments, illustrated by: [[1, 2, 4, 7], 6]",
+      "output": "Return the result described in the problem statement. Example output: [1, 2]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 56.",
+        "Suggested pattern: Two pointers.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[1, 2, 4, 7], 6]",
+          "output": "[1, 2]"
+        }
+      ]
+    },
+    {
+      "title": "Minimum size subarray",
+      "category": "arrays",
+      "description": "For positive integers and positive target, return shortest contiguous length with sum at least target; zero if impossible.",
+      "input": "Function arguments, illustrated by: [[2, 3, 1, 2, 4, 3], 7]",
+      "output": "Return the result described in the problem statement. Example output: 2",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 58.",
+        "Suggested pattern: Variable sliding window.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[2, 3, 1, 2, 4, 3], 7]",
+          "output": "2"
+        }
+      ]
+    },
+    {
+      "title": "First and last position",
+      "category": "arrays",
+      "description": "Find first and last indices of target in ascending array, or [-1,-1].",
+      "input": "Function arguments, illustrated by: [[1, 2, 2, 2, 4], 2]",
+      "output": "Return the result described in the problem statement. Example output: [1, 3]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 61.",
+        "Suggested pattern: Binary search.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[1, 2, 2, 2, 4], 2]",
+          "output": "[1, 3]"
+        }
+      ]
+    },
+    {
+      "title": "Search rotated sorted array",
+      "category": "arrays",
+      "description": "Return target index in a rotated ascending array of distinct values, or -1.",
+      "input": "Function arguments, illustrated by: [[4, 5, 6, 7, 0, 1, 2], 0]",
+      "output": "Return the result described in the problem statement. Example output: 4",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 62.",
+        "Suggested pattern: Binary search.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[4, 5, 6, 7, 0, 1, 2], 0]",
+          "output": "4"
+        }
+      ]
+    },
+    {
+      "title": "Merge sort",
+      "category": "arrays",
+      "description": "Return ascending sorted copy using merge sort.",
+      "input": "Function arguments, illustrated by: [[4, 1, 3, 2]]",
+      "output": "Return the result described in the problem statement. Example output: [1, 2, 3, 4]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 64.",
+        "Suggested pattern: Divide and conquer.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[4, 1, 3, 2]]",
+          "output": "[1, 2, 3, 4]"
+        }
+      ]
+    },
+    {
+      "title": "Next greater element",
+      "category": "arrays",
+      "description": "For each index, return first strictly greater value to its right, or -1.",
+      "input": "Function arguments, illustrated by: [[2, 1, 3]]",
+      "output": "Return the result described in the problem statement. Example output: [3, 3, -1]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 66.",
+        "Suggested pattern: Monotonic stack.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[2, 1, 3]]",
+          "output": "[3, 3, -1]"
+        }
+      ]
+    },
+    {
+      "title": "Queue using two stacks",
+      "category": "arrays",
+      "description": "Simulate enqueue numbers and dequeue using two stacks; return dequeued values (null when empty).",
+      "input": "Function arguments, illustrated by: [[[\"enq\", 1], [\"enq\", 2], [\"deq\"], [\"deq\"]]]",
+      "output": "Return the result described in the problem statement. Example output: [1, 2]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 67.",
+        "Suggested pattern: Queue.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[[\"enq\", 1], [\"enq\", 2], [\"deq\"], [\"deq\"]]]",
+          "output": "[1, 2]"
+        }
+      ]
+    },
+    {
+      "title": "Spiral matrix traversal",
+      "category": "arrays",
+      "description": "Return elements of a rectangular matrix in clockwise spiral order.",
+      "input": "Function arguments, illustrated by: [[[1, 2], [3, 4]]]",
+      "output": "Return the result described in the problem statement. Example output: [1, 2, 4, 3]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 70.",
+        "Suggested pattern: Matrix boundaries.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[[1, 2], [3, 4]]]",
+          "output": "[1, 2, 4, 3]"
+        }
+      ]
+    },
+    {
+      "title": "Compare JSON objects deeply",
+      "category": "arrays",
+      "description": "Compare JSON-compatible values ignoring object key order but preserving array order.",
+      "input": "Function arguments, illustrated by: [{\"a\": 1, \"b\": [2]}, {\"b\": [2], \"a\": 1}]",
+      "output": "Return the result described in the problem statement. Example output: true",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 81.",
+        "Suggested pattern: Recursion.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[{\"a\": 1, \"b\": [2]}, {\"b\": [2], \"a\": 1}]",
+          "output": "true"
+        }
+      ]
+    },
+    {
+      "title": "Validate pagination",
+      "category": "arrays",
+      "description": "Given pages of IDs and expected total, return true if each ID is unique and total matches; page order irrelevant.",
+      "input": "Function arguments, illustrated by: [[[1, 2], [3]], 3]",
+      "output": "Return the result described in the problem statement. Example output: true",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 88.",
+        "Suggested pattern: Set + scan.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[[1, 2], [3]], 3]",
+          "output": "true"
+        }
+      ]
+    },
+    {
+      "title": "Detect flaky test outcomes",
+      "category": "arrays",
+      "description": "Return names that have both passed and failed across runs, first-appearance order; ignore skipped for flakiness.",
+      "input": "Function arguments, illustrated by: [[{\"name\": \"A\", \"status\": \"failed\"}, {\"name\": \"B\", \"status\": \"passed\"}, {\"name\": \"A\", \"status\": \"passed\"}]]",
+      "output": "Return the result described in the problem statement. Example output: [\"A\"]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 90.",
+        "Suggested pattern: Map of sets.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[{\"name\": \"A\", \"status\": \"failed\"}, {\"name\": \"B\", \"status\": \"passed\"}, {\"name\": \"A\", \"status\": \"passed\"}]]",
+          "output": "[\"A\"]"
+        }
+      ]
+    },
+    {
+      "title": "Compare response schemas by keys",
+      "category": "arrays",
+      "description": "Return missing dot-separated paths for required object keys, recursing only into non-array expected objects; arrays are treated as leaves.",
+      "input": "Function arguments, illustrated by: [{\"user\": {\"id\": 1, \"name\": \"x\"}}, {\"user\": {\"id\": 2}}]",
+      "output": "Return the result described in the problem statement. Example output: [\"user.name\"]",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 92.",
+        "Suggested pattern: Recursion.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[{\"user\": {\"id\": 1, \"name\": \"x\"}}, {\"user\": {\"id\": 2}}]",
+          "output": "[\"user.name\"]"
+        }
+      ]
+    },
+    {
+      "title": "Detect overlapping bookings",
+      "category": "arrays",
+      "description": "Check whether valid half-open time intervals overlap; touching endpoints are not overlaps; positive lengths only.",
+      "input": "Function arguments, illustrated by: [[[1, 3], [2, 5]]]",
+      "output": "Return the result described in the problem statement. Example output: true",
+      "constraints": [
+        "Source: DSA with TypeScript PDF, Problem 95.",
+        "Suggested pattern: Sort + scan.",
+        "Follow the edge-case behavior stated in the description."
+      ],
+      "examples": [
+        {
+          "input": "[[[1, 3], [2, 5]]]",
+          "output": "true"
+        }
+      ]
+    }
+  ],
+  "hard": []
+}

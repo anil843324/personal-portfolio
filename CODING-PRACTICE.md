@@ -1,6 +1,6 @@
 # Editing coding practice questions
 
-The coding page reads `problems-data.json`. Questions are grouped under `easy` and `medium`.
+The coding page reads `dsa-data.json`. Questions are grouped under `easy`, `medium`, and `hard`.
 Each question has a title, category, description, input format, output format, constraints and examples.
 To add an example, add another object with `input` and `output` to that question's `examples` list.
 Use `\n` inside a JSON string for a new line.
