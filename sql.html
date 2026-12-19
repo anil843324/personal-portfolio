@@ -94,8 +94,9 @@
         </div>
       </header>
       <div class="editor-wrap"><span>1</span><label class="sr-only" for="sqlEditor">SQL query</label><textarea id="sqlEditor" spellcheck="false" autocomplete="off" autocapitalize="off" aria-autocomplete="list" aria-controls="sqlSuggestions" placeholder="-- Write your SQL query here"></textarea><div id="sqlSuggestions" class="sql-suggestions" hidden role="listbox" aria-label="SQL suggestions"></div></div>
+      <div id="outputResizer" class="output-resizer" role="separator" aria-orientation="horizontal" aria-label="Resize SQL editor and query output"></div>
       <section class="output-pane" aria-labelledby="outputHeading">
-        <div class="output-heading"><span id="outputHeading">Query output</span><span>Run the query to view a result grid</span></div>
+        <div class="output-heading"><span id="outputHeading">Query output</span><span id="outputMeta">Run the query to view a result grid</span></div>
         <div id="resultPanel" class="result-panel"><p class="empty-state">Your query result will appear here.</p></div>
       </section>
     </section>

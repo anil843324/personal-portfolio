@@ -108,7 +108,7 @@
     title: document.getElementById('challengeTitle'), prompt: document.getElementById('challengePrompt'), hint: document.getElementById('hintBox'),
     solution: document.getElementById('solutionBox'), solutionQuery: document.getElementById('solutionQuery'), showHint: document.getElementById('showHint'),
     showSolution: document.getElementById('showSolution'), copySolution: document.getElementById('copySolution'), clearEditor: document.getElementById('clearEditor'), complete: document.getElementById('markComplete'),
-    progress: document.getElementById('progressText'), editor: document.getElementById('sqlEditor'), suggestions: document.getElementById('sqlSuggestions'), run: document.getElementById('runQuery'),
+    progress: document.getElementById('progressText'), editor: document.getElementById('sqlEditor'), suggestions: document.getElementById('sqlSuggestions'), outputMeta: document.getElementById('outputMeta'), outputResizer: document.getElementById('outputResizer'), run: document.getElementById('runQuery'),
     check: document.getElementById('checkQuery'), reset: document.getElementById('resetLab'), result: document.getElementById('resultPanel'), modeMessage: document.getElementById('modeMessage'),
     expectedResult: document.getElementById('expectedResult'),
     schemaExplorer: document.getElementById('schemaExplorer'), tableModal: document.getElementById('tableModal'),
@@ -243,10 +243,15 @@
     elements.complete.classList.toggle('is-complete', Boolean(isComplete));
   };
   const renderResult = (results, message) => {
+    elements.result.scrollTop = 0;
+    elements.result.scrollLeft = 0;
     if (!results.length) {
+      elements.outputMeta.textContent = 'Statement completed with no result rows';
       elements.result.innerHTML = '<p class="result-success">' + escapeHtml(message || 'Statement executed successfully. The query returned no result rows.') + '</p>';
       return;
     }
+    const rowCount = results.reduce((total, result) => total + result.values.length, 0);
+    elements.outputMeta.textContent = rowCount + ' row' + (rowCount === 1 ? '' : 's') + ' returned';
     const grids = results.map(result => {
       const headings = result.columns.map(column => '<th>' + escapeHtml(column) + '</th>').join('');
       const rows = result.values.map(row => '<tr>' + row.map(value => '<td>' + escapeHtml(value) + '</td>').join('') + '</tr>').join('');
@@ -423,6 +428,7 @@
     elements.editor.value = '';
     closeSuggestions();
     elements.complete.disabled = true;
+    elements.outputMeta.textContent = 'Run the query to view a result grid';
     elements.result.innerHTML = '<p class="result-empty">Write a SELECT query and choose <strong>Run query</strong>.</p>';
     renderExpectedResult();
     renderProgress();
@@ -431,6 +437,7 @@
     const query = elements.editor.value.trim();
     if (!query) {
       elements.result.innerHTML = '<p class="result-error">Write a query before running it.</p>';
+      elements.outputMeta.textContent = 'Write a query first';
       return;
     }
     try {
@@ -439,12 +446,14 @@
       elements.complete.disabled = false;
     } catch (error) {
       elements.result.innerHTML = '<p class="result-error">' + escapeHtml(error.message) + '</p>';
+      elements.outputMeta.textContent = 'Query needs attention';
     }
   };
   const checkQuery = () => {
     const query = elements.editor.value.trim();
     if (!query) {
       elements.result.innerHTML = '<p class="result-error">Write a query before checking it.</p>';
+      elements.outputMeta.textContent = 'Write a query first';
       return;
     }
     try {
@@ -461,6 +470,7 @@
       }
     } catch (error) {
       elements.result.innerHTML = '<p class="result-error">' + escapeHtml(error.message) + '</p>';
+      elements.outputMeta.textContent = 'Query needs attention';
     }
   };
   const resetDatabase = () => {
@@ -522,6 +532,14 @@
         }
       }
     });
+    const blockMockPaste = event => {
+      if (mode !== 'mock') return;
+      event.preventDefault();
+      closeSuggestions();
+      elements.result.innerHTML = '<p class="result-error">Paste is disabled in Mock interview mode. Type the query yourself.</p>';
+    };
+    elements.editor.addEventListener('paste', blockMockPaste);
+    elements.editor.addEventListener('drop', blockMockPaste);
     elements.run.addEventListener('click', runQuery);
     elements.check.addEventListener('click', checkQuery);
     elements.clearEditor.addEventListener('click', () => {
@@ -530,7 +548,36 @@
       if (currentProblem) delete drafts[currentProblem.id];
       saveProgress();
       elements.result.innerHTML = '<p class="result-empty">Editor cleared. Write a new query, then choose <strong>Run query</strong>.</p>';
+      elements.outputMeta.textContent = 'Editor cleared';
       elements.editor.focus();
+    });
+    elements.outputResizer.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      const studio = elements.outputResizer.parentElement;
+      const toolbarHeight = studio.querySelector('.editor-toolbar').getBoundingClientRect().height;
+      const splitterHeight = elements.outputResizer.getBoundingClientRect().height;
+      const minimumEditorHeight = 160;
+      const minimumOutputHeight = 155;
+      const initialOutputHeight = document.querySelector('.output-pane').getBoundingClientRect().height;
+      const startY = event.clientY;
+      const setOutputHeight = clientY => {
+        const availableHeight = studio.clientHeight - toolbarHeight - splitterHeight;
+        const wantedOutputHeight = initialOutputHeight + (startY - clientY);
+        const outputHeight = Math.max(minimumOutputHeight, Math.min(availableHeight - minimumEditorHeight, wantedOutputHeight));
+        const editorHeight = availableHeight - outputHeight;
+        studio.style.gridTemplateRows = toolbarHeight + 'px ' + editorHeight + 'px ' + splitterHeight + 'px ' + outputHeight + 'px';
+      };
+      const stopResize = () => {
+        document.body.classList.remove('is-resizing-output');
+        window.removeEventListener('pointermove', moveResize);
+        window.removeEventListener('pointerup', stopResize);
+      };
+      const moveResize = moveEvent => setOutputHeight(moveEvent.clientY);
+      event.preventDefault();
+      document.body.classList.add('is-resizing-output');
+      elements.outputResizer.setPointerCapture?.(event.pointerId);
+      window.addEventListener('pointermove', moveResize);
+      window.addEventListener('pointerup', stopResize);
     });
     elements.reset.addEventListener('click', resetDatabase);
     elements.suggestions.addEventListener('mousedown', event => {
