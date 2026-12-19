@@ -10,44 +10,46 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="sql.css">
   <link rel="stylesheet" href="sql-interactions.css">
+  <link rel="stylesheet" href="sql-practice-readability.css">
 </head>
-<body data-mode="practice">
+<body data-mode="learn">
   <a class="skip-link" href="#sqlEditor">Skip to SQL editor</a>
   <header class="app-header">
     <a class="brand" href="index.html" aria-label="Anil Kumar, home">anil<span>.</span></a><i class="header-divider" aria-hidden="true"></i><span class="header-title">SQL practice</span>
-    <nav class="mode-switcher" aria-label="Practice mode">
-      <button type="button" data-mode="learn" aria-pressed="false">Learn</button>
-      <button type="button" data-mode="practice" aria-pressed="true">Practice</button>
+    <nav class="mode-switcher" aria-label="SQL mode">
+      <button type="button" data-mode="learn" aria-pressed="true">Learn</button>
+      <button type="button" data-mode="practice" aria-pressed="false">Practice</button>
       <button type="button" data-mode="mock" aria-pressed="false">Mock interview</button>
     </nav>
     <div class="header-links"><a href="compiler.html">DSA</a><a href="index.html">Portfolio</a></div>
   </header>
 
-  <section class="control-bar" aria-label="SQL practice controls">
-    <div class="control-group"><label for="challengeSelect">Challenge</label><select id="challengeSelect" disabled></select></div>
+  <section class="control-bar" hidden aria-label="SQL practice controls">
+    <div class="control-group challenge-control"><span id="challengePickerLabel">Challenge</span><div id="challengePicker" class="challenge-picker"><button id="challengePickerButton" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="challengePickerLabel challengePickerValue" disabled><span id="challengePickerValue">Loading challenges...</span><span class="challenge-picker-caret" aria-hidden="true"></span></button><div id="challengePickerMenu" class="challenge-picker-menu" hidden><div id="challengePickerOptions" class="challenge-picker-options" role="listbox" aria-label="SQL challenges"></div></div></div><select id="challengeSelect" class="challenge-native-select" disabled tabindex="-1" aria-hidden="true"></select></div>
     <div class="control-group topic-control"><span>Topic</span><strong id="challengeTopic">Loading</strong></div>
     <div class="control-group engine-control"><span>Engine</span><strong>SQLite browser lab</strong></div>
     <button id="resetLab" class="utility-button" type="button">Reset data</button>
   </section>
 
-  <section class="task-banner" aria-live="polite"><span>YOUR SQL TASK</span><p id="challengePrompt">Loading the SQL practice path...</p></section>
+  <section class="task-banner" hidden aria-live="polite"><span>YOUR SQL TASK</span><p id="challengePrompt">Loading the SQL practice path...</p></section>
 
-  <section id="learningView" class="learning-view" hidden aria-labelledby="learningHeading">
+  <section id="learningView" class="learning-view" aria-labelledby="learningHeading">
     <header class="learning-hero">
       <div>
         <span class="learning-eyebrow">SQL MASTERY PATH</span>
         <h1 id="learningHeading">Learn the foundations.<br><em>Then make them useful.</em></h1>
-        <p>Follow the complete path from relational database basics to interview-ready QA validation. Every module comes from your SQL study guide and leads into hands-on practice.</p>
-        <div class="learning-actions"><button id="startLearningPractice" type="button">Start practising</button><span id="learningProgress">Preparing your progress...</span></div>
+        <p>Follow the complete path from relational database basics to interview-ready QA validation. Every module turns your SQL study guide into a focused lesson.</p>
+        <div class="learning-actions"><span>40 guided lessons · 50 coding problems · 4 capstone projects</span></div>
       </div>
       <aside class="learning-promise"><span>YOUR OUTCOME</span><strong>Write, test and explain SQL with confidence.</strong><p>40 lessons · 50 practical challenges · 4 capstone projects</p></aside>
     </header>
 
     <div class="learning-layout">
-      <section class="curriculum-panel" aria-labelledby="curriculumHeading">
-        <div class="learning-section-heading"><div><span>CURRICULUM</span><h2 id="curriculumHeading">Your guided SQL route</h2></div><p>Open a module, learn the concepts, then switch to Practice and prove them in the browser lab.</p></div>
+      <aside class="curriculum-panel" aria-labelledby="curriculumHeading">
+        <div class="learning-section-heading"><div><span>COURSE MAP</span><h2 id="curriculumHeading">40 lessons</h2></div><p>Choose one lesson to read.</p></div>
         <div id="learningModules" class="learning-modules"></div>
-      </section>
+      </aside>
+      <section id="lessonReader" class="lesson-reader" aria-live="polite" aria-labelledby="lessonReaderTitle"></section>
       <aside class="learning-sidebar">
         <section class="learning-checklist"><span>HOW TO LEARN</span><ol><li>Read one lesson and write down the result you expect.</li><li>Use the synthetic tables to test that expectation.</li><li>Check the answer only after your first attempt.</li><li>Explain your query before marking it complete.</li></ol></section>
         <section class="learning-callout"><span>TIP</span><p>SQL becomes memorable when you predict the rows before you run the query.</p></section>
@@ -55,7 +57,7 @@
     </div>
   </section>
 
-  <main class="workspace">
+  <main class="workspace" hidden>
     <aside class="schema-sidebar" aria-label="Practice database">
       <div class="sidebar-heading"><div><span>DATABASE</span><h1>sql_sdet_lab</h1></div><i title="Synthetic data ready"></i></div>
       <p>Fictional data for safe QA and SDET practice.</p>
@@ -86,11 +88,12 @@
         <div class="editor-actions">
           <button id="runQuery" class="run-button" type="button" disabled>Run <kbd>Ctrl/Cmd Enter</kbd></button>
           <button id="checkQuery" class="tool-button" type="button" disabled>Check</button>
-          <button id="showHint" class="tool-button" type="button">Hint</button>
-          <button id="showSolution" class="reference-button" type="button">Reference</button>
+          <button id="clearEditor" class="tool-button" type="button" disabled>Clear editor</button>
+          <button id="showHint" class="tool-button" type="button" aria-controls="hintBox" aria-expanded="false">Hint</button>
+          <button id="showSolution" class="reference-button" type="button" aria-controls="solutionBox" aria-expanded="false">Reference</button>
         </div>
       </header>
-      <div class="editor-wrap"><span>1</span><label class="sr-only" for="sqlEditor">SQL query</label><textarea id="sqlEditor" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="-- Write your SQL query here"></textarea></div>
+      <div class="editor-wrap"><span>1</span><label class="sr-only" for="sqlEditor">SQL query</label><textarea id="sqlEditor" spellcheck="false" autocomplete="off" autocapitalize="off" aria-autocomplete="list" aria-controls="sqlSuggestions" placeholder="-- Write your SQL query here"></textarea><div id="sqlSuggestions" class="sql-suggestions" hidden role="listbox" aria-label="SQL suggestions"></div></div>
       <section class="output-pane" aria-labelledby="outputHeading">
         <div class="output-heading"><span id="outputHeading">Query output</span><span>Run the query to view a result grid</span></div>
         <div id="resultPanel" class="result-panel"><p class="empty-state">Your query result will appear here.</p></div>
@@ -106,15 +109,9 @@
         <p id="progressText">0 of 50 challenges completed</p>
       </section>
 
-      <section id="hintBox" class="assist-box" hidden></section>
-      <section id="solutionBox" class="reference-box" hidden>
-        <div class="panel-title"><span>REFERENCE QUERY</span><button id="copySolution" type="button">Copy</button></div>
-        <pre id="solutionQuery"></pre>
-      </section>
-
       <section class="expected-panel">
         <div class="panel-title"><span>EXPECTED OUTPUT</span><small>Reveal after an honest attempt</small></div>
-        <p>Use <strong>Reference</strong> to compare the SQL approach. Then run it in the editor and inspect the same synthetic result grid.</p>
+        <div id="expectedResult" class="expected-result" aria-live="polite"><p>Expected rows will appear when you select a challenge.</p></div>
       </section>
 
       <section class="lab-status">
@@ -129,6 +126,19 @@
     <section class="modal-card">
       <header><div><span>SAMPLE DATA</span><h2 id="tableModalTitle">Table rows</h2></div><button id="closeTableModal" type="button" aria-label="Close sample data">×</button></header>
       <div id="tableModalBody" class="modal-body"></div>
+    </section>
+  </div>
+  <div id="assistModal" class="assist-modal" hidden role="dialog" aria-modal="true" aria-labelledby="assistModalTitle">
+    <div class="modal-backdrop" data-close-assist></div>
+    <section class="assist-modal-card">
+      <header><div><span id="assistModalLabel">PRACTICE HELP</span><h2 id="assistModalTitle">Hint</h2></div><button id="closeAssist" type="button" aria-label="Close help">×</button></header>
+      <div class="assist-modal-body">
+        <section id="hintBox" class="assist-box" hidden></section>
+        <section id="solutionBox" class="reference-box" hidden>
+          <div class="panel-title"><span>REFERENCE QUERY</span><button id="copySolution" type="button">Copy</button></div>
+          <pre id="solutionQuery"></pre>
+        </section>
+      </div>
     </section>
   </div>
 

@@ -4,6 +4,15 @@
   const CDN_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.16.0/';
   const STORAGE_KEY = 'sql-lab-progress-v1';
   const DRAFTS_KEY = 'sql-lab-drafts-v1';
+  const LAB_TABLES = Object.freeze(['employees', 'departments', 'customers', 'accounts', 'loans', 'payments', 'ledger', 'products', 'orders', 'order_items', 'order_payments', 'refunds', 'api_audit', 'employee_stage']);
+  const SQL_KEYWORDS = Object.freeze([
+    ['SELECT', 'SELECT ', 'SQL keyword'], ['FROM', 'FROM ', 'SQL keyword'], ['WHERE', 'WHERE ', 'SQL keyword'], ['AND', 'AND ', 'SQL keyword'], ['OR', 'OR ', 'SQL keyword'],
+    ['ORDER BY', 'ORDER BY ', 'SQL keyword'], ['GROUP BY', 'GROUP BY ', 'SQL keyword'], ['HAVING', 'HAVING ', 'SQL keyword'], ['INNER JOIN', 'INNER JOIN ', 'SQL keyword'],
+    ['LEFT JOIN', 'LEFT JOIN ', 'SQL keyword'], ['JOIN', 'JOIN ', 'SQL keyword'], ['ON', 'ON ', 'SQL keyword'], ['AS', 'AS ', 'SQL keyword'], ['DISTINCT', 'DISTINCT ', 'SQL keyword'],
+    ['INSERT INTO', 'INSERT INTO ', 'SQL keyword'], ['VALUES', 'VALUES ', 'SQL keyword'], ['UPDATE', 'UPDATE ', 'SQL keyword'], ['SET', 'SET ', 'SQL keyword'],
+    ['DELETE FROM', 'DELETE FROM ', 'SQL keyword'], ['LIMIT', 'LIMIT ', 'SQL keyword'], ['OFFSET', 'OFFSET ', 'SQL keyword'], ['COUNT(*)', 'COUNT(*)', 'SQL function'],
+    ['SUM()', 'SUM()', 'SQL function'], ['AVG()', 'AVG()', 'SQL function'], ['MIN()', 'MIN()', 'SQL function'], ['MAX()', 'MAX()', 'SQL function']
+  ].map(([label, insert, detail]) => ({ label, insert, detail, type: 'keyword' })));
   const LAB_SEED = [
     "PRAGMA foreign_keys = ON;",
     "CREATE TABLE departments (dept_id INTEGER PRIMARY KEY, dept_name TEXT NOT NULL);",
@@ -92,25 +101,32 @@
   const elements = {
     status: document.getElementById('labStatus'), roadmap: document.getElementById('roadmapModules'), capstones: document.getElementById('capstoneList'),
     controls: document.querySelector('.control-bar'), taskBanner: document.querySelector('.task-banner'), workspace: document.querySelector('.workspace'),
-    learningView: document.getElementById('learningView'), learningModules: document.getElementById('learningModules'), learningProgress: document.getElementById('learningProgress'), startLearningPractice: document.getElementById('startLearningPractice'),
+    learningView: document.getElementById('learningView'), learningModules: document.getElementById('learningModules'), lessonReader: document.getElementById('lessonReader'),
     select: document.getElementById('challengeSelect'), level: document.getElementById('challengeLevel'), topic: document.getElementById('challengeTopic'),
+    challengePicker: document.getElementById('challengePicker'), challengePickerButton: document.getElementById('challengePickerButton'), challengePickerValue: document.getElementById('challengePickerValue'),
+    challengePickerMenu: document.getElementById('challengePickerMenu'), challengePickerOptions: document.getElementById('challengePickerOptions'),
     title: document.getElementById('challengeTitle'), prompt: document.getElementById('challengePrompt'), hint: document.getElementById('hintBox'),
     solution: document.getElementById('solutionBox'), solutionQuery: document.getElementById('solutionQuery'), showHint: document.getElementById('showHint'),
-    showSolution: document.getElementById('showSolution'), copySolution: document.getElementById('copySolution'), complete: document.getElementById('markComplete'),
-    progress: document.getElementById('progressText'), editor: document.getElementById('sqlEditor'), run: document.getElementById('runQuery'),
+    showSolution: document.getElementById('showSolution'), copySolution: document.getElementById('copySolution'), clearEditor: document.getElementById('clearEditor'), complete: document.getElementById('markComplete'),
+    progress: document.getElementById('progressText'), editor: document.getElementById('sqlEditor'), suggestions: document.getElementById('sqlSuggestions'), run: document.getElementById('runQuery'),
     check: document.getElementById('checkQuery'), reset: document.getElementById('resetLab'), result: document.getElementById('resultPanel'), modeMessage: document.getElementById('modeMessage'),
+    expectedResult: document.getElementById('expectedResult'),
     schemaExplorer: document.getElementById('schemaExplorer'), tableModal: document.getElementById('tableModal'),
     tableModalTitle: document.getElementById('tableModalTitle'), tableModalBody: document.getElementById('tableModalBody'),
-    closeTableModal: document.getElementById('closeTableModal')
+    closeTableModal: document.getElementById('closeTableModal'), assistModal: document.getElementById('assistModal'),
+    assistModalLabel: document.getElementById('assistModalLabel'), assistModalTitle: document.getElementById('assistModalTitle'), closeAssist: document.getElementById('closeAssist')
   };
 
   let catalog;
+  let moduleSixSource;
   let database;
   let currentProblem;
-  let mode = 'practice';
+  let mode = 'learn';
   let completed = new Set();
   let drafts = {};
   let selectedChapter = 1;
+  let visibleSuggestions = [];
+  let activeSuggestionIndex = -1;
 
   const escapeHtml = value => String(value === null ? 'NULL' : value).replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[character]));
   const problemLabel = problem => String(problem.id).padStart(2, '0') + ' · ' + problem.title;
@@ -141,24 +157,15 @@
     elements.taskBanner.hidden = isLearning;
     elements.workspace.hidden = isLearning;
     elements.learningView.hidden = !isLearning;
-    document.querySelectorAll('[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+    document.querySelectorAll('.mode-switcher [data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     elements.showHint.disabled = mode === 'mock';
     elements.showSolution.disabled = mode === 'mock';
-    elements.hint.hidden = true;
-    elements.solution.hidden = true;
+    closeAssist();
     if (mode === 'learn') elements.modeMessage.textContent = 'Learn mode shows the hint first. Read it, predict the rows, then run your own query.';
     else if (mode === 'mock') elements.modeMessage.textContent = 'Mock interview mode hides hints and reference SQL. Explain your query choices aloud.';
     else elements.modeMessage.textContent = 'Write the query yourself. Use the reference only after you can explain your approach.';
   };
 
-  const relatedProblemsForChapter = chapterNumber => {
-    if (chapterNumber >= 37) return catalog.practiceProblems;
-    if (chapterNumber >= 31) return catalog.practiceProblems.slice(40, 50);
-    if (chapterNumber >= 21) return catalog.practiceProblems.slice(30, 40);
-    if (chapterNumber >= 14) return catalog.practiceProblems.slice(20, 30);
-    if (chapterNumber >= 10) return catalog.practiceProblems.slice(10, 20);
-    return catalog.practiceProblems.slice(0, 10);
-  };
   const learningContextFor = chapterNumber => LEARNING_CONTEXTS.find(context => chapterNumber <= context.through) || LEARNING_CONTEXTS[LEARNING_CONTEXTS.length - 1];
   const exampleGridMarkup = query => {
     try {
@@ -168,30 +175,61 @@
       const rows = result.values.slice(0, 10).map(row => '<tr>' + row.map(value => '<td>' + escapeHtml(value) + '</td>').join('') + '</tr>').join('');
       return '<div class="example-result"><span>RESULT GRID / EXPECTED OBSERVATION</span><table><thead><tr>' + headings + '</tr></thead><tbody>' + rows + '</tbody></table><p>' + result.values.length + ' row' + (result.values.length === 1 ? '' : 's') + ' returned.</p></div>';
     } catch (error) {
-      return '<p class="example-result-empty">Run this example in the practice lab to inspect its result.</p>';
+      return '<p class="example-result-empty">The example result will appear after the lesson database loads.</p>';
     }
   };
-  const lessonDetailMarkup = chapterNumber => {
+  const sourceReaderHeader = (chapter, label, description) => '<header>' + (label ? '<span>' + label + '</span>' : '') + '<h2 id="lessonReaderTitle">' + String(chapter.number).padStart(2, '0') + '. ' + escapeHtml(chapter.title) + '</h2>' + (description ? '<p>' + escapeHtml(description) + '</p>' : '') + '</header>';
+  const interviewQuestionsMarkup = chapter => '<article class="lesson-reader-card source-reader"><header><span>INTERVIEW Q&A</span><h2 id="lessonReaderTitle">' + String(chapter.number).padStart(2, '0') + '. ' + escapeHtml(chapter.title) + '</h2><p>Open one answer at a time as you study.</p></header><section class="source-question-list">' + moduleSixSource.interviewQuestions.map(item => '<details><summary><span>' + String(item.number).padStart(3, '0') + '</span><strong>' + escapeHtml(item.question) + '</strong></summary><p>' + escapeHtml(item.answer) + '</p></details>').join('') + '</section></article>';
+  const codingProblemsMarkup = chapter => {
+    const levels = [1, 2, 3, 4, 5];
+    const lists = levels.map(level => {
+      const problems = catalog.practiceProblems.filter(problem => problem.level === level);
+      const topic = problems[0].topic;
+      return '<section class="coding-level"><header><span>LEVEL ' + level + '</span><strong>' + escapeHtml(topic) + '</strong><small>' + problems.length + ' questions</small></header><ol start="' + problems[0].id + '">' + problems.map(problem => '<li>' + escapeHtml(problem.title) + '</li>').join('') + '</ol></section>';
+    }).join('');
+    return '<article class="lesson-reader-card source-reader">' + sourceReaderHeader(chapter, 'CODING WORKBOOK', 'The complete set of 50 coding problems, grouped by five levels. Read the prompt and plan your answer before writing SQL.') + '<section class="coding-problem-list">' + lists + '</section></article>';
+  };
+  const scenarioQuestionsMarkup = chapter => '<article class="lesson-reader-card source-reader">' + sourceReaderHeader(chapter, 'SDET SCENARIOS', 'Open a case to study its validation approach and evidence.') + '<section class="source-question-list scenario-list">' + moduleSixSource.scenarioQuestions.map(item => '<details><summary><span>CASE ' + String(item.number).padStart(2, '0') + '</span><strong>' + escapeHtml(item.title) + '</strong></summary><p>' + escapeHtml(item.guidance) + '</p></details>').join('') + '</section></article>';
+  const mockInterviewMarkup = chapter => {
+    const rounds = [
+      { title: 'Foundation', time: '20 minutes', warmup: 'What is SQL? What is a primary key?', problems: [1, 4, 6, 8, 10], theory: '1, 4, 11, 16, 25' },
+      { title: 'Joins and grouping', time: '25 minutes', warmup: 'What is GROUP BY? How do you find duplicates?', problems: [13, 21, 23, 25, 27], theory: '36, 39, 42, 47, 50' },
+      { title: 'Advanced SQL', time: '30 minutes', warmup: 'How do you find the second-highest distinct salary? What is a CTE?', problems: [32, 34, 37, 39, 40], theory: '40, 57, 60, 63, 65' },
+      { title: 'SDET and transactions', time: '30 minutes', warmup: 'Explain ACID. COMMIT versus ROLLBACK?', problems: [41, 42, 46, 48, 50], theory: '75, 76, 89, 92, 95' }
+    ];
+    const roundCards = rounds.map((round, index) => '<section class="mock-round"><header><span>ROUND ' + String(index + 1).padStart(2, '0') + '</span><h3>' + escapeHtml(round.title) + '</h3><strong>' + escapeHtml(round.time) + '</strong></header><p class="mock-warmup"><b>Warm-up theory:</b> ' + escapeHtml(round.warmup) + '</p><ol>' + round.problems.map(id => { const problem = catalog.practiceProblems.find(item => item.id === id); return '<li><b>' + String(id).padStart(2, '0') + '</b><span>' + escapeHtml(problem.title) + '</span></li>'; }).join('') + '</ol><p class="mock-theory"><b>Related theory:</b> Interview questions ' + escapeHtml(round.theory) + '.</p></section>').join('');
+    return '<article class="lesson-reader-card source-reader">' + sourceReaderHeader(chapter, 'MOCK INTERVIEWS', 'Complete one timed round, explain your choices aloud, then score your own answer.') + '<section class="mock-intro"><strong>Scoring rubric</strong><p>2 points: correct SQL, correct result grain, relevant NULL/tie/missing-row handling, and a clear explanation. 1 point: a minor fix or partial logic. 0 points: an incorrect approach.</p></section><div class="mock-rounds">' + roundCards + '</div></article>';
+  };
+  const sourceLessonMarkup = chapter => {
+    if (moduleSixSource) {
+      if (chapter.number === 37) return interviewQuestionsMarkup(chapter);
+      if (chapter.number === 38) return codingProblemsMarkup(chapter);
+      if (chapter.number === 39) return scenarioQuestionsMarkup(chapter);
+      if (chapter.number === 40) return mockInterviewMarkup(chapter);
+    }
+    return '';
+  };
+  const lessonReaderMarkup = chapterNumber => {
     const chapter = catalog.chapters.find(item => item.number === chapterNumber);
+    const sourceMarkup = sourceLessonMarkup(chapter);
+    if (sourceMarkup) return sourceMarkup;
     const guide = LESSON_GUIDES[chapterNumber];
     const context = learningContextFor(chapterNumber);
-    const related = relatedProblemsForChapter(chapterNumber);
     const concepts = guide.points.map(point => '<li>' + escapeHtml(point) + '</li>').join('');
-    const examples = context.examples.map((example, index) => '<section class="worked-example"><h5>Example ' + (index + 1) + '. ' + escapeHtml(example.title) + '</h5><pre>' + escapeHtml(example.query) + '</pre><p><strong>How it works:</strong> ' + escapeHtml(example.explanation) + '</p>' + exampleGridMarkup(example.query) + '</section>').join('');
-    const challenges = related.map(problem => '<button class="learning-challenge" type="button" data-open-problem="' + problem.id + '"><small>CHALLENGE ' + String(problem.id).padStart(2, '0') + ' · ' + escapeHtml(problem.topic) + '</small><strong>' + escapeHtml(problem.title) + '</strong><span>Open in practice &rarr;</span></button>').join('');
-    return '<li class="lesson-detail"><article aria-label="Chapter ' + String(chapterNumber).padStart(2, '0') + ' learning details"><header><span>PART ' + String(chapterNumber).padStart(2, '0') + ' / SQL LEARNING</span><h4>' + String(chapterNumber).padStart(2, '0') + '. ' + escapeHtml(chapter.title) + '</h4></header><section class="lesson-explanation"><h5>Concept in simple English</h5><p>' + escapeHtml(guide.intro) + '</p></section><section class="lesson-analogy"><strong>Think of it like this</strong><p>' + escapeHtml(context.analogy) + '</p></section><section class="lesson-concepts"><span>WHAT YOU WILL LEARN</span><ul>' + concepts + '</ul></section><section class="worked-examples"><h5>Worked examples</h5>' + examples + '</section><section class="lesson-mistake"><h5>Common mistake</h5><p>' + escapeHtml(context.mistake) + '</p></section><section class="lesson-qa"><strong>Use it in QA</strong><p>' + escapeHtml(context.qa) + '</p></section><section class="related-challenges"><div><span>PRACTISE WITHOUT LOOKING AT ANSWERS</span><p>' + related.length + ' related challenge' + (related.length === 1 ? '' : 's') + ' available in the browser lab.</p></div><div class="learning-challenge-list">' + challenges + '</div></section></article></li>';
+    const examples = context.examples.map((example, index) => '<details class="worked-example"' + (index === 0 ? ' open' : '') + '><summary><span>EXAMPLE ' + String(index + 1).padStart(2, '0') + '</span><strong>' + escapeHtml(example.title) + '</strong><i>Worked answer</i></summary><div class="worked-answer"><pre>' + escapeHtml(example.query) + '</pre><p><strong>How it works:</strong> ' + escapeHtml(example.explanation) + '</p>' + exampleGridMarkup(example.query) + '</div></details>').join('');
+    return '<article class="lesson-reader-card" aria-label="Chapter ' + String(chapterNumber).padStart(2, '0') + ' learning details"><header><span>PART ' + String(chapterNumber).padStart(2, '0') + ' / SQL LEARNING</span><h2 id="lessonReaderTitle">' + String(chapterNumber).padStart(2, '0') + '. ' + escapeHtml(chapter.title) + '</h2></header><section class="lesson-explanation"><h3>Concept in simple English</h3><p>' + escapeHtml(guide.intro) + '</p></section><section class="lesson-analogy"><strong>Think of it like this</strong><p>' + escapeHtml(context.analogy) + '</p></section><section class="lesson-concepts"><span>WHAT YOU WILL LEARN</span><ul>' + concepts + '</ul></section><section class="worked-examples"><h3>Worked examples</h3>' + examples + '</section><section class="lesson-mistake"><h3>Common mistake</h3><p>' + escapeHtml(context.mistake) + '</p></section><section class="lesson-qa"><strong>Use it in QA</strong><p>' + escapeHtml(context.qa) + '</p></section></article>';
   };
   const renderRoadmap = () => {
     elements.learningModules.innerHTML = catalog.modules.map((module, index) => {
       const lessons = module.chapters.map(number => {
         const chapter = catalog.chapters.find(item => item.number === number);
         const active = number === selectedChapter;
-        const lesson = '<li class="lesson-entry"><button type="button" data-chapter="' + number + '" aria-pressed="' + active + '"' + (active ? ' class="is-active"' : '') + '><b>' + String(number).padStart(2, '0') + '</b><span>' + escapeHtml(chapter.title) + '</span><i aria-hidden="true">&rarr;</i></button></li>';
-        return lesson + (active ? lessonDetailMarkup(number) : '');
+        return '<li class="lesson-entry"><button type="button" data-chapter="' + number + '" aria-pressed="' + active + '"' + (active ? ' class="is-active"' : '') + '><b>' + String(number).padStart(2, '0') + '</b><span>' + escapeHtml(chapter.title) + '</span></button></li>';
       }).join('');
       const isOpen = index === 0 || module.chapters.includes(selectedChapter);
-      return '<details class="learning-module"' + (isOpen ? ' open' : '') + '><summary><span class="module-number">MODULE ' + escapeHtml(module.number) + '</span><div><h3>' + escapeHtml(module.title) + '</h3><p>' + escapeHtml(module.summary) + '</p></div><small>' + escapeHtml(module.chapterRange) + '<br>' + module.chapters.length + ' lessons</small></summary><ol>' + lessons + '</ol></details>';
+      return '<details class="course-module"' + (isOpen ? ' open' : '') + '><summary><span>MODULE ' + escapeHtml(module.number) + '</span><strong>' + escapeHtml(module.title) + '</strong><i>' + module.chapters.length + '</i></summary><ol class="course-lesson-list">' + lessons + '</ol></details>';
     }).join('');
+    elements.lessonReader.innerHTML = lessonReaderMarkup(selectedChapter);
   };
   const renderCapstones = () => {
     elements.capstones.innerHTML = catalog.capstones.map(capstone => '<article class="capstone-card"><span>CAPSTONE ' + escapeHtml(capstone.number) + '</span><h3>' + escapeHtml(capstone.title) + '</h3><p>' + escapeHtml(capstone.description) + '</p></article>').join('');
@@ -203,7 +241,6 @@
     const isComplete = currentProblem && completed.has(currentProblem.id);
     elements.complete.textContent = isComplete ? 'Completed ✓' : 'Mark complete';
     elements.complete.classList.toggle('is-complete', Boolean(isComplete));
-    elements.learningProgress.textContent = complete + ' of ' + total + ' practice challenges completed';
   };
   const renderResult = (results, message) => {
     if (!results.length) {
@@ -217,10 +254,50 @@
     }).join('');
     elements.result.innerHTML = (message ? '<p class="result-success">' + escapeHtml(message) + '</p>' : '') + grids;
   };
+  const renderExpectedResult = () => {
+    try {
+      const result = execute(currentProblem.solution)[0];
+      if (!result) {
+        elements.expectedResult.innerHTML = '<p>Expected query returns no rows.</p>';
+        return;
+      }
+      const headings = result.columns.map(column => '<th>' + escapeHtml(column) + '</th>').join('');
+      const rows = result.values.map(row => '<tr>' + row.map(value => '<td>' + escapeHtml(value) + '</td>').join('') + '</tr>').join('');
+      elements.expectedResult.innerHTML = '<p class="expected-meta">' + result.values.length + ' expected row' + (result.values.length === 1 ? '' : 's') + '</p><div class="expected-grid"><table><thead><tr>' + headings + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+    } catch (error) {
+      elements.expectedResult.innerHTML = '<p>Expected output is unavailable for this challenge.</p>';
+    }
+  };
 
   const closeSampleRows = () => {
     elements.tableModal.hidden = true;
-    document.body.classList.remove('modal-open');
+    if (elements.assistModal.hidden) document.body.classList.remove('modal-open');
+  };
+  const closeAssist = () => {
+    elements.assistModal.hidden = true;
+    elements.hint.hidden = true;
+    elements.solution.hidden = true;
+    elements.hint.classList.remove('is-open');
+    elements.solution.classList.remove('is-open');
+    elements.showHint.textContent = 'Hint';
+    elements.showSolution.textContent = 'Reference';
+    elements.showHint.setAttribute('aria-expanded', 'false');
+    elements.showSolution.setAttribute('aria-expanded', 'false');
+    if (elements.tableModal.hidden) document.body.classList.remove('modal-open');
+  };
+  const openAssist = type => {
+    const isHint = type === 'hint';
+    elements.hint.hidden = !isHint;
+    elements.solution.hidden = isHint;
+    elements.hint.classList.toggle('is-open', isHint);
+    elements.solution.classList.toggle('is-open', !isHint);
+    elements.assistModalLabel.textContent = isHint ? 'PRACTICE HINT' : 'REFERENCE QUERY';
+    elements.assistModalTitle.textContent = isHint ? 'A helpful next step' : 'Reference solution';
+    elements.assistModal.hidden = false;
+    elements.showHint.setAttribute('aria-expanded', String(isHint));
+    elements.showSolution.setAttribute('aria-expanded', String(!isHint));
+    document.body.classList.add('modal-open');
+    requestAnimationFrame(() => elements.closeAssist.focus());
   };
   const showSampleRows = tableName => {
     const table = String(tableName || '');
@@ -244,24 +321,111 @@
 
   const execute = query => database.exec(sqlForLab(query));
   const normalized = results => results.map(result => result.values);
+  const closeSuggestions = () => {
+    visibleSuggestions = [];
+    activeSuggestionIndex = -1;
+    elements.suggestions.hidden = true;
+    elements.suggestions.innerHTML = '';
+  };
+  const positionSuggestions = beforeCursor => {
+    const styles = getComputedStyle(elements.editor);
+    const lineHeight = parseFloat(styles.lineHeight) || 26;
+    const fontSize = parseFloat(styles.fontSize) || 16;
+    const paddingTop = parseFloat(styles.paddingTop) || 16;
+    const line = beforeCursor.split('\n').length - 1;
+    const column = beforeCursor.slice(beforeCursor.lastIndexOf('\n') + 1).length;
+    const maxTop = Math.max(12, elements.editor.clientHeight - 178);
+    const maxLeft = Math.max(48, elements.editor.clientWidth - 302);
+    const top = Math.min(maxTop, Math.max(12, paddingTop + (line * lineHeight) - elements.editor.scrollTop + lineHeight + 2));
+    const left = Math.min(maxLeft, Math.max(48, 62 + (column * fontSize * .61) - elements.editor.scrollLeft));
+    elements.suggestions.style.top = top + 'px';
+    elements.suggestions.style.left = left + 'px';
+  };
+  const updateSuggestions = () => {
+    const cursor = elements.editor.selectionStart;
+    const beforeCursor = elements.editor.value.slice(0, cursor);
+    const match = beforeCursor.match(/([a-z_][a-z0-9_]*)$/i);
+    if (!match) return closeSuggestions();
+    const prefix = match[1].toLowerCase();
+    const expectsTable = /\b(?:from|join|update|into)\s+[a-z_0-9]*$/i.test(beforeCursor);
+    const tableSuggestions = LAB_TABLES.map(table => ({ label: table, insert: table, detail: 'Database table', type: 'table' }));
+    const candidates = expectsTable ? tableSuggestions : [...SQL_KEYWORDS, ...tableSuggestions];
+    visibleSuggestions = candidates.filter(item => item.label.toLowerCase().startsWith(prefix) && item.label.toLowerCase() !== prefix).slice(0, 7);
+    if (!visibleSuggestions.length) return closeSuggestions();
+    activeSuggestionIndex = 0;
+    elements.suggestions.innerHTML = visibleSuggestions.map((item, index) => '<button type="button" class="sql-suggestion' + (index === activeSuggestionIndex ? ' is-active' : '') + '" data-suggestion-index="' + index + '" role="option" aria-selected="' + String(index === activeSuggestionIndex) + '"><b>' + escapeHtml(item.label) + '</b><span>' + escapeHtml(item.detail) + '</span></button>').join('');
+    elements.suggestions.hidden = false;
+    positionSuggestions(beforeCursor);
+  };
+  const updateActiveSuggestion = () => {
+    elements.suggestions.querySelectorAll('[data-suggestion-index]').forEach((item, index) => {
+      const active = index === activeSuggestionIndex;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-selected', String(active));
+    });
+  };
+  const applySuggestion = suggestion => {
+    if (!suggestion) return;
+    const cursor = elements.editor.selectionStart;
+    const beforeCursor = elements.editor.value.slice(0, cursor);
+    const match = beforeCursor.match(/([a-z_][a-z0-9_]*)$/i);
+    if (!match) return closeSuggestions();
+    const wordStart = cursor - match[1].length;
+    elements.editor.setRangeText(suggestion.insert, wordStart, cursor, 'end');
+    if (currentProblem) {
+      drafts[currentProblem.id] = elements.editor.value;
+      saveProgress();
+    }
+    closeSuggestions();
+    elements.editor.focus();
+  };
+  const renderChallengePicker = () => {
+    elements.challengePickerOptions.innerHTML = catalog.practiceProblems.map(problem => '<button type="button" class="challenge-picker-option' + (currentProblem && currentProblem.id === problem.id ? ' is-selected' : '') + '" data-challenge-id="' + problem.id + '" role="option" aria-selected="' + String(Boolean(currentProblem && currentProblem.id === problem.id)) + '"><b>' + String(problem.id).padStart(2, '0') + '</b><span>' + escapeHtml(problem.title) + '</span><i>' + escapeHtml(problem.topic) + '</i></button>').join('');
+  };
+  const setChallengePickerOpen = open => {
+    elements.challengePickerMenu.hidden = !open;
+    elements.challengePickerButton.setAttribute('aria-expanded', String(open));
+    if (open) {
+      renderChallengePicker();
+      requestAnimationFrame(() => elements.challengePickerOptions.querySelector('.is-selected, [data-challenge-id]')?.focus());
+    }
+  };
+  const syncChallengePicker = () => {
+    if (!currentProblem) return;
+    elements.challengePickerValue.textContent = problemLabel(currentProblem);
+    renderChallengePicker();
+  };
+  const highlightRelevantTables = solution => {
+    const relevantTables = new Set(LAB_TABLES.filter(table => new RegExp('\\b' + table + '\\b', 'i').test(solution)));
+    let firstRelevantCard;
+    elements.schemaExplorer.querySelectorAll('.table-card').forEach(card => {
+      const table = card.querySelector('[data-table]')?.dataset.table;
+      const isRelevant = relevantTables.has(table);
+      card.classList.toggle('is-relevant', isRelevant);
+      card.toggleAttribute('data-relevant', isRelevant);
+      card.open = isRelevant;
+      if (isRelevant && !firstRelevantCard) firstRelevantCard = card;
+    });
+    requestAnimationFrame(() => firstRelevantCard?.scrollIntoView({ block: 'nearest' }));
+  };
   const selectProblem = id => {
     currentProblem = catalog.practiceProblems.find(problem => problem.id === Number(id)) || catalog.practiceProblems[0];
     elements.select.value = String(currentProblem.id);
+    syncChallengePicker();
     elements.level.textContent = 'Level ' + currentProblem.level;
     elements.topic.textContent = currentProblem.topic;
     elements.title.textContent = currentProblem.title;
     elements.prompt.textContent = currentProblem.title;
     elements.hint.textContent = currentProblem.hint;
-    elements.hint.hidden = true;
-    elements.solution.hidden = true;
-    elements.showHint.textContent = 'Show a hint';
-    elements.showSolution.textContent = 'Reveal reference';
+    closeAssist();
     elements.solutionQuery.textContent = currentProblem.solution;
-    elements.editor.value = drafts[currentProblem.id] || '';
+    highlightRelevantTables(currentProblem.solution);
+    elements.editor.value = '';
+    closeSuggestions();
     elements.complete.disabled = true;
     elements.result.innerHTML = '<p class="result-empty">Write a SELECT query and choose <strong>Run query</strong>.</p>';
+    renderExpectedResult();
     renderProgress();
-    if (mode === 'learn') elements.hint.hidden = false;
   };
   const runQuery = () => {
     const query = elements.editor.value.trim();
@@ -302,24 +466,79 @@
   const resetDatabase = () => {
     database.run('DROP TABLE IF EXISTS employee_stage; DROP TABLE IF EXISTS api_audit; DROP TABLE IF EXISTS refunds; DROP TABLE IF EXISTS order_payments; DROP TABLE IF EXISTS order_items; DROP TABLE IF EXISTS orders; DROP TABLE IF EXISTS products; DROP TABLE IF EXISTS ledger; DROP TABLE IF EXISTS payments; DROP TABLE IF EXISTS loans; DROP TABLE IF EXISTS accounts; DROP TABLE IF EXISTS customers; DROP TABLE IF EXISTS employees; DROP TABLE IF EXISTS departments;');
     database.run(LAB_SEED);
-    elements.result.innerHTML = '<p class="result-success">Synthetic practice database reset. Your saved progress remains unchanged.</p>';
+    completed.clear();
+    drafts = {};
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(DRAFTS_KEY);
+    selectProblem(currentProblem.id);
+    elements.result.innerHTML = '<p class="result-success">Practice data and saved progress reset. Start again with a fresh query.</p>';
   };
   const bindEvents = () => {
     elements.select.addEventListener('change', event => selectProblem(event.target.value));
+    elements.challengePickerButton.addEventListener('click', () => setChallengePickerOpen(elements.challengePickerMenu.hidden));
+    elements.challengePickerOptions.addEventListener('click', event => {
+      const option = event.target.closest('[data-challenge-id]');
+      if (!option) return;
+      selectProblem(option.dataset.challengeId);
+      setChallengePickerOpen(false);
+      elements.challengePickerButton.focus();
+    });
+    document.addEventListener('click', event => {
+      if (!elements.challengePicker.contains(event.target)) setChallengePickerOpen(false);
+    });
     elements.editor.addEventListener('input', () => {
       if (!currentProblem) return;
       drafts[currentProblem.id] = elements.editor.value;
       saveProgress();
+      updateSuggestions();
     });
     elements.editor.addEventListener('keydown', event => {
       if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
         event.preventDefault();
         runQuery();
+        return;
+      }
+      if (!elements.suggestions.hidden) {
+        if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          activeSuggestionIndex = (activeSuggestionIndex + 1) % visibleSuggestions.length;
+          updateActiveSuggestion();
+          return;
+        }
+        if (event.key === 'ArrowUp') {
+          event.preventDefault();
+          activeSuggestionIndex = (activeSuggestionIndex - 1 + visibleSuggestions.length) % visibleSuggestions.length;
+          updateActiveSuggestion();
+          return;
+        }
+        if (event.key === 'Enter' || event.key === 'Tab') {
+          event.preventDefault();
+          applySuggestion(visibleSuggestions[activeSuggestionIndex]);
+          return;
+        }
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closeSuggestions();
+        }
       }
     });
     elements.run.addEventListener('click', runQuery);
     elements.check.addEventListener('click', checkQuery);
+    elements.clearEditor.addEventListener('click', () => {
+      elements.editor.value = '';
+      closeSuggestions();
+      if (currentProblem) delete drafts[currentProblem.id];
+      saveProgress();
+      elements.result.innerHTML = '<p class="result-empty">Editor cleared. Write a new query, then choose <strong>Run query</strong>.</p>';
+      elements.editor.focus();
+    });
     elements.reset.addEventListener('click', resetDatabase);
+    elements.suggestions.addEventListener('mousedown', event => {
+      const option = event.target.closest('[data-suggestion-index]');
+      if (!option) return;
+      event.preventDefault();
+      applySuggestion(visibleSuggestions[Number(option.dataset.suggestionIndex)]);
+    });
     elements.schemaExplorer.addEventListener('click', event => {
       const sampleRowsButton = event.target.closest('[data-table]');
       if (sampleRowsButton) showSampleRows(sampleRowsButton.dataset.table);
@@ -328,18 +547,24 @@
     elements.tableModal.addEventListener('click', event => {
       if (event.target.matches('[data-close-modal]')) closeSampleRows();
     });
+    elements.closeAssist.addEventListener('click', closeAssist);
+    elements.assistModal.addEventListener('click', event => {
+      if (event.target.matches('[data-close-assist]')) closeAssist();
+    });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !elements.tableModal.hidden) closeSampleRows();
+      if (event.key !== 'Escape') return;
+      if (!elements.tableModal.hidden) closeSampleRows();
+      if (!elements.assistModal.hidden) closeAssist();
+      if (!elements.challengePickerMenu.hidden) {
+        setChallengePickerOpen(false);
+        elements.challengePickerButton.focus();
+      }
     });
     elements.showHint.addEventListener('click', () => {
-      const showing = !elements.hint.hidden;
-      elements.hint.hidden = showing;
-      elements.showHint.textContent = showing ? 'Show a hint' : 'Hide hint';
+      openAssist('hint');
     });
     elements.showSolution.addEventListener('click', () => {
-      const showing = !elements.solution.hidden;
-      elements.solution.hidden = showing;
-      elements.showSolution.textContent = showing ? 'Reveal reference' : 'Hide reference';
+      openAssist('reference');
     });
     elements.copySolution.addEventListener('click', async () => {
       try {
@@ -356,21 +581,16 @@
       saveProgress();
       renderProgress();
     });
-    elements.startLearningPractice.addEventListener('click', () => setMode('practice'));
     elements.learningModules.addEventListener('click', event => {
       const chapterButton = event.target.closest('[data-chapter]');
       if (chapterButton) {
         selectedChapter = Number(chapterButton.dataset.chapter);
         renderRoadmap();
+        elements.lessonReader.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
-      const challengeButton = event.target.closest('[data-open-problem]');
-      if (challengeButton) {
-        setMode('practice');
-        selectProblem(challengeButton.dataset.openProblem);
-      }
     });
-    document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
+    document.querySelectorAll('.mode-switcher [data-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
   };
   const initialiseDatabase = async () => {
     if (typeof initSqlJs !== 'function') throw new Error('The SQL engine could not load. Check your network connection and reload.');
@@ -380,9 +600,10 @@
   };
   const start = async () => {
     try {
-      const response = await fetch('sql-data.json');
-      if (!response.ok) throw new Error('Could not load the SQL practice data.');
-      catalog = await response.json();
+      const [catalogResponse, moduleSixResponse] = await Promise.all([fetch('sql-data.json'), fetch('sql-module-six.json')]);
+      if (!catalogResponse.ok) throw new Error('Could not load the SQL practice data.');
+      catalog = await catalogResponse.json();
+      moduleSixSource = moduleSixResponse.ok ? await moduleSixResponse.json() : null;
       restoreProgress();
       renderCapstones();
       catalog.practiceProblems.forEach(problem => {
@@ -394,11 +615,13 @@
       await initialiseDatabase();
       renderRoadmap();
       elements.select.disabled = false;
+      elements.challengePickerButton.disabled = false;
       elements.run.disabled = false;
       elements.check.disabled = false;
+      elements.clearEditor.disabled = false;
       selectProblem(catalog.practiceProblems[0].id);
       bindEvents();
-      setMode('practice');
+      setMode('learn');
       setStatus('Lab ready — synthetic SQLite database loaded in your browser.', 'ready');
     } catch (error) {
       setStatus(error.message, 'error');
