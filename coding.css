@@ -196,6 +196,25 @@ body:not(.light) #editor, body:not(.light) .editor-pane:fullscreen { background:
   *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
 
+/* Completion controls shared with the SQL practice flow. */
+.workspace-head .crumb { flex:1 1 auto; }
+.progress-text { color:#718572; font:700 10px var(--sans); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
+.problem-row .radio.is-complete, body.light .problem-row .radio.is-complete { display:grid; place-items:center; border-color:#567b5b; background:#567b5b; color:#fff; font:700 12px/1 var(--sans); }
+.problem-row .radio.is-complete::before { content:'✓'; }
+.problem-row:hover .radio.is-complete { border-color:#405e47; background:#405e47; }
+body.light .complete-control { border-color:#476c4c; background:#476c4c; color:#fff; }
+body.light .complete-control:hover:not(:disabled) { border-color:#304a37; background:#304a37; color:#fff; }
+body.light .complete-control.is-complete { border-color:#6a806b; background:#6a806b; color:#fff; }
+.complete-control:disabled { cursor:not-allowed; opacity:.55; }
+body:not(.light) .progress-text { color:#b2beb8; }
+body:not(.light) .problem-row .radio.is-complete { border-color:#8baa8e; background:#8baa8e; color:#142019; }
+body:not(.light) .complete-control { border-color:#6c8970; background:#6c8970; color:#142019; }
+body:not(.light) .complete-control:hover:not(:disabled), body:not(.light) .complete-control.is-complete { border-color:#8baa8e; background:#8baa8e; color:#142019; }
+
+@media (max-width:800px) {
+  .progress-text { display:none; }
+}
+
 /* The editor uses code-defined inputs; only output remains below it. */
 .editor-pane { grid-template-rows:50px minmax(250px,1fr) minmax(130px,.35fr); }
 .io-panels { display:flex; flex-direction:column; min-height:0; }
