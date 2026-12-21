@@ -1,6 +1,9 @@
 import { defineConfig } from '@playwright/test';
 
-const baseURL = process.env.PORTFOLIO_URL || 'http://127.0.0.1:4173/';
+// Actions builds the checked-out revision before Playwright starts.
+const inActions = process.env.GITHUB_ACTIONS === 'true';
+const externalURL = inActions ? undefined : process.env.PORTFOLIO_URL;
+const baseURL = externalURL || 'http://127.0.0.1:4173/';
 
 export default defineConfig({
   testDir: './tests',
@@ -19,7 +22,9 @@ export default defineConfig({
   projects: (['chromium', 'firefox', 'webkit'] as const).map(browserName => ({
     name: browserName, use: { browserName },
   })),
-  webServer: process.env.PORTFOLIO_URL ? undefined : {
-    command: 'npm run preview', url: baseURL, reuseExistingServer: !process.env.CI,
+  webServer: externalURL ? undefined : {
+    command: inActions ? 'node tools/preview.mjs' : 'npm run preview',
+    url: baseURL,
+    reuseExistingServer: !inActions && !process.env.CI,
   },
 });

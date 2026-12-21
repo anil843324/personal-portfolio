@@ -1,5 +1,7 @@
 # Anil Kumar · SDET portfolio
 
+[![Playwright](https://github.com/anil843324/personal-portfolio/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/anil843324/personal-portfolio/actions/workflows/playwright.yml)
+
 [Visit the live portfolio](https://anilkumar-tech.netlify.app/)
 
 This repository contains my professional portfolio and the Playwright TypeScript suite I use to check it. The homepage presents my automation projects, experience, skills and education. The Engineering Lab includes three browser-based learning tools.
@@ -29,7 +31,8 @@ This repository contains my professional portfolio and the Playwright TypeScript
 | `fonts/`, `fonts.css`, `favicon.svg`, `preview.png` | Fonts, licenses, favicon and social preview |
 | `robots.txt`, `sitemap.xml` | Crawler settings and public routes |
 | `tests/`, `playwright.config.ts` | Browser tests, shared helpers, projects and reporters |
-| `tools/` | Node scripts for the build, preview server and Lighthouse |
+| `.github/workflows/playwright.yml` | GitHub Actions browser tests and report uploads |
+| `tools/` | Node scripts for the build, preview server, test summary and Lighthouse |
 | `package.json`, `package-lock.json` | npm commands and locked development dependencies |
 | `netlify.toml` | Netlify build command and publish directory |
 
@@ -69,6 +72,23 @@ npm test -- --ui
 ```
 
 The suite covers navigation, responsive layouts, case studies, contact actions, résumé downloads, lab workflows, metadata, accessibility and unexpected browser errors. It checks layouts from 320px through 1920px.
+
+## GitHub Actions
+
+The [Playwright workflow](https://github.com/anil843324/personal-portfolio/actions/workflows/playwright.yml) runs on pushes to `main` and pull requests targeting `main`. A newer run for the same branch or pull request cancels the previous run.
+
+On Ubuntu, the workflow sets up Node.js 24, caches npm downloads, runs `npm ci`, installs Chromium, Firefox and WebKit with their system dependencies, and runs `npm run build`. Playwright starts its own server at `http://127.0.0.1:4173/` using the checked-out revision's `dist/`. The workflow ignores `PORTFOLIO_URL` and leaves deployment to the existing Netlify integration.
+
+To start a run manually after the workflow is on the default branch, open **Actions → Playwright → Run workflow**. Select the branch to test and choose **Run workflow**. You need write access to the repository.
+
+### View and download CI results
+
+1. Open a run and check **Summary** for totals by browser. Failed tests fail the job.
+2. Under **Artifacts**, download `playwright-report-<run-id>-<attempt>` and extract the ZIP. Reports are retained for 14 days, including runs with failed tests.
+3. From the repository with dependencies installed, open the extracted report with `npx playwright show-report <extracted-folder>/playwright-report`. Keep its `data/` folder alongside `index.html`.
+4. Use `audit-results/results.json` for automated analysis. Open a failed test in the HTML report for its screenshot and trace, or run `npx playwright show-trace <path-to-trace.zip>` using a trace from `test-results/`.
+
+The workflow uploads only the report and diagnostic folders to GitHub Actions. They are excluded from the Netlify build. Review traces before sharing them because they can contain page content and network data.
 
 ## Test reports
 
