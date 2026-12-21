@@ -1,0 +1,21 @@
+# Dependencies and generated website
+node_modules/
+dist/
+.netlify/
+
+# Playwright state and local reports
+playwright-report/
+test-results/
+audit-results/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+storageState.json
+/QA-AUDIT.md
+
+# Local configuration and logs
+.env
+.env.*
+*.env
+*.env.*
+*.log

@@ -3,28 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Anil Kumar is a Senior Test Engineer specializing in Playwright, TypeScript, UI and API automation across FinTech and automotive projects." />
-  <title>Anil Kumar — Senior Test Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <meta name="description" content="Anil Kumar is an SDET and QA Automation Engineer specialising in Playwright, TypeScript, API automation, CI/CD and AI-assisted testing." />
+  <title>Anil Kumar | SDET &amp; QA Automation Engineer | Playwright</title>
+  <link rel="canonical" href="https://anilkumar-tech.netlify.app/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Anil Kumar | SDET &amp; QA Automation Engineer | Playwright">
+  <meta property="og:description" content="Anil Kumar is an SDET and QA Automation Engineer specialising in Playwright, TypeScript, API automation, CI/CD and AI-assisted testing.">
+  <meta property="og:url" content="https://anilkumar-tech.netlify.app/">
+  <meta property="og:image" content="https://anilkumar-tech.netlify.app/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anil Kumar — SDET and QA Automation Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Anil Kumar",
+    "url": "https://anilkumar-tech.netlify.app/",
+    "jobTitle": "Senior Test Engineer",
+    "worksFor": {"@type": "Organization", "name": "Happiest Minds Technologies"},
+    "knowsAbout": ["Playwright", "TypeScript", "API automation", "CI/CD", "AI-assisted testing"],
+    "sameAs": ["https://github.com/anil843324", "https://www.linkedin.com/in/anilkumareth/"]
+  }
+  </script>
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-serif-display-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="styles.css" />
+  <script src="personal-projects.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
-      <a class="wordmark" href="#top" aria-label="Anil Kumar, home">anil<span>.</span></a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu <span aria-hidden="true">☰</span></button>
+      <a class="wordmark" href="index.html" aria-label="Anil Kumar, home">anil<span>.</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation menu"><span>Menu</span><span class="nav-toggle-icon" aria-hidden="true"></span></button>
       <div class="nav-links" id="mobileMenu">
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="compiler.html">Coding</a>
-        <a href="sql.html">SQL Lab</a>
-        <a href="api-learning.html">API Learning</a>
-        <a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+        <a data-nav-section="work" href="index.html#work">Projects</a>
+        <a data-nav-section="experience" href="index.html#experience">Experience</a>
+        <a data-nav-section="skills" href="index.html#skills">Skills</a>
+        <div class="nav-dropdown">
+          <button class="nav-lab-toggle" type="button" aria-expanded="false" aria-controls="labMenu">Engineering Lab <span class="nav-caret" aria-hidden="true"></span></button>
+          <div class="nav-dropdown-menu" id="labMenu">
+            <a href="compiler.html">DSA &amp; Coding</a>
+            <a href="sql.html">SQL Lab</a>
+            <a href="api-learning.html">API Automation</a>
+          </div>
+        </div>
+        <a class="nav-contact" data-nav-section="contact" href="index.html#contact">Contact Me</a>
       </div>
     </nav>
   </header>
@@ -33,71 +63,345 @@
     <section class="hero container" id="top" aria-labelledby="hero-heading">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> SENIOR TEST ENGINEER · NOIDA, INDIA</p>
-        <h1 id="hero-heading">Anil Kumar<span class="hero-role">QA Automation Engineer <em>/ SDET</em></span></h1>
-        <p class="hero-description">I build UI and API test automation with <strong>Playwright and TypeScript</strong>. I have <span data-experience>3+ years</span> of experience working on automotive and fintech products, from reusable frameworks to CI pipelines.</p>
-        <div class="hero-actions">
-          <a class="button button-dark" href="https://drive.google.com/file/d/1z5i-L4zmJp46_wt7WOUksVOuoSgO1GOS/view?usp=sharing" target="_blank" rel="noopener noreferrer">View résumé <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-          <a class="text-link" href="https://www.linkedin.com/in/anilkumareth/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-          <a class="text-link" href="mailto:anilkrsingh14200@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+        <h1 id="hero-heading">Anil Kumar</h1>
+        <p class="hero-role">SDET | Playwright &amp; TypeScript | API Automation</p>
+        <p class="hero-description">I&rsquo;m a Senior Test Engineer with <span data-experience>over 3 years</span> of experience building scalable UI and API automation frameworks across automotive and fintech products. I specialise in Playwright, TypeScript, CI/CD integration and AI-assisted testing, with a strong focus on reducing regression time and improving release confidence.</p>
+        <div class="hero-actions" role="group" aria-label="Professional links">
+          <a class="hero-action hero-action-primary" href="https://drive.google.com/uc?export=download&amp;id=1z5i-L4zmJp46_wt7WOUksVOuoSgO1GOS" download>
+            <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" /></svg><span>Download Resume</span>
+          </a>
+          <a class="hero-action hero-action-secondary" href="https://github.com/anil843324" target="_blank" rel="noopener noreferrer">
+            <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.2-6.3-2.7m12.6 5.4v-3.5a3.1 3.1 0 0 0-.9-2.4c3-.3 6.1-1.5 6.1-6.8a5.3 5.3 0 0 0-1.4-3.6 4.9 4.9 0 0 0-.1-3.5s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6.7 0C6 1.5 4.9 1.9 4.9 1.9a4.9 4.9 0 0 0-.1 3.5 5.3 5.3 0 0 0-1.4 3.6c0 5.3 3.1 6.5 6.1 6.8a3.1 3.1 0 0 0-.9 2.4v3.5" /></svg><span>GitHub</span>
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a class="hero-action hero-action-secondary" href="https://www.linkedin.com/in/anilkumareth/" target="_blank" rel="noopener noreferrer">
+            <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8v9M7 4.5v.1M11 17v-5.1c0-1.9 1.2-3.1 2.9-3.1s3.1 1.2 3.1 3.5V17M4 4h16v16H4z" /></svg><span>LinkedIn</span><span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a class="hero-action hero-action-secondary" href="mailto:anilkrsingh14200@gmail.com">
+            <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" /></svg><span>Contact Me</span>
+          </a>
         </div>
-        <div class="hero-bottom"><span>PLAYWRIGHT</span><span>TYPESCRIPT</span><span>API TESTING</span><span>CI/CD</span></div>
       </div>
       <aside class="hero-note" aria-label="Professional profile">
-        <div class="profile-heading"><span>AT A GLANCE</span><span class="profile-dot" aria-hidden="true"></span></div>
-        <h2 class="profile-title">Focused on quality.<br /><em>Grounded in results.</em></h2>
+        <h2 class="profile-title">Professional <em>Snapshot</em></h2>
         <dl class="profile-facts">
-          <div><dt>Current role</dt><dd>Senior Test Engineer<br /><span>Happiest Minds Technologies</span></dd></div>
+          <div><dt>Current Role</dt><dd>Senior Test Engineer</dd></div>
+          <div><dt>Company</dt><dd>Happiest Minds Technologies</dd></div>
           <div><dt>Experience</dt><dd data-experience>3+ years</dd></div>
-          <div><dt>Core stack</dt><dd>Playwright, TypeScript,<br />API testing &amp; CI/CD</dd></div>
-          <div><dt>Domains</dt><dd>Automotive &amp; FinTech</dd></div>
+          <div><dt>Primary Stack</dt><dd>Playwright, TypeScript</dd></div>
+          <div><dt>API Testing</dt><dd>Playwright API, Postman</dd></div>
+          <div><dt>CI/CD</dt><dd>Azure DevOps, GitHub Actions</dd></div>
+          <div><dt>Domains</dt><dd>Automotive, FinTech</dd></div>
         </dl>
         <a class="profile-link" href="#experience">View experience <span aria-hidden="true">↓</span></a>
       </aside>
     </section>
 
-    <section class="impact-strip" aria-label="Selected results"><div class="container impact-inner"><div class="impact-label">SELECTED<br />RESULTS <span aria-hidden="true">↗</span></div><div class="impact-item"><strong>200</strong><span>test cases automated<br />at Happiest Minds</span></div><div class="impact-item"><strong>90%</strong><span>less regression time<br />compared to manual testing</span></div><div class="impact-item"><strong>60%</strong><span>less manual regression effort<br />at Gojoko</span></div></div></section>
+    <section class="impact-strip" aria-label="Professional achievements">
+      <div class="container impact-inner">
+        <article class="impact-item"><strong class="impact-number" data-count="200" data-suffix="">200</strong><span class="impact-title">Automated Test Cases</span><span class="impact-detail">Playwright &amp; TypeScript</span></article>
+        <article class="impact-item"><strong class="impact-number" data-count="90" data-suffix="%">90%</strong><span class="impact-title">Reduction in Regression Time</span><span class="impact-detail">Happiest Minds Technologies</span></article>
+        <article class="impact-item"><strong class="impact-number" data-count="60" data-suffix="%">60%</strong><span class="impact-title">Reduction in Manual Regression Effort</span><span class="impact-detail">Gojoko Technologies</span></article>
+        <article class="impact-item"><strong class="impact-number" data-count="50" data-suffix="%">50%</strong><span class="impact-title">Reduction in Deployment Feedback Time</span><span class="impact-detail">GitHub Actions CI/CD</span></article>
+      </div>
+    </section>
 
     <section class="section container" id="work" aria-labelledby="work-heading">
       <div class="section-heading">
-        <div><p class="eyebrow"><span class="eyebrow-line"></span> SELECTED WORK</p><h2 id="work-heading">Automation in <em>practice.</em></h2></div>
-        <p>Two examples of my work across automotive reporting and financial services.</p>
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> SELECTED PROJECTS</p><h2 id="work-heading">Engineering in <em>Practice.</em></h2></div>
+        <p>Real-world automation solutions across automotive reporting and financial services.</p>
       </div>
       <div class="project-list">
-        <article class="project project-automotive">
-          <div class="project-visual"><span class="visual-label">01 / AUTOMOTIVE</span><div class="visual-center"><span class="visual-small">S&amp;P GLOBAL</span><span class="visual-title">Market<br /><i>Impact.</i></span><p class="project-context">Web-based automotive reporting</p></div><span class="visual-bottom">HAPPIEST MINDS · 2026 — PRESENT</span></div>
-          <div class="project-copy"><div><p class="project-kicker">UI &amp; END-TO-END AUTOMATION</p><h3>Automating regression for automotive reporting</h3><p>Automated 200 test cases using page objects, custom fixtures and reusable utilities. The resulting UI automation reduced regression execution time by 90% compared with manual testing.</p><ul class="project-details"><li>Run regression suites through Azure DevOps Pipelines.</li><li>Use Claude Code to support test development and debugging.</li></ul></div><p class="project-tools">PLAYWRIGHT <span>·</span> TYPESCRIPT <span>·</span> AZURE DEVOPS</p></div>
+        <article class="project project-automotive" id="market-impact-project">
+          <div class="project-visual">
+            <span class="visual-label">01 / AUTOMOTIVE</span>
+            <div class="visual-center"><span class="visual-small">S&amp;P GLOBAL</span><span class="visual-title">Market<br /><i>Impact.</i></span></div>
+            <div class="project-identity"><span><b>Domain</b>Automotive</span><span><b>Client</b>S&amp;P Global</span><span><b>Employer</b>Happiest Minds Technologies</span></div>
+          </div>
+          <div class="project-copy">
+            <div class="project-summary">
+              <p class="project-kicker">UI &amp; END-TO-END AUTOMATION</p>
+              <h3>Automating Regression Testing for Automotive Reporting</h3>
+              <section class="project-block"><h4>Overview</h4><p>Developed and maintained automated UI regression tests for a web-based automotive reporting application using Playwright and TypeScript.</p></section>
+              <section class="project-block"><h4>Key Contributions</h4><ul class="project-details"><li>Automated regression scenarios using Page Object Model, custom fixtures and reusable utilities.</li><li>Executed automated regression suites through Azure DevOps Pipelines.</li><li>Performed functional and end-to-end testing.</li><li>Used Claude Code for test development, debugging and code optimisation.</li></ul></section>
+              <section class="project-block project-impact"><h4>Business Impact</h4><ul><li><strong>200</strong><span>automated test cases</span></li><li><strong>90%</strong><span>reduction in regression execution time compared with manual testing</span></li></ul><p class="project-recognition"><span>Recognition</span>Received client appreciation for project delivery.</p></section>
+              <ul class="project-tags" aria-label="Technologies used"><li>Playwright</li><li>TypeScript</li><li>Azure DevOps</li><li>POM</li><li>CI/CD</li><li>Claude Code</li></ul>
+            </div>
+          </div>
+          <details class="case-study"><summary><span class="case-study-show">View Case Study</span><span class="case-study-hide">Hide Case Study</span><span class="case-study-chevron" aria-hidden="true"></span></summary><div class="case-study-content"><section><h4>Technical challenges</h4><p>Maintaining reliable UI regression coverage for a web-based automotive reporting application while reducing manual regression execution.</p></section><section><h4>Framework architecture</h4><p>Structured regression scenarios around Page Object Model, custom fixtures and reusable utilities.</p></section><section><h4>Test execution strategy</h4><p>Combined automated UI regression with functional and end-to-end testing for the reporting application.</p></section><section><h4>Reusability and maintainability</h4><p>Used page objects, fixtures and reusable utilities to keep shared test behaviour maintainable.</p></section><section><h4>CI/CD workflow</h4><p>Executed automated regression suites through Azure DevOps Pipelines.</p></section><section><h4>Technical decisions and benefits</h4><p>The reusable framework approach made shared test setup easier to maintain and reduced duplication across regression scenarios.</p></section></div></details>
         </article>
-        <article class="project project-fintech">
-          <div class="project-visual"><span class="visual-label">02 / FINTECH</span><div class="visual-center"><span class="visual-small">GOJOKO TECHNOLOGIES</span><span class="visual-title">MCF &amp;<br /><i>Reevo Money.</i></span><p class="project-context">Savings and lending workflows</p></div><span class="visual-bottom">AUTOMATION FRAMEWORK · 2023 — 2026</span></div>
-          <div class="project-copy"><div><p class="project-kicker">FRAMEWORK DESIGN &amp; API TESTING</p><h3>Building an automation framework from scratch</h3><p>Built a modular Playwright and TypeScript framework for savings maturity and loan eligibility journeys, reducing manual regression effort by 60%.</p><ul class="project-details"><li>Added GitHub Actions quality gates and Teams failure alerts.</li><li>Reduced deployment feedback time by 50% and validated APIs with Playwright and Postman.</li></ul></div><p class="project-tools">PLAYWRIGHT <span>·</span> API TESTING <span>·</span> GITHUB ACTIONS</p></div>
+        <article class="project project-fintech" id="mcf-reevo-project">
+          <div class="project-visual">
+            <span class="visual-label">02 / FINTECH</span>
+            <div class="visual-center"><span class="visual-small">GOJOKO TECHNOLOGIES</span><span class="visual-title">MCF &amp;<br /><i>Reevo Money.</i></span></div>
+            <div class="project-identity"><span><b>Domain</b>FinTech</span><span><b>Employer</b>Gojoko Technologies</span></div>
+          </div>
+          <div class="project-copy">
+            <div class="project-summary">
+              <p class="project-kicker">FRAMEWORK DESIGN &amp; API TESTING</p>
+              <h3>Building a Scalable Test Automation Framework from Scratch</h3>
+              <section class="project-block"><h4>Overview</h4><p>Built a modular automation framework covering critical savings and lending workflows using Playwright and TypeScript.</p></section>
+              <section class="project-block"><h4>Key Contributions</h4><ul class="project-details"><li>Designed a reusable framework using Page Object Model and custom fixtures.</li><li>Automated fixed-term savings maturity, renewals, closures and withdrawals.</li><li>Automated loan eligibility workflows.</li><li>Implemented API validation using Playwright APIRequestContext and Postman.</li><li>Integrated GitHub Actions with parallel execution and Microsoft Teams failure notifications.</li></ul></section>
+              <section class="project-block project-impact"><h4>Business Impact</h4><ul><li><strong>60%</strong><span>reduction in manual regression effort</span></li><li><strong>50%</strong><span>reduction in deployment feedback time</span></li></ul></section>
+              <ul class="project-tags" aria-label="Technologies used"><li>Playwright</li><li>TypeScript</li><li>API Testing</li><li>Postman</li><li>GitHub Actions</li><li>CI/CD</li></ul>
+            </div>
+          </div>
+          <details class="case-study"><summary><span class="case-study-show">View Case Study</span><span class="case-study-hide">Hide Case Study</span><span class="case-study-chevron" aria-hidden="true"></span></summary><div class="case-study-content"><section><h4>Technical challenges</h4><p>Providing scalable coverage for critical fixed-term savings and lending workflows.</p></section><section><h4>Framework architecture</h4><p>Designed a modular framework with Page Object Model and custom fixtures.</p></section><section><h4>Test execution strategy</h4><p>Covered savings maturity, renewals, closures, withdrawals, loan eligibility and API validation.</p></section><section><h4>Reusability and maintainability</h4><p>Used the modular framework, page objects and custom fixtures to support reusable workflow coverage.</p></section><section><h4>CI/CD workflow</h4><p>Integrated GitHub Actions with parallel execution and Microsoft Teams failure notifications.</p></section><section><h4>Technical decisions and benefits</h4><p>Using UI workflow automation alongside Playwright APIRequestContext and Postman validation kept browser and API checks appropriate to each workflow.</p></section></div></details>
         </article>
       </div>
     </section>
 
+    <section class="section container personal-projects" id="personal-projects" aria-labelledby="personal-projects-heading" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> PERSONAL PROJECTS</p><h2 id="personal-projects-heading">Automation in <em>Action.</em></h2></div>
+        <p>Explore my hands-on automation projects, framework implementations and testing solutions.</p>
+      </div>
+      <div class="personal-project-grid" id="personalProjectGrid"></div>
+      <a class="github-projects-link" href="https://github.com/anil843324" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.2-6.3-2.7m12.6 5.4v-3.5a3.1 3.1 0 0 0-.9-2.4c3-.3 6.1-1.5 6.1-6.8a5.3 5.3 0 0 0-1.4-3.6 4.9 4.9 0 0 0-.1-3.5s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6.7 0C6 1.5 4.9 1.9 4.9 1.9a4.9 4.9 0 0 0-.1 3.5 5.3 5.3 0 0 0-1.4 3.6c0 5.3 3.1 6.5 6.1 6.8a3.1 3.1 0 0 0-.9 2.4v3.5" /></svg><span>View All Projects on GitHub</span><span class="sr-only"> (opens in a new tab)</span></a>
+    </section>
+
     <section class="experience-section" id="experience" aria-labelledby="experience-heading">
       <div class="container experience-layout">
-        <div class="experience-intro"><p class="eyebrow"><span class="eyebrow-line"></span> CAREER</p><h2 id="experience-heading">Professional <em>experience.</em></h2><p>I've spent <span data-experience>3+ years</span> working on test automation and quality across automotive and financial products.</p><a class="text-link" href="https://drive.google.com/file/d/1z5i-L4zmJp46_wt7WOUksVOuoSgO1GOS/view?usp=sharing" target="_blank" rel="noopener noreferrer">See my résumé <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
-        <div class="experience-list">
-          <article class="role"><div class="role-meta"><span>JUL 2026 — PRESENT</span><span>NOIDA, INDIA</span></div><h3>Senior Test Engineer</h3><p class="role-company">Happiest Minds Technologies</p><p>Testing S&amp;P Global's Market Impact application, running regression suites in Azure DevOps and using Claude Code to support test development and debugging. Received client appreciation for project delivery.</p></article>
-          <article class="role"><div class="role-meta"><span>MAR 2023 — JUN 2026</span><span>NOIDA, INDIA</span></div><h3>Software Engineer: QA (SDET)</h3><p class="role-company">Gojoko Technologies</p><p>Built a modular automation framework for MCF and Reevo Money, tested APIs, and automated savings maturity and loan eligibility journeys. Integrated GitHub Actions and Microsoft Teams failure alerts.</p></article>
+        <div class="experience-intro"><p class="eyebrow"><span class="eyebrow-line"></span> CAREER JOURNEY</p><h2 id="experience-heading">Professional <em>Experience.</em></h2><p>Career progression across automotive reporting and financial services automation.</p><a class="text-link" href="https://drive.google.com/file/d/1z5i-L4zmJp46_wt7WOUksVOuoSgO1GOS/view?usp=sharing" target="_blank" rel="noopener noreferrer">See my résumé <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+        <div class="career-timeline" role="list">
+          <article class="career-entry is-current" role="listitem" data-employment-start="2026-07">
+            <span class="career-marker" aria-hidden="true"></span>
+            <div class="career-entry-content">
+              <div class="career-entry-meta"><p>JULY 2026 – PRESENT</p><span class="current-badge">Current</span></div>
+              <h3>Senior Test Engineer</h3>
+              <p class="career-company">Happiest Minds Technologies</p>
+              <dl class="career-facts"><div><dt>Location</dt><dd>Noida, India</dd></div><div><dt>Industry</dt><dd>Automotive</dd></div><div><dt>Client</dt><dd>S&amp;P Global</dd></div><div><dt>Project</dt><dd>Market Impact</dd></div><div><dt>Duration</dt><dd data-employment-duration>Calculating…</dd></div></dl>
+              <section class="career-responsibilities">
+                <h4>Responsibilities</h4>
+                <ul>
+                  <li>Automate regression tests in Playwright and TypeScript using reusable page objects and custom fixtures.</li>
+                  <li>Perform functional and end-to-end testing of automotive reporting applications.</li>
+                  <li>Manage test runs, track defects and coordinate sprint activities in Azure DevOps.</li>
+                  <li>Use Claude Code to write, debug and optimise tests.</li>
+                </ul>
+              </section>
+              <ul class="career-tags" aria-label="Technologies used"><li>Playwright</li><li>TypeScript</li><li>Azure DevOps</li><li>CI/CD</li><li>Claude Code</li></ul>
+              <a class="career-project-link" href="#market-impact-project">View Market Impact <span aria-hidden="true">↑</span></a>
+            </div>
+          </article>
+          <article class="career-entry" role="listitem" data-employment-start="2023-03" data-employment-end="2026-06">
+            <span class="career-marker" aria-hidden="true"></span>
+            <div class="career-entry-content">
+              <div class="career-entry-meta"><p>MARCH 2023 – JUNE 2026</p></div>
+              <h3>Software Engineer – QA (SDET)</h3>
+              <p class="career-company">Gojoko Technologies (India) Pvt. Ltd.</p>
+              <dl class="career-facts"><div><dt>Location</dt><dd>Noida, India</dd></div><div><dt>Industry</dt><dd>FinTech</dd></div><div><dt>Duration</dt><dd data-employment-duration>Calculating…</dd></div></dl>
+              <section class="career-responsibilities">
+                <h4>Responsibilities</h4>
+                <ul>
+                  <li>Built a modular Playwright and TypeScript framework to automate lending and savings journeys.</li>
+                  <li>Integrated test suites with GitHub Actions and set up Microsoft Teams alerts for test failures.</li>
+                  <li>Validated API responses, managed UAT sanity testing and supported release validation.</li>
+                  <li>Mentored a Graduate Software Engineer and managed the Web and UX boards.</li>
+                </ul>
+              </section>
+              <ul class="career-tags" aria-label="Technologies used"><li>Playwright</li><li>TypeScript</li><li>API Testing</li><li>Postman</li><li>GitHub Actions</li><li>CI/CD</li></ul>
+              <a class="career-project-link" href="#mcf-reevo-project">View MCF &amp; Reevo Money <span aria-hidden="true">↑</span></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="section container skills-section" id="skills" aria-labelledby="skills-heading">
-      <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> WHAT I WORK WITH</p><h2 id="skills-heading">Tools of <em>the trade.</em></h2></div><p>A mix of testing, development and delivery tools I've used along the way.</p></div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> TECHNICAL EXPERTISE</p>
+          <h2 id="skills-heading">Technical <em>Skills.</em></h2>
+        </div>
+        <p>The tools and technologies I use to build, execute and maintain reliable test automation.</p>
+      </div>
       <div class="skills-grid">
-        <div class="skill-group"><span>01</span><h3>Automation</h3><p>Playwright, UI &amp; end-to-end testing, cross-browser and regression testing, page objects, custom fixtures</p></div>
-        <div class="skill-group"><span>02</span><h3>Development &amp; API</h3><p>TypeScript, JavaScript, Node.js, Python, SQL, Playwright APIRequestContext, Postman</p></div>
-        <div class="skill-group"><span>03</span><h3>Delivery</h3><p>Azure DevOps, GitHub Actions, Git, CI/CD, Agile / Scrum, Jira and defect management</p></div>
-        <div class="skill-group"><span>04</span><h3>AI-assisted testing</h3><p>Claude Code, Playwright MCP, Playwright Test Agents, GitHub Copilot, ChatGPT and prompt engineering</p></div>
+        <div class="skill-group">
+          <div class="skill-heading">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2" /><path d="M3 8h18m-13 6 2.5 2.5L16 11"/></svg>
+            <h3>Test Automation</h3>
+            <span aria-hidden="true">01</span>
+          </div>
+          <ul class="skill-tags">
+            <li class="skill-primary">Playwright</li>
+            <li>UI Automation</li>
+            <li>End-to-End Testing</li>
+            <li>Cross-Browser Testing</li>
+            <li>Regression Testing</li>
+            <li>Functional Testing</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <div class="skill-heading">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+            <h3>Programming &amp; SQL</h3>
+            <span aria-hidden="true">02</span>
+          </div>
+          <ul class="skill-tags">
+            <li class="skill-primary">TypeScript</li>
+            <li>JavaScript</li>
+            <li>Node.js</li>
+            <li>Python</li>
+            <li>SQL</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <div class="skill-heading">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="8" height="6" rx="1.5"/><rect x="14" y="15" width="8" height="6" rx="1.5"/><path d="M10 6h5a3 3 0 0 1 3 3v3m-4 6H9a3 3 0 0 1-3-3v-3m-2 2 2-2 2 2m8-4 2 2 2-2"/></svg>
+            <h3>API Testing</h3>
+            <span aria-hidden="true">03</span>
+          </div>
+          <ul class="skill-tags">
+            <li>Playwright APIRequestContext</li>
+            <li>REST API Testing</li>
+            <li>Postman</li>
+            <li>Response Validation</li>
+            <li>Data Integrity Testing</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <div class="skill-heading">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+            <h3>Framework Architecture</h3>
+            <span aria-hidden="true">04</span>
+          </div>
+          <ul class="skill-tags">
+            <li>Page Object Model (POM)</li>
+            <li>Custom Fixtures</li>
+            <li>Reusable Utilities</li>
+            <li>Modular Framework Design</li>
+            <li>Parallel Test Execution</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <div class="skill-heading">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5V9a4 4 0 0 1-4 4h-4a4 4 0 0 0-4 4"/></svg>
+            <h3>CI/CD &amp; Tools</h3>
+            <span aria-hidden="true">05</span>
+          </div>
+          <ul class="skill-tags">
+            <li>Azure DevOps</li>
+            <li>Azure Pipelines</li>
+            <li>GitHub Actions</li>
+            <li>Git</li>
+            <li>GitHub</li>
+            <li>Defect Management</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <div class="skill-heading">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4c1 6 2 7 8 8-6 1-7 2-8 8-1-6-2-7-8-8 6-1 7-2 8-8ZM19 2v5m-2.5-2.5h5M19 17v5m-2.5-2.5h5"/></svg>
+            <h3>AI-Assisted Testing</h3>
+            <span aria-hidden="true">06</span>
+          </div>
+          <ul class="skill-tags">
+            <li>Claude Code</li>
+            <li>Playwright MCP</li>
+            <li>Playwright Test Agents</li>
+            <li>GitHub Copilot</li>
+            <li>ChatGPT</li>
+            <li>Prompt Engineering</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="education-section" id="education" aria-labelledby="education-heading"><div class="container education-layout"><div><p class="eyebrow"><span class="eyebrow-line"></span> EDUCATION</p><h2 id="education-heading">Always <em>learning.</em></h2></div><div class="education-list"><div><span>2020 — 2022</span><p><strong>Master of Computer Applications</strong><br />Patliputra University</p></div><div><span>2017 — 2020</span><p><strong>Bachelor of Computer Applications</strong><br />Magadh University</p></div><div><span>2021 — 2022</span><p><strong>Full Stack Web Development Program</strong><br />Masai School</p></div></div></div></section>
+    <section class="education-section" id="education" aria-labelledby="education-heading">
+      <div class="container education-layout">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> ACADEMIC BACKGROUND</p>
+          <h2 id="education-heading">Education<em>.</em></h2>
+        </div>
+        <div class="education-list">
+          <h3>
+            <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5m4-2v7" /></svg>
+            Degrees
+          </h3>
+          <ul>
+            <li>
+              <div><strong>Master of Computer Applications (MCA)</strong><p>Patliputra University</p></div>
+              <span><time datetime="2020">2020</time> – <time datetime="2022">2022</time></span>
+            </li>
+            <li>
+              <div><strong>Bachelor of Computer Applications (BCA)</strong><p>Magadh University, Bodh Gaya</p></div>
+              <span><time datetime="2017">2017</time> – <time datetime="2020">2020</time></span>
+            </li>
+          </ul>
+          <h3>
+            <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v13c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1zm0 0v13" /></svg>
+            Professional Training
+          </h3>
+          <ul>
+            <li>
+              <div><strong>Full Stack Web Development Program</strong><p>Masai School</p></div>
+              <span><time datetime="2021">2021</time> – <time datetime="2022">2022</time></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-    <section class="contact-section" id="contact" aria-labelledby="contact-heading"><div class="container contact-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> GET IN TOUCH</p><h2 id="contact-heading">Let's build something<br /><em>reliable together.</em></h2><p>Interested in working together or talking about quality engineering? I'd love to hear from you.</p><a class="button button-light" href="mailto:anilkrsingh14200@gmail.com">Say hello <span aria-hidden="true">↗</span></a></div><div class="contact-details"><div><span>EMAIL</span><a href="mailto:anilkrsingh14200@gmail.com">anilkrsingh14200@gmail.com ↗</a></div><div><span>PHONE</span><a href="tel:+917255842110">+91 72558 42110 ↗</a></div><div><span>ELSEWHERE</span><a href="https://www.linkedin.com/in/anilkumareth/" target="_blank" rel="noopener noreferrer">LinkedIn ↗<span class="sr-only"> (opens in a new tab)</span></a></div><div><span>LOCATION</span><p>Noida, India</p></div></div></div></section>
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-inner">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> GET IN TOUCH</p>
+          <h2 id="contact-heading">Let's <em>Connect.</em></h2>
+          <p class="contact-description">I'm open to SDET and QA Automation Engineering roles where I can apply my expertise in Playwright, TypeScript, API automation and CI/CD. Let's connect to discuss how I can contribute to your engineering team.</p>
+          <div class="contact-actions">
+            <a class="contact-primary" href="mailto:anilkrsingh14200@gmail.com">
+              <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" /></svg>
+              Email Me
+            </a>
+            <a href="https://drive.google.com/uc?export=download&amp;id=1z5i-L4zmJp46_wt7WOUksVOuoSgO1GOS" download>
+              <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" /></svg>
+              Download Resume
+            </a>
+            <a href="https://www.linkedin.com/in/anilkumareth/" target="_blank" rel="noopener noreferrer">
+              <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path id="linkedin-icon" d="M7 8v9M7 4.5v.1M11 17v-5.1c0-1.9 1.2-3.1 2.9-3.1s3.1 1.2 3.1 3.5V17M4 4h16v16H4z" /></svg>
+              LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a href="https://github.com/anil843324" target="_blank" rel="noopener noreferrer">
+              <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path id="github-icon" d="M9 19c-4.5 1.4-4.5-2.2-6.3-2.7m12.6 5.4v-3.5a3.1 3.1 0 0 0-.9-2.4c3-.3 6.1-1.5 6.1-6.8a5.3 5.3 0 0 0-1.4-3.6 4.9 4.9 0 0 0-.1-3.5s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6.7 0C6 1.5 4.9 1.9 4.9 1.9a4.9 4.9 0 0 0-.1 3.5 5.3 5.3 0 0 0-1.4 3.6c0 5.3 3.1 6.5 6.1 6.8a3.1 3.1 0 0 0-.9 2.4v3.5" /></svg>
+              GitHub<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+        <dl class="contact-details">
+          <div>
+            <dt>Email</dt>
+            <dd>
+              <a id="contact-email" href="mailto:anilkrsingh14200@gmail.com">anilkrsingh14200@gmail.com</a>
+              <button type="button" id="copy-email" aria-label="Copy email address" title="Copy email address" hidden>
+                <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2" /><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5" /></svg>
+              </button>
+              <span class="copy-status" role="status" aria-atomic="true"></span>
+            </dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd><svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg> Noida, India</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><a class="wordmark" href="#top">anil<span>.</span></a><p>© <span id="year"></span> Anil Kumar. Made with care.</p><a href="#top">Back to top ↑</a></div></footer>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark" href="#top" aria-label="Anil Kumar, home">anil<span>.</span></a>
+      <p>© <span id="year"></span> Anil Kumar</p>
+      <div class="footer-profiles">
+        <a href="https://github.com/anil843324" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
+          <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-icon" /></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/anilkumareth/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+          <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#linkedin-icon" /></svg>
+        </a>
+      </div>
+      <a class="back-to-top" href="#top">
+        Back to Top <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" /></svg>
+      </a>
+    </div>
+  </footer>
 </body>
 </html>

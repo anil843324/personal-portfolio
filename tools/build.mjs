@@ -1,0 +1,26 @@
+import { copyFile, mkdir, rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const output = join(root, 'dist');
+
+// Keep tests, private audit reports and development dependencies out of the site.
+const files = [
+  'index.html', 'compiler.html', 'sql.html', 'api-learning.html',
+  'styles.css', 'fonts.css', 'coding.css', 'sql.css', 'sql-interactions.css',
+  'sql-practice-readability.css', 'api-learning.css',
+  'script.js', 'personal-projects.js', 'api-learning.js', 'api-learning-content.js',
+  'sql.js', 'dsa-data.json', 'sql-data.json', 'sql-module-six.json',
+  'robots.txt', 'sitemap.xml', 'favicon.svg', 'preview.png',
+  'fonts/dm-sans.woff2', 'fonts/dm-sans-LICENSE.txt',
+  'fonts/dm-serif-display.woff2', 'fonts/dm-serif-display-italic.woff2',
+  'fonts/dm-serif-display-LICENSE.txt',
+  'fonts/jetbrains-mono.woff2', 'fonts/jetbrains-mono-LICENSE.txt'
+];
+
+// Always rebuild this generated directory so stale files cannot be published.
+await rm(output, { recursive: true, force: true });
+await mkdir(join(output, 'fonts'), { recursive: true });
+await Promise.all(files.map(file => copyFile(join(root, file), join(output, file))));
+console.log('Copied', files.length, 'public files to dist/');

@@ -120,6 +120,8 @@
   let catalog;
   let moduleSixSource;
   let database;
+  let engineLoading = false;
+  let dialogOpener;
   let currentProblem;
   let mode = 'learn';
   let completed = new Set();
@@ -153,6 +155,9 @@
     mode = nextMode;
     document.body.dataset.mode = mode;
     const isLearning = mode === 'learn';
+    const skip = document.querySelector('.skip-link');
+    skip.href = isLearning ? '#lessonReader' : '#sqlEditor';
+    skip.textContent = isLearning ? 'Skip to lesson' : 'Skip to SQL editor';
     elements.controls.hidden = isLearning;
     elements.taskBanner.hidden = isLearning;
     elements.workspace.hidden = isLearning;
@@ -160,6 +165,7 @@
     document.querySelectorAll('.mode-switcher [data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     elements.showHint.disabled = mode === 'mock';
     elements.showSolution.disabled = mode === 'mock';
+    if (!isLearning && !database) startPractice();
     closeAssist();
     if (mode === 'learn') elements.modeMessage.textContent = 'Learn mode shows the hint first. Read it, predict the rows, then run your own query.';
     else if (mode === 'mock') elements.modeMessage.textContent = 'Mock interview mode hides hints and reference SQL. Explain your query choices aloud.';
@@ -276,9 +282,11 @@
 
   const closeSampleRows = () => {
     elements.tableModal.hidden = true;
+    dialogOpener?.focus();
     if (elements.assistModal.hidden) document.body.classList.remove('modal-open');
   };
   const closeAssist = () => {
+    if (!elements.assistModal.hidden) dialogOpener?.focus();
     elements.assistModal.hidden = true;
     elements.hint.hidden = true;
     elements.solution.hidden = true;
@@ -291,6 +299,7 @@
     if (elements.tableModal.hidden) document.body.classList.remove('modal-open');
   };
   const openAssist = type => {
+    dialogOpener = type === 'hint' ? elements.showHint : elements.showSolution;
     const isHint = type === 'hint';
     elements.hint.hidden = !isHint;
     elements.solution.hidden = isHint;
@@ -425,7 +434,7 @@
     closeAssist();
     elements.solutionQuery.textContent = currentProblem.solution;
     highlightRelevantTables(currentProblem.solution);
-    elements.editor.value = '';
+    elements.editor.value = drafts[currentProblem.id] || '';
     closeSuggestions();
     elements.complete.disabled = true;
     elements.outputMeta.textContent = 'Run the query to view a result grid';
@@ -551,28 +560,34 @@
       elements.outputMeta.textContent = 'Editor cleared';
       elements.editor.focus();
     });
-    elements.outputResizer.addEventListener('pointerdown', event => {
-      if (event.button !== 0) return;
+    const resizeOutput = wantedOutputHeight => {
       const studio = elements.outputResizer.parentElement;
       const toolbarHeight = studio.querySelector('.editor-toolbar').getBoundingClientRect().height;
       const splitterHeight = elements.outputResizer.getBoundingClientRect().height;
       const minimumEditorHeight = 160;
       const minimumOutputHeight = 155;
+      const availableHeight = studio.clientHeight - toolbarHeight - splitterHeight;
+      if (availableHeight < minimumEditorHeight + minimumOutputHeight) return;
+      const outputHeight = Math.max(minimumOutputHeight, Math.min(availableHeight - minimumEditorHeight, wantedOutputHeight));
+      const editorHeight = availableHeight - outputHeight;
+      studio.style.gridTemplateRows = toolbarHeight + 'px ' + editorHeight + 'px ' + splitterHeight + 'px ' + outputHeight + 'px';
+      elements.outputResizer.setAttribute('aria-valuenow', Math.round(100 * editorHeight / availableHeight));
+    };
+    elements.outputResizer.addEventListener('keydown', event => {
+      if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      resizeOutput(document.querySelector('.output-pane').clientHeight + (event.key === 'ArrowUp' ? 20 : -20));
+    });
+    elements.outputResizer.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
       const initialOutputHeight = document.querySelector('.output-pane').getBoundingClientRect().height;
       const startY = event.clientY;
-      const setOutputHeight = clientY => {
-        const availableHeight = studio.clientHeight - toolbarHeight - splitterHeight;
-        const wantedOutputHeight = initialOutputHeight + (startY - clientY);
-        const outputHeight = Math.max(minimumOutputHeight, Math.min(availableHeight - minimumEditorHeight, wantedOutputHeight));
-        const editorHeight = availableHeight - outputHeight;
-        studio.style.gridTemplateRows = toolbarHeight + 'px ' + editorHeight + 'px ' + splitterHeight + 'px ' + outputHeight + 'px';
-      };
       const stopResize = () => {
         document.body.classList.remove('is-resizing-output');
         window.removeEventListener('pointermove', moveResize);
         window.removeEventListener('pointerup', stopResize);
       };
-      const moveResize = moveEvent => setOutputHeight(moveEvent.clientY);
+      const moveResize = moveEvent => resizeOutput(initialOutputHeight + startY - moveEvent.clientY);
       event.preventDefault();
       document.body.classList.add('is-resizing-output');
       elements.outputResizer.setPointerCapture?.(event.pointerId);
@@ -588,7 +603,10 @@
     });
     elements.schemaExplorer.addEventListener('click', event => {
       const sampleRowsButton = event.target.closest('[data-table]');
-      if (sampleRowsButton) showSampleRows(sampleRowsButton.dataset.table);
+      if (sampleRowsButton && database) {
+        dialogOpener = sampleRowsButton;
+        showSampleRows(sampleRowsButton.dataset.table);
+      }
     });
     elements.closeTableModal.addEventListener('click', closeSampleRows);
     elements.tableModal.addEventListener('click', event => {
@@ -599,6 +617,15 @@
       if (event.target.matches('[data-close-assist]')) closeAssist();
     });
     document.addEventListener('keydown', event => {
+      const dialog = document.querySelector('[role="dialog"]:not([hidden])');
+      if (dialog && event.key === 'Tab') {
+        const buttons = [...dialog.querySelectorAll('button')].filter(button => button.offsetWidth && !button.disabled);
+        const first = buttons[0], last = buttons.at(-1);
+        if (document.activeElement === (event.shiftKey ? first : last)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
+      }
       if (event.key !== 'Escape') return;
       if (!elements.tableModal.hidden) closeSampleRows();
       if (!elements.assistModal.hidden) closeAssist();
@@ -633,17 +660,47 @@
       if (chapterButton) {
         selectedChapter = Number(chapterButton.dataset.chapter);
         renderRoadmap();
-        elements.lessonReader.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        elements.lessonReader.focus({ preventScroll:true });
+        elements.lessonReader.scrollIntoView({ block: 'start' });
         return;
       }
     });
     document.querySelectorAll('.mode-switcher [data-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
   };
   const initialiseDatabase = async () => {
+    if (typeof initSqlJs !== 'function') {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = CDN_BASE + 'sql-wasm.js';
+        script.crossOrigin = 'anonymous';
+        script.onload = resolve;
+        script.onerror = () => reject(new Error('The SQL engine could not load. Check your connection and retry.'));
+        document.head.append(script);
+      });
+    }
     if (typeof initSqlJs !== 'function') throw new Error('The SQL engine could not load. Check your network connection and reload.');
     const SQL = await initSqlJs({ locateFile: file => CDN_BASE + file });
     database = new SQL.Database();
     database.run(LAB_SEED);
+  };
+  const startPractice = async () => {
+    if (engineLoading) return;
+    engineLoading = true;
+    elements.reset.disabled = elements.showHint.disabled = elements.showSolution.disabled = true;
+    try {
+      await initialiseDatabase();
+      selectProblem(catalog.practiceProblems[0].id);
+      elements.select.disabled = elements.challengePickerButton.disabled = false;
+      elements.run.disabled = elements.check.disabled = elements.clearEditor.disabled = elements.reset.disabled = false;
+      elements.showHint.disabled = elements.showSolution.disabled = mode === 'mock';
+      setStatus('Lab ready — synthetic SQLite database loaded in your browser.', 'ready');
+    } catch (error) {
+      database = undefined;
+      setStatus(error.message, 'error');
+      elements.result.textContent = 'The SQL engine could not start. Select Practice to retry.';
+    } finally {
+      engineLoading = false;
+    }
   };
   const start = async () => {
     try {
@@ -659,20 +716,12 @@
         option.textContent = problemLabel(problem);
         elements.select.appendChild(option);
       });
-      await initialiseDatabase();
       renderRoadmap();
-      elements.select.disabled = false;
-      elements.challengePickerButton.disabled = false;
-      elements.run.disabled = false;
-      elements.check.disabled = false;
-      elements.clearEditor.disabled = false;
-      selectProblem(catalog.practiceProblems[0].id);
       bindEvents();
       setMode('learn');
-      setStatus('Lab ready — synthetic SQLite database loaded in your browser.', 'ready');
     } catch (error) {
       setStatus(error.message, 'error');
-      elements.result.innerHTML = '<p class="result-error">The learning roadmap is available, but the interactive lab could not start. Reload the page through a local server and check your network connection.</p>';
+      elements.lessonReader.textContent = 'The SQL lessons could not load. Check your connection and reload the page.';
     }
   };
   start();

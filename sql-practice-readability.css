@@ -378,7 +378,7 @@ body[data-mode="mock"] #clearEditor:hover {
 
 .expected-result { margin-top: 13px; }
 .expected-result > p { margin: 0; color: #667966; font-size: 12px; line-height: 1.6; }
-.expected-result .expected-meta { margin-bottom: 8px; color: #527a57; font: 11px var(--mono); }
+.expected-result .expected-meta { margin-bottom: 8px; color: #49634d; font: 11px var(--mono); }
 .expected-grid { overflow: auto; border: 1px solid #cfdbcd; }
 .expected-grid table { width: 100%; border-collapse: collapse; font: 11px/1.45 var(--mono); }
 .expected-grid th,

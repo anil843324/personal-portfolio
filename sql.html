@@ -5,15 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="An original browser-based SQL practice workspace for QA engineers and SDETs.">
   <title>Query Forge | SQL Practice</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://anilkumar-tech.netlify.app/sql.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Query Forge | SQL Practice">
+  <meta property="og:description" content="An original browser-based SQL practice workspace for QA engineers and SDETs.">
+  <meta property="og:url" content="https://anilkumar-tech.netlify.app/sql.html">
+  <meta property="og:image" content="https://anilkumar-tech.netlify.app/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anil Kumar — SDET and QA Automation Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="sql.css">
   <link rel="stylesheet" href="sql-interactions.css">
   <link rel="stylesheet" href="sql-practice-readability.css">
 </head>
 <body data-mode="learn">
-  <a class="skip-link" href="#sqlEditor">Skip to SQL editor</a>
+  <a class="skip-link" href="#lessonReader">Skip to lesson</a>
   <header class="app-header">
     <a class="brand" href="index.html" aria-label="Anil Kumar, home">anil<span>.</span></a><i class="header-divider" aria-hidden="true"></i><span class="header-title">SQL practice</span>
     <nav class="mode-switcher" aria-label="SQL mode">
@@ -33,7 +43,7 @@
 
   <section class="task-banner" hidden aria-live="polite"><span>YOUR SQL TASK</span><p id="challengePrompt">Loading the SQL practice path...</p></section>
 
-  <section id="learningView" class="learning-view" aria-labelledby="learningHeading">
+  <main id="learningView" class="learning-view" aria-labelledby="learningHeading">
     <header class="learning-hero">
       <div>
         <span class="learning-eyebrow">SQL MASTERY PATH</span>
@@ -49,20 +59,20 @@
         <div class="learning-section-heading"><div><span>COURSE MAP</span><h2 id="curriculumHeading">40 lessons</h2></div><p>Choose one lesson to read.</p></div>
         <div id="learningModules" class="learning-modules"></div>
       </aside>
-      <section id="lessonReader" class="lesson-reader" aria-live="polite" aria-labelledby="lessonReaderTitle"></section>
+      <section id="lessonReader" class="lesson-reader" tabindex="-1" aria-live="polite" aria-labelledby="lessonReaderTitle"></section>
       <aside class="learning-sidebar">
         <section class="learning-checklist"><span>HOW TO LEARN</span><ol><li>Read one lesson and write down the result you expect.</li><li>Use the synthetic tables to test that expectation.</li><li>Check the answer only after your first attempt.</li><li>Explain your query before marking it complete.</li></ol></section>
         <section class="learning-callout"><span>TIP</span><p>SQL becomes memorable when you predict the rows before you run the query.</p></section>
       </aside>
     </div>
-  </section>
+  </main>
 
   <main class="workspace" hidden>
     <aside class="schema-sidebar" aria-label="Practice database">
       <div class="sidebar-heading"><div><span>DATABASE</span><h1>sql_sdet_lab</h1></div><i title="Synthetic data ready"></i></div>
       <p>Fictional data for safe QA and SDET practice.</p>
       <div class="rail-label"><span>TABLES</span><span>14</span></div>
-      <div id="schemaExplorer" class="schema-explorer" aria-label="Database tables">
+      <div id="schemaExplorer" class="schema-explorer" role="group" aria-label="Database tables">
         <details class="table-card" open><summary><span>employees</span><small>9 rows</small></summary><ul><li><b>emp_id</b><em>INTEGER · PK</em></li><li><b>emp_name</b><em>TEXT</em></li><li><b>dept_id</b><em>INTEGER · FK</em></li><li><b>manager_id</b><em>INTEGER · FK</em></li><li><b>salary</b><em>INTEGER</em></li><li><b>email</b><em>TEXT</em></li></ul><button type="button" data-table="employees">View sample rows →</button></details>
         <details class="table-card"><summary><span>departments</span><small>5 rows</small></summary><ul><li><b>dept_id</b><em>INTEGER · PK</em></li><li><b>dept_name</b><em>TEXT</em></li></ul><button type="button" data-table="departments">View sample rows →</button></details>
         <details class="table-card"><summary><span>customers</span><small>5 rows</small></summary><ul><li><b>customer_id</b><em>INTEGER · PK</em></li><li><b>customer_name</b><em>TEXT</em></li><li><b>city</b><em>TEXT</em></li><li><b>email</b><em>TEXT</em></li></ul><button type="button" data-table="customers">View sample rows →</button></details>
@@ -94,7 +104,7 @@
         </div>
       </header>
       <div class="editor-wrap"><span>1</span><label class="sr-only" for="sqlEditor">SQL query</label><textarea id="sqlEditor" spellcheck="false" autocomplete="off" autocapitalize="off" aria-autocomplete="list" aria-controls="sqlSuggestions" placeholder="-- Write your SQL query here"></textarea><div id="sqlSuggestions" class="sql-suggestions" hidden role="listbox" aria-label="SQL suggestions"></div></div>
-      <div id="outputResizer" class="output-resizer" role="separator" aria-orientation="horizontal" aria-label="Resize SQL editor and query output"></div>
+      <div id="outputResizer" class="output-resizer" role="separator" tabindex="0" aria-valuenow="50" aria-orientation="horizontal" aria-label="Resize SQL editor and query output"></div>
       <section class="output-pane" aria-labelledby="outputHeading">
         <div class="output-heading"><span id="outputHeading">Query output</span><span id="outputMeta">Run the query to view a result grid</span></div>
         <div id="resultPanel" class="result-panel"><p class="empty-state">Your query result will appear here.</p></div>
@@ -143,7 +153,6 @@
     </section>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.16.0/sql-wasm.js" crossorigin="anonymous"></script>
   <script src="sql.js"></script>
 </body>
 </html>
