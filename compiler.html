@@ -16,246 +16,88 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Anil Kumar — SDET and QA Automation Engineer">
   <meta name="twitter:card" content="summary_large_image">
-  <style>
-    :root{--ink:#192132;--muted:#758096;--line:#e5e9f0;--soft:#f6f8fb;--blue:#4059e8;--pink:#ec1d69;--green:#287b5e;--amber:#b97800}*{box-sizing:border-box}body{margin:0;background:var(--soft);color:var(--ink);font:14px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}.topbar{height:58px;display:flex;align-items:center;gap:16px;padding:0 28px;background:#fff;border-bottom:1px solid var(--line)}.brand{font-size:18px;font-weight:750;letter-spacing:-.04em;color:var(--ink);text-decoration:none}.brand-mark{display:inline-grid;place-items:center;width:25px;height:25px;margin-right:7px;border-radius:6px;background:var(--blue);color:#fff;font:700 13px ui-monospace,monospace;vertical-align:2px}.back{color:var(--muted);text-decoration:none;font-size:13px}.back:hover{color:var(--blue)}button,select{font:inherit}.page{max-width:1200px;margin:0 auto;padding:28px 20px}.heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}.eyebrow{margin:0 0 5px;color:var(--blue);font:700 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}.heading h1{margin:0;font-size:27px;letter-spacing:-.045em}.heading p{margin:6px 0 0;color:var(--muted)}.count{color:var(--muted);font:12px ui-monospace,monospace}.filters{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:12px}.filter{padding:7px 12px;border:1px solid var(--line);border-radius:20px;background:#fff;color:#4d586b;cursor:pointer}.filter.active{border-color:#e8ae13;background:#fff9e9;color:#a86600}.filter:hover{border-color:#bfc8d7}.table{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:14px}.table-head,.problem-row{display:grid;grid-template-columns:42px minmax(0,1fr) 110px 80px;align-items:center;gap:12px}.table-head{min-height:38px;padding:0 18px;border-bottom:1px solid var(--line);color:#98a2b4;font:700 10px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}.problem-row{width:100%;min-height:76px;padding:10px 18px;border:0;border-bottom:1px solid #eff1f5;background:#fff;text-align:left;cursor:pointer}.problem-row:last-child{border-bottom:0}.problem-row:hover{background:#f8faff}.problem-row:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}.radio{width:16px;height:16px;border:1px solid #dce1ea;border-radius:50%}.problem-title{display:block;font-weight:700;color:#4a4f59}.problem-meta{display:block;margin-top:7px;color:#9aa3b2;font-size:12px}.badge{justify-self:start;padding:5px 10px;border:1px solid #b9dccb;border-radius:7px;background:#f3faf6;color:var(--green);font:700 10px ui-monospace,monospace;letter-spacing:.06em}.time{color:#8d97a8;font:12px ui-monospace,monospace}.empty{padding:45px;text-align:center;color:var(--muted)}
-    #workspace{display:none;height:calc(100vh - 58px);background:#fff}.workspace-head{height:54px;display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid var(--line)}.all-problems{border:0;background:none;color:var(--blue);font-weight:650;cursor:pointer}.crumb{overflow:hidden;color:var(--muted);text-overflow:ellipsis;white-space:nowrap}.workspace{display:grid;grid-template-columns:minmax(330px,.9fr) minmax(430px,1.1fr);height:calc(100% - 54px)}.problem-pane{overflow:auto;padding:28px;border-right:1px solid var(--line)}.difficulty{display:inline-block;margin-bottom:13px;padding:5px 10px;border-radius:6px;background:#f3faf6;color:var(--green);font:700 10px ui-monospace,monospace;letter-spacing:.08em}.problem-pane h1{margin:0;font-size:25px;letter-spacing:-.04em}.problem-pane p,.problem-pane li{color:#566176;line-height:1.65}.problem-pane h2{margin:26px 0 9px;font-size:15px}.problem-pane ul{padding-left:20px}.example{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fafbfc}.example strong{font-size:12px}.example pre{margin:9px 0 0;white-space:pre-wrap;color:#344054;font:12px/1.65 ui-monospace,monospace}.editor-pane{display:grid;grid-template-rows:52px minmax(260px,1fr) 124px minmax(150px,.55fr);min-width:0}.editor-bar,.io-bar{display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--line)}.file{font:650 13px ui-monospace,monospace;color:#3f4d63}.file-type{display:inline-block;margin-right:8px;color:#2778c6}.toolbar{display:flex;gap:9px;margin-left:auto}.language,.run{height:34px;border-radius:7px;padding:0 11px;cursor:pointer}.language{border:1px solid var(--line);background:#fff;color:#3f4d63}.run{border:0;background:var(--pink);color:#fff;font-weight:700}.run:hover{background:#d6155b}#editor{min-height:0}.stdin-wrap{padding:12px 16px;border-bottom:1px solid var(--line)}.label{display:block;margin-bottom:6px;color:#657187;font:700 10px ui-monospace,monospace;letter-spacing:.08em}#stdin{width:100%;height:75px;resize:none;border:0;outline:0;color:#344054;font:13px/1.5 ui-monospace,monospace}.output-wrap{display:flex;flex-direction:column;min-height:0;padding:13px 16px}.output-head{display:flex;align-items:center}.clear{margin-left:auto;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:12px}#output{overflow:auto;flex:1;margin-top:7px;color:#344054;font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap}.output-line{margin:0 0 7px}.error{color:#d83248}.warn{color:#9a6400}.hint{color:#7b8596}
-    @media(max-width:800px){.topbar{padding:0 16px}.page{padding:20px 10px}.heading{align-items:start;flex-direction:column}.table-head{display:none}.problem-row{grid-template-columns:28px minmax(0,1fr) 60px;padding:11px 14px}.time{display:none}.workspace{grid-template-columns:1fr;height:auto}.problem-pane{max-height:none;border-right:0;border-bottom:1px solid var(--line)}#workspace{height:auto;min-height:100vh}.editor-pane{height:720px;grid-template-rows:52px 320px 124px 224px}.workspace-head{padding:0 12px}.problem-pane{padding:20px}.back{display:none}}
-    /* Coding-platform visual refresh */
-    :root{--ink:#eff1f6;--muted:#a4a8b3;--line:#3d3d3d;--soft:#1a1a1a;--blue:#5b73ff;--pink:#ffa116;--green:#48c78e;--amber:#ffa116}
-    body{background:#1a1a1a;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    .topbar{height:60px;padding:0 30px;background:#262626;border-color:#3b3b3b;box-shadow:0 1px 0 #111}.brand{color:#f4f4f5;font-weight:750}.brand-mark{background:linear-gradient(135deg,#ffb52b,#ff7b18);box-shadow:0 3px 12px rgba(255,161,22,.25)}.back{color:#b9bdc7}.back:hover{color:#ffb52b}
-    .page{max-width:1180px;padding:38px 20px}.heading{padding:7px 2px 22px;margin-bottom:18px;border-bottom:1px solid #363636}.eyebrow{color:#ffb52b}.heading h1{font-size:30px;color:#f5f5f5}.heading p,.count{color:#9fa4ad}.filters{padding:10px 0;margin-bottom:14px;background:transparent;border:0}.filter{border-color:#444;background:#292929;color:#c7cad1;font-size:13px}.filter.active{border-color:#875f20;background:#3b3020;color:#ffb52b}.filter:hover{border-color:#777;background:#323232}.table{border-color:#3b3b3b;border-radius:10px;background:#262626;box-shadow:0 14px 40px rgba(0,0,0,.2)}.table-head{border-color:#3b3b3b;color:#838892;background:#202020}.problem-row{border-color:#333;background:#262626}.problem-row:hover{background:#303030}.problem-title{color:#e3e4e8}.problem-meta{color:#858b95}.radio{border-color:#626771;background:#232323}.badge{border-color:rgba(72,199,142,.3);border-radius:5px;background:rgba(72,199,142,.09);color:#61d69f}.time{color:#8b909a}.empty{color:#a1a6af}
-    #workspace{height:calc(100vh - 60px);padding:12px;background:#1a1a1a}.workspace-head{height:44px;padding:0 4px;border:0;background:#1a1a1a}.all-problems{padding:7px 11px;border-radius:6px;color:#c9ccd3}.all-problems:hover{background:#303030;color:#ffb52b}.crumb{color:#8f949e;font-size:13px}.workspace{height:calc(100% - 44px);gap:12px;grid-template-columns:minmax(360px,.88fr) minmax(480px,1.12fr)}.problem-pane{padding:27px 28px;border:1px solid #3a3a3a;border-radius:9px;background:#262626;box-shadow:0 12px 30px rgba(0,0,0,.16)}.difficulty{margin-bottom:15px;border-radius:5px;background:rgba(72,199,142,.1);color:#61d69f}.problem-pane h1{font-size:24px;color:#f1f1f2;line-height:1.2}.problem-pane p,.problem-pane li{color:#bcc0c8;line-height:1.7}.problem-pane h2{margin-top:27px;color:#f0f1f3;font-size:15px}.example{border-color:#414141;border-radius:7px;background:#202020}.example strong{color:#f0f1f3}.example pre{color:#cfd2d8}.editor-pane{grid-template-rows:48px minmax(260px,1fr) 118px minmax(135px,.46fr);overflow:hidden;border:1px solid #3a3a3a;border-radius:9px;background:#202020;box-shadow:0 12px 30px rgba(0,0,0,.16)}.editor-bar{padding:0 14px;border-color:#3a3a3a;background:#282828}.file{color:#d6d8dc}.file-type{color:#6ea8ff}.language{border-color:#4a4a4a;border-radius:6px;background:#303030;color:#e4e5e8}.run{border-radius:6px;background:#ff9d0a;color:#201609;box-shadow:0 2px 8px rgba(255,157,10,.18)}.run:hover{background:#ffb02a}#editor{background:#1e1e1e}.stdin-wrap{padding:11px 14px;border-color:#3a3a3a;background:#242424}.label{color:#8d939e}#stdin{color:#e0e2e6;background:#242424}.output-wrap{padding:12px 14px;background:#202020}.clear{color:#a9aeb8}.clear:hover{color:#ffb52b}#output{color:#d3d6dc}.hint{color:#8b919c}
-    .theme-toggle{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:7px 10px;border:1px solid #494949;border-radius:7px;background:#303030;color:#e2e4e8;cursor:pointer;font-size:12px;font-weight:650}.theme-toggle:hover{border-color:#ffb52b;color:#ffb52b}
-    body.light{background:#f4f6f9;color:#192132}body.light .topbar{background:#fff;border-color:#e1e5eb;box-shadow:0 1px 0 rgba(15,23,42,.04)}body.light .brand{color:#172033}body.light .back{color:#69758a}body.light .theme-toggle{border-color:#d9dee7;background:#fff;color:#344054}body.light .theme-toggle:hover{border-color:#ff9d0a;color:#a45d00}body.light .heading{border-color:#e0e5ec}body.light .heading h1{color:#172033}body.light .heading p,body.light .count{color:#748096}body.light .filters{background:transparent}body.light .filter{border-color:#dce1e8;background:#fff;color:#4c586c}body.light .filter.active{border-color:#e5a21c;background:#fff8e7;color:#9b6400}body.light .table{border-color:#dfe4eb;background:#fff;box-shadow:0 14px 34px rgba(15,23,42,.07)}body.light .table-head{border-color:#e5e8ee;background:#fafbfd;color:#8c96a7}body.light .problem-row{border-color:#edf0f4;background:#fff}body.light .problem-row:hover{background:#f7f9fc}body.light .problem-title{color:#344054}body.light .problem-meta{color:#8d97a8}body.light .radio{border-color:#cfd6e0;background:#fff}body.light #workspace{background:#f4f6f9}body.light .workspace-head{background:#f4f6f9}body.light .all-problems{color:#415272}body.light .all-problems:hover{background:#e9eef5;color:#a45d00}body.light .crumb{color:#78859a}body.light .problem-pane{border-color:#dfe4eb;background:#fff;box-shadow:0 12px 28px rgba(15,23,42,.06)}body.light .problem-pane h1,body.light .problem-pane h2{color:#172033}body.light .problem-pane p,body.light .problem-pane li{color:#556278}body.light .example{border-color:#e1e6ed;background:#fafbfd}body.light .example strong,body.light .example pre{color:#344054}body.light .editor-pane{border-color:#dfe4eb;background:#fff;box-shadow:0 12px 28px rgba(15,23,42,.06)}body.light .editor-bar{border-color:#e1e5eb;background:#f8fafc}body.light .file{color:#344054}body.light .language{border-color:#d9dee7;background:#fff;color:#344054}body.light .stdin-wrap{border-color:#e1e5eb;background:#fff}body.light #stdin{color:#344054;background:#fff}body.light .output-wrap{background:#fff}body.light #output{color:#344054}body.light .label{color:#66758c}
-    /* Editor experience: resizable, focused, and keyboard-friendly. */
-    .workspace{grid-template-columns:minmax(340px,42%) 10px minmax(420px,1fr);gap:0}.main-resizer{margin:0 1px}.panel-resizer{position:relative;z-index:3;display:grid;place-items:center;background:transparent;cursor:col-resize;touch-action:none}.panel-resizer::after{content:"";display:block;border-radius:99px;background:#4a4a4a;transition:background .18s,box-shadow .18s}.panel-resizer:hover::after,.panel-resizer.is-dragging::after{background:#ff9d0a;box-shadow:0 0 0 3px rgba(255,157,10,.14)}.main-resizer::after{width:3px;height:40px}.editor-pane{grid-template-rows:50px minmax(250px,1fr) minmax(210px,.55fr);border-radius:0 9px 9px 0}.problem-pane{border-radius:9px 0 0 9px}.editor-bar{gap:12px}.toolbar{align-items:center;gap:7px}.tool-control{height:30px;padding:0 9px;border:1px solid #484848;border-radius:5px;background:#303030;color:#cfd2d8;cursor:pointer;font-size:12px}.tool-control:hover{border-color:#777;background:#383838;color:#fff}.icon-control{width:31px;padding:0;font-size:17px;line-height:1}.run{display:inline-flex;align-items:center;gap:6px;justify-content:center;min-width:72px}.run.is-running{cursor:wait;opacity:.76}.run.is-running span:last-child{animation:runPulse .9s ease-in-out infinite}@keyframes runPulse{50%{transform:translateX(3px);opacity:.45}}#editor{font-variant-ligatures:contextual}.io-panels{display:grid;min-height:0;grid-template-rows:minmax(86px,1fr) 8px minmax(104px,1.18fr)}.stdin-wrap,.output-wrap{min-height:0}.stdin-wrap{padding:10px 14px}.io-resizer{cursor:row-resize;background:#202020;border-top:1px solid #3a3a3a;border-bottom:1px solid #3a3a3a}.io-resizer::after{width:42px;height:3px}.output-wrap{padding:10px 14px}.output-head{min-height:19px}.run-status{margin-left:9px;color:#9097a2;font:11px ui-monospace,monospace}.run-status.running{color:#ffb52b}.run-status.success{color:#61d69f}.run-status.error{color:#ff7882}.clear{padding:3px 0}.output-line.error{padding:9px 10px;border:1px solid rgba(255,100,112,.28);border-radius:6px;background:rgba(255,100,112,.08);color:#ff9ba2}.output-line.success{color:#90e8b8}.editor-pane:fullscreen{width:100%;height:100%;border:0;border-radius:0;background:#1e1e1e}.editor-pane:fullscreen #editor{min-height:0}.editor-pane:fullscreen .io-panels{max-height:36vh}
-    body.light .panel-resizer::after{background:#c3cad5}body.light .panel-resizer:hover::after,body.light .panel-resizer.is-dragging::after{background:#e38c00}body.light .tool-control{border-color:#d9dee7;background:#fff;color:#475467}body.light .tool-control:hover{border-color:#aeb8c7;background:#f7f9fc;color:#172033}body.light .io-resizer{background:#fff;border-color:#e1e5eb}body.light .output-line.error{border-color:#fecdd3;background:#fff1f2;color:#be123c}
-    @media(max-width:800px){.topbar{padding:0 16px}.page{padding:24px 12px}.heading{padding-top:0}.heading h1{font-size:26px}#workspace{height:auto;min-height:100vh;padding:8px}.workspace{display:block;height:auto}.main-resizer{display:none}.problem-pane,.editor-pane{border-radius:7px}.problem-pane{padding:22px;margin-bottom:8px}.editor-pane{height:720px;grid-template-rows:50px 310px minmax(250px,1fr)}.workspace-head{height:42px}.theme-label{display:none}.theme-toggle{padding:8px;margin-left:auto}.tool-control:not(.icon-control){display:none}.io-panels{grid-template-rows:96px 8px minmax(120px,1fr)}}
-    /* Toolbar sizing: actions must remain usable at every viewport width. */
-    .editor-pane,.editor-bar,.toolbar,#editor{min-width:0}.editor-bar{display:flex;min-width:0}.file{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.toolbar{flex:0 1 auto;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;white-space:nowrap}.toolbar > button,.toolbar > select,.language,.run,.tool-control{flex-shrink:0}.language{min-width:max-content}.editor-pane{min-width:0;overflow:hidden}.editor-pane #editor{width:100%;overflow:hidden}
-    @media(max-width:1120px) and (min-width:801px){.editor-bar{padding:0 10px;gap:8px}.toolbar{gap:6px}.tool-control{padding:0 7px}.language{max-width:112px}.run{min-width:64px}}
-    @media(max-width:800px){.editor-pane{grid-template-rows:auto 310px minmax(250px,1fr);min-width:0}.editor-bar{height:auto;min-height:50px;padding:8px 10px;align-content:center;align-items:center;flex-wrap:wrap;gap:7px}.file{flex:0 0 100%;width:100%}.toolbar{flex:0 0 100%;width:100%;margin-left:0;max-width:100%;flex-wrap:wrap;overflow:visible;gap:6px}.tool-control:not(.icon-control){display:inline-flex;align-items:center;justify-content:center}.language{min-width:0;max-width:116px}.run{min-width:68px}.editor-pane #editor{min-width:0}}
-    .badge-medium,.difficulty-medium{border-color:rgba(255,181,43,.36);background:rgba(255,181,43,.10);color:#ffc45b}.filter[data-filter="medium"]{border-color:rgba(255,181,43,.42);color:#ffc45b}
-    body.light .badge-medium,body.light .difficulty-medium{border-color:#f2d59a;background:#fff8e7;color:#a46100}
-  </style>
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="coding.css">
+  <script type="module" src="coding.js"></script>
 </head>
 <body class="light">
-  <header class="topbar"><a class="brand" href="index.html" aria-label="Anil Kumar, back to portfolio">anil<span>.</span></a><span class="header-divider" aria-hidden="true"></span><span class="header-title">Coding practice</span><a class="back" href="index.html">← Back to portfolio</a><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode"><span aria-hidden="true">◐</span><span class="theme-label">Dark</span></button></header>
-  <main id="catalog" class="page">
-    <div class="heading"><div><p class="eyebrow">PRACTICE &amp; PROBLEM SOLVING</p><h1>Coding <em>practice.</em></h1><p>Pick a problem, work through your approach and practice the fundamentals.</p></div><span id="problemCount" class="count"></span></div>
-    <div class="filters" role="group" aria-label="Problem filters">
-      <div class="filter-group" role="group" aria-label="Filter by difficulty">
-        <span class="filter-label">DIFFICULTY</span>
-        <button class="filter active" type="button" data-difficulty="all" aria-pressed="true">All</button>
-        <button class="filter" type="button" data-difficulty="easy" aria-pressed="false">Easy</button>
-        <button class="filter" type="button" data-difficulty="medium" aria-pressed="false">Medium</button>
-        <button class="filter" type="button" data-difficulty="hard" aria-pressed="false">Hard</button>
-        <button id="resetFilters" class="filter filter-reset" type="button" aria-label="Reset all filters" title="Reset all filters">&#8635;</button>
-      </div>
-      <div class="filter-group" role="group" aria-label="Filter by topic">
-        <span class="filter-label">TOPIC</span>
-        <button class="filter active" type="button" data-topic="all" aria-pressed="true">All topics</button>
-        <button class="filter" type="button" data-topic="strings" aria-pressed="false">Strings</button>
-        <button class="filter" type="button" data-topic="arrays" aria-pressed="false">Arrays</button>
-        <button class="filter" type="button" data-topic="numbers" aria-pressed="false">Numbers</button>
-        <button class="filter" type="button" data-topic="hash-map" aria-pressed="false">Hash Map &amp; Set</button>
-        <button class="filter" type="button" data-topic="two-pointers" aria-pressed="false">Two pointers</button>
-        <button class="filter" type="button" data-topic="sliding-window" aria-pressed="false">Sliding window</button>
-        <button class="filter" type="button" data-topic="binary-search" aria-pressed="false">Binary search</button>
-        <button class="filter" type="button" data-topic="stack" aria-pressed="false">Stack &amp; queue</button>
-        <button class="filter" type="button" data-topic="sorting" aria-pressed="false">Sorting</button>
-        <button class="filter" type="button" data-topic="prefix-sum" aria-pressed="false">Prefix sum</button>
-        <button class="filter" type="button" data-topic="intervals" aria-pressed="false">Intervals</button>
-        <button class="filter" type="button" data-topic="matrix" aria-pressed="false">Matrix</button>
-        <button class="filter" type="button" data-topic="recursion" aria-pressed="false">Recursion</button>
+  <header class="topbar">
+    <div class="wrap row">
+      <a class="brand" href="index.html" aria-label="Anil Kumar, back to portfolio">anil<span>.</span></a>
+      <span class="branding">Coding Practice</span>
+      <div id="indicators" class="row"></div>
+      <a class="back" href="index.html"><span data-icon="back"></span><span>Back to </span>Portfolio</a>
+      <button id="themeToggle" class="icon-btn" aria-label="Switch to dark mode"></button>
+      <button class="icon-btn" data-action="settings" title="Progress settings" aria-label="Progress settings"><span data-icon="settings"></span></button>
+    </div>
+  </header>
+  <div id="storageWarning" role="alert" hidden></div>
+  <main id="catalog" class="wrap">
+    <nav id="nav" aria-label="Practice sections"></nav>
+    <div id="view"><p class="empty" role="status">Loading your practice plan…</p></div>
+  </main>
+  <main id="workspace" hidden>
+    <div class="workspace-head row">
+      <button id="backToList" class="link" data-action="back"><span data-icon="back"></span>Back to Questions</button>
+      <div id="questionInfo" class="row"></div>
+      <div class="row stepper">
+        <button data-action="bookmark" id="workBookmark" class="icon-btn" aria-label="Bookmark question"></button>
+        <button data-action="previous" id="previous" class="icon-btn" aria-label="Previous question" title="Previous question"><span data-icon="left"></span></button>
+        <button data-action="next" id="next" class="icon-btn" aria-label="Next question" title="Next question"><span data-icon="right"></span></button>
       </div>
     </div>
-    <section class="table" aria-label="DSA questions"><div class="table-head"><span></span><span>Problem</span><span>Difficulty</span><span>Time</span></div><div id="problemList"></div></section>
+    <div id="session" class="row" hidden></div>
+    <div id="mobileTabs" class="tabstrip">
+      <button data-panel="problem">Question</button><button data-panel="code">Editor</button><button data-panel="results">Results</button>
+    </div>
+    <div id="workspaceLayout" class="workspace">
+      <article class="problem-pane card" aria-label="Question">
+        <div id="problemTabs" class="tabstrip">
+          <button data-detail="description">Description</button><button data-detail="examples">Examples</button>
+          <button data-detail="hints">Hints</button><button data-detail="notes">My Notes</button>
+        </div>
+        <div id="detail" tabindex="0"></div>
+        <div id="questionFoot"></div>
+      </article>
+      <div id="mainResizer" class="panel-resizer" role="separator" aria-label="Resize problem and editor panels" aria-orientation="vertical" aria-valuenow="42" tabindex="0"></div>
+      <section id="editorPane" class="editor-pane card" aria-label="Solution editor">
+        <div class="editor-bar">
+          <div class="row">
+            <span id="fileName">solution.ts</span><span id="saved" role="status"></span>
+            <select id="language" aria-label="Language"><option value="typescript">TypeScript</option><option value="javascript">JavaScript</option></select>
+            <button class="icon-btn" id="timer" title="Start or pause practice timer" aria-label="Practice timer"></button>
+            <button class="icon-btn" id="resetButton" title="Reset code" aria-label="Reset code"><span data-icon="reset"></span></button>
+            <button class="icon-btn" id="formatButton" title="Format code" aria-label="Format code"><span data-icon="format"></span></button>
+            <button class="icon-btn" id="fullscreenButton" title="Fullscreen editor" aria-label="Fullscreen editor"><span data-icon="expand"></span></button>
+          </div>
+          <div id="draftInfo" class="row" hidden></div>
+        </div>
+        <div id="codeArea">
+          <textarea id="plain" aria-label="Solution code" autocapitalize="off" spellcheck="false"></textarea>
+          <div id="editor" hidden></div>
+        </div>
+        <div class="toolbar row">
+          <button id="runButton" class="outline" title="Run Code (Ctrl or Cmd + Enter)"><span data-icon="play"></span>Run Code</button>
+          <button id="checkButton" class="outline">Check Examples</button>
+          <button id="submitButton" class="primary" title="Submit Solution (Ctrl or Cmd + Shift + Enter)">Submit Solution<span data-icon="arrow"></span></button>
+        </div>
+        <div id="ioResizer" class="panel-resizer" role="separator" aria-label="Resize editor and results" aria-orientation="horizontal" aria-valuenow="35" tabindex="0"></div>
+        <div id="ioPanels">
+          <div class="tabstrip">
+            <button data-result="output">Output</button><button data-result="cases">Test Cases</button><button data-result="details">Execution Details</button>
+            <button class="icon-btn" id="clearButton" aria-label="Clear output" title="Clear output"><span data-icon="trash"></span></button>
+          </div>
+          <div id="console" tabindex="0">
+            <div id="runStatus" role="status"></div>
+            <div id="output"></div><div id="cases" hidden></div><div id="details" hidden></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="progressText" aria-live="polite"></div>
   </main>
-  <main id="workspace"><div class="workspace-head"><button id="backToList" class="all-problems">← All problems</button><span id="crumb" class="crumb"></span><span id="progressText" class="progress-text" aria-live="polite"></span></div><div id="workspaceLayout" class="workspace"><article class="problem-pane" tabindex="0" aria-labelledby="problemTitle"><span class="difficulty">EASY</span><h1 id="problemTitle"></h1><p id="problemDescription"></p><h2>Input format</h2><p id="problemInput"></p><h2>Output format</h2><p id="problemOutput"></p><h2>Constraints</h2><ul id="problemConstraints"></ul><h2>Examples</h2><div id="examples"></div></article><div id="mainResizer" class="panel-resizer main-resizer" role="separator" aria-label="Resize problem and editor panels" aria-orientation="vertical" aria-valuenow="42" tabindex="0"></div><section id="editorPane" class="editor-pane" aria-label="Solution editor"><div class="editor-bar"><span class="file"><span id="fileType" class="file-type">TS</span><span id="fileName">solution.ts</span></span><div class="toolbar"><button id="markComplete" class="tool-control complete-control" type="button" title="Mark this question complete" disabled>Mark complete</button><button id="resetButton" class="tool-control" type="button" title="Restore the starter code">Reset code</button><button id="formatButton" class="tool-control" type="button" title="Format document">Format</button><button id="fullscreenButton" class="tool-control icon-control" type="button" title="Fullscreen editor" aria-label="Fullscreen editor">⛶</button><select id="language" class="language" aria-label="Language"><option value="typescript">TypeScript</option><option value="javascript">JavaScript</option></select><button id="checkButton" class="tool-control" type="button" title="Check solve(input) against the displayed examples">Check examples</button><button id="runButton" class="run" type="button"><span class="run-label">Run</span><span aria-hidden="true">▶</span></button></div></div><div id="editor"></div><div id="ioPanels" class="io-panels"><div class="output-wrap"><div class="output-head"><span class="label">OUTPUT</span><span id="runStatus" class="run-status" aria-live="polite">Ready</span><button id="clearButton" class="clear" type="button">Clear output</button></div><div id="output" tabindex="0" role="log" aria-live="polite"><div class="output-line hint">Run your solution to see output.</div></div></div></div></section></div></main>
-  <script>
-  (() => {'use strict';
-    const PROGRESS_KEY='dsa-practice-progress-v1';
-    // Monaco 0.52 prepares a ClipboardItem on every WebKit click/keypress.
-    // Superseding it before a copy cancels the unused promise. WebKit reports
-    // that cancellation even though Monaco already handles clipboard.write().
-    // Scope this to the pinned clipboard call site, never to user-code errors.
-    window.addEventListener('unhandledrejection', event => {
-      const reason = event.reason;
-      if (reason?.name === 'Canceled' && typeof reason.stack === 'string' && reason.stack.includes(
-        '@https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.0/min/vs/editor/editor.main.js:633:12368'
-      )) {
-        event.preventDefault();
-        console.debug('Monaco cancelled a pending clipboard preparation.');
-      }
-    });
-    let problems = [];
-    const catalog=document.getElementById('catalog'),workspace=document.getElementById('workspace'),workspaceLayout=document.getElementById('workspaceLayout'),editorPane=document.getElementById('editorPane'),mainResizer=document.getElementById('mainResizer'),list=document.getElementById('problemList'),count=document.getElementById('problemCount'),out=document.getElementById('output'),language=document.getElementById('language'),themeToggle=document.getElementById('themeToggle'),runButton=document.getElementById('runButton'),runStatus=document.getElementById('runStatus'),markComplete=document.getElementById('markComplete'),progressText=document.getElementById('progressText');let difficultyFilter='all',topicFilter='all',current,editor,lastStarter='',completed=new Set(),canMarkComplete=false;
-    const restoreProgress=()=>{try{completed=new Set(JSON.parse(localStorage.getItem(PROGRESS_KEY)||'[]').map(Number))}catch(_){completed=new Set()}};
-    const saveProgress=()=>{try{localStorage.setItem(PROGRESS_KEY,JSON.stringify([...completed]))}catch(_){}};
-    const completedCount=()=>problems.filter(problem=>completed.has(problem.id)).length;
-    const renderProgress=()=>{const complete=completedCount(),isComplete=Boolean(current&&completed.has(current.id));progressText.textContent=complete+' of '+problems.length+' questions completed';markComplete.textContent=isComplete?'Reset completion':'Mark complete';markComplete.title=isComplete?'Remove this question from completed progress':'Mark this question complete';markComplete.classList.toggle('is-complete',isComplete);markComplete.disabled=!current||(!isComplete&&!canMarkComplete);};
-    restoreProgress();
-    const setTheme=light=>{document.body.classList.toggle('light',light);themeToggle.querySelector('.theme-label').textContent=light?'Dark':'Light';themeToggle.querySelector('[aria-hidden]').textContent=light?'◐':'☀';themeToggle.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');try{localStorage.setItem('coding-practice-theme',light?'light':'dark')}catch(_){}if(editor)monaco.editor.setTheme(light?'vs':'study-dark')};
-    try{setTheme(localStorage.getItem('coding-practice-theme')!=='dark')}catch(_){setTheme(true)}
-    themeToggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('light')));
-    const esc=value=>value.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-    const topicMatchers={'hash-map':/hash ?map|hashmap|map|set|frequency/i,'two-pointers':/two pointers?/i,'sliding-window':/sliding window/i,'binary-search':/binary search/i,stack:/stack|queue/i,sorting:/sort|merge/i,'prefix-sum':/prefix sum/i,intervals:/interval|booking/i,matrix:/matrix|spiral|transpose/i,recursion:/recursion|recursive/i};
-    const matchesTopic=(problem,topic)=>{if(topic==='all')return true;if(['strings','arrays','numbers'].includes(topic))return problem.category===topic;const text=[problem.title,problem.description,problem.category,...(problem.constraints||[])].join(' ');return topicMatchers[topic]?.test(text)??false};
-    const render=()=>{const visible=problems.filter(problem=>(difficultyFilter==='all'||problem.difficulty===difficultyFilter)&&matchesTopic(problem,topicFilter)),complete=completedCount();count.textContent=visible.length+' problems · '+complete+' completed';list.innerHTML=visible.map(problem=>{const time=problem.difficulty==='hard'?'25m':problem.difficulty==='medium'?'15m':'8m',isComplete=completed.has(problem.id);return '<button class="problem-row" data-id="'+problem.id+'"><span class="radio'+(isComplete?' is-complete':'')+'" aria-hidden="true"></span><span><span class="problem-title">'+esc(problem.title)+'</span><span class="problem-meta">'+esc(problem.category)+'&nbsp; &middot; &nbsp;'+(isComplete?'Completed':'Code')+'</span></span><span class="badge badge-'+problem.difficulty+'">'+problem.difficulty.toUpperCase()+'</span><span class="time">'+time+'</span></button>'}).join('')||'<div class="empty">No questions match the selected difficulty and topic.</div>';renderProgress();};
-    const starter=()=>`function solve(input${language.value==='typescript'?': string':''}) {\n  // Write your solution here.\n}`;
-    const open=id=>{current=problems.find(p=>p.id===Number(id));if(!current)return;canMarkComplete=false;catalog.style.display='none';workspace.style.display='block';document.title=`${current.title} | Coding Practice`;document.getElementById('crumb').textContent=`${current.difficulty[0].toUpperCase()+current.difficulty.slice(1)} / ${current.title}`;document.getElementById('problemTitle').textContent=current.title;document.getElementById('problemDescription').textContent=current.description;document.getElementById('problemInput').textContent=current.input;document.getElementById('problemOutput').textContent=current.output;document.getElementById('problemConstraints').innerHTML=current.constraints.length?current.constraints.map(item=>`<li>${esc(item)}</li>`).join(''):'<li>No additional constraints specified.</li>';document.getElementById('examples').innerHTML=current.examples.map((example,i)=>`<div class="example"><strong>Example ${i+1}</strong><pre>Input\n${esc(example.input)}\n\nOutput\n${esc(example.output)}</pre></div>`).join('');out.innerHTML='<div class="output-line hint">Run your solution to see output.</div>';runStatus.className='run-status';runStatus.textContent='Ready';lastStarter=starter(current);renderProgress();if(editor){editor.setValue(lastStarter);editor.focus()}else{loadEditor()}window.scrollTo(0,0);};
-    const setActiveFilter=(selector,value)=>document.querySelectorAll(selector).forEach(button=>{const key=selector==='[data-difficulty]'?'difficulty':'topic';const active=button.dataset[key]===value;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});
-    document.querySelectorAll('[data-difficulty]').forEach(button=>button.addEventListener('click',()=>{difficultyFilter=button.dataset.difficulty;setActiveFilter('[data-difficulty]',difficultyFilter);render()}));
-    document.querySelectorAll('[data-topic]').forEach(button=>button.addEventListener('click',()=>{topicFilter=button.dataset.topic;setActiveFilter('[data-topic]',topicFilter);render()}));
-    document.getElementById('resetFilters').addEventListener('click',()=>{difficultyFilter='all';topicFilter='all';setActiveFilter('[data-difficulty]',difficultyFilter);setActiveFilter('[data-topic]',topicFilter);render()});
-    list.addEventListener('click',e=>{const row=e.target.closest('[data-id]');if(row)open(row.dataset.id)});document.getElementById('backToList').addEventListener('click',()=>{workspace.style.display='none';catalog.style.display='block';document.title='Coding Practice | Anil Kumar';window.scrollTo(0,0)});
-    list.addEventListener('click',event=>{if(!event.target.closest('[data-id]')||!current)return;const badge=document.querySelector('.problem-pane .difficulty');badge.textContent=current.difficulty.toUpperCase();badge.className=`difficulty difficulty-${current.difficulty}`;document.getElementById('crumb').textContent=`${current.difficulty[0].toUpperCase()+current.difficulty.slice(1)} / ${current.title}`});
-    const formatValue=value=>{if(typeof value==='string')return value;if(value===undefined)return 'undefined';try{return JSON.stringify(value,null,2)}catch(_){return String(value)}};
-    const write=(items,kind='')=>{const line=document.createElement('div');line.className=`output-line ${kind}`;line.textContent=items.map(formatValue).join(' ');out.appendChild(line);out.scrollTop=out.scrollHeight};
-    const setRunState=(state,message)=>{runButton.disabled=state==='running';runButton.classList.toggle('is-running',state==='running');runButton.querySelector('.run-label').textContent=state==='running'?'Running…':'Run';runStatus.className=`run-status ${state==='ready'?'':state}`;runStatus.textContent=message};
-    const run=async()=>{if(!editor||runButton.disabled)return;out.replaceChildren();setRunState('running','Executing…');write(['Running your solution…'],'hint');await new Promise(requestAnimationFrame);const native={log:console.log,info:console.info,warn:console.warn,error:console.error},relay=kind=>(...values)=>write(values,kind);try{console.log=relay('');console.info=relay('');console.warn=relay('warn');console.error=relay('error');let code=editor.getValue();if(language.value==='typescript'){if(!window.ts)throw new Error('The TypeScript compiler did not load. Reload the page and try again.');const result=window.ts.transpileModule(code,{compilerOptions:{target:window.ts.ScriptTarget.ES2017,module:window.ts.ModuleKind.None,strict:true},reportDiagnostics:true});const diagnostic=(result.diagnostics||[]).find(d=>d.category===window.ts.DiagnosticCategory.Error);if(diagnostic)throw new SyntaxError(window.ts.flattenDiagnosticMessageText(diagnostic.messageText,' '));code=result.outputText}Function('"use strict";\n'+code)();canMarkComplete=true;renderProgress();setRunState('success','Finished');write(['✓ Execution completed'],'success')}catch(error){setRunState('error','Fix the error');write([error instanceof Error?error.message:String(error)],'error')}finally{Object.assign(console,native)}};
-    const checkButton=document.getElementById('checkButton');
-    const normalizeOutput=value=>{const text=value.replace(/\r\n/g,'\n').trim();try{return JSON.stringify(JSON.parse(text))}catch(_){return text}};
-    const checkExamples=async()=>{
-      if(!current||!editor||runButton.disabled)return;
-      out.replaceChildren();setRunState('running','Checking examples…');checkButton.disabled=true;
-      await new Promise(requestAnimationFrame);
-      try{
-        let code=editor.getValue();
-        if(language.value==='typescript'){
-          if(!window.ts)throw new Error('The TypeScript compiler did not load. Reload the page and try again.');
-          const result=window.ts.transpileModule(code,{compilerOptions:{target:window.ts.ScriptTarget.ES2017,module:window.ts.ModuleKind.None,strict:true},reportDiagnostics:true});
-          const diagnostic=(result.diagnostics||[]).find(d=>d.category===window.ts.DiagnosticCategory.Error);
-          if(diagnostic)throw new SyntaxError(window.ts.flattenDiagnosticMessageText(diagnostic.messageText,' '));
-          code=result.outputText;
-        }
-        let passed=0;
-        current.examples.forEach((example,index)=>{
-          const lines=[];
-          const capture=(...values)=>lines.push(values.map(formatValue).join(' '));
-          const exampleConsole={log:capture,info:capture,warn:capture,error:capture};
-          try{
-            const solve=Function('console','"use strict";\n'+code+'\n; return typeof solve === "function" ? solve : null;')(exampleConsole);
-            if(!solve)throw new Error('Define a solve(input) function to check examples.');
-            lines.length=0;
-            const result=solve(example.input);
-            if(result!==undefined){lines.length=0;capture(result)}
-            const actual=lines.join('\n');
-            if(lines.length&&normalizeOutput(actual)===normalizeOutput(example.output)){passed++;write([`Example ${index+1}: passed`],'success')}
-            else{write([`Example ${index+1}: did not match\nExpected: ${example.output||'(empty line)'}\nActual: ${lines.length?(actual||'(empty line)'):'(no output)'}`],'error')}
-          }catch(error){write([`Example ${index+1}: ${error instanceof Error?error.message:String(error)}`],'error')}
-        });
-        const allPassed=passed===current.examples.length;
-        if(allPassed){completed.add(current.id);saveProgress();canMarkComplete=true;render()}
-        setRunState(allPassed?'success':'error',`${passed}/${current.examples.length} examples passed`);
-        write(['Only the displayed examples were checked; additional edge cases may exist.'],'hint');
-      }catch(error){setRunState('error','Fix the error');write([error instanceof Error?error.message:String(error)],'error')}
-      finally{checkButton.disabled=false}
-    };
-    checkButton.addEventListener('click',checkExamples);
-    runButton.addEventListener('click',run);markComplete.addEventListener('click',()=>{if(!current)return;if(completed.has(current.id)){completed.delete(current.id);saveProgress();render();setRunState('ready','Completion reset');write(['This problem is no longer marked complete.'],'hint');return}if(!canMarkComplete)return;completed.add(current.id);saveProgress();render();setRunState('success','Marked complete');write(['✓ This problem is marked complete.'],'success')});document.getElementById('clearButton').addEventListener('click',()=>{out.replaceChildren();setRunState('ready','Output cleared')});document.getElementById('resetButton').addEventListener('click',()=>{if(!current||!editor)return;lastStarter=starter(current);editor.setValue(lastStarter);editor.focus();setRunState('ready','Starter code restored')});
-    const formatButton = document.getElementById('formatButton');
-    formatButton.addEventListener('click', async () => {
-      if (!editor) return;
-      formatButton.disabled = true;
-      try {
-        await editor.getAction('editor.action.formatDocument').run();
-      } catch (error) {
-        // Changing document or language can cancel an in-flight formatting request.
-        if (error?.name !== 'Canceled') {
-          write(['Formatting failed. Check the editor connection and try again.'], 'error');
-          console.error(error);
-        }
-      } finally {
-        formatButton.disabled = false;
-      }
-    });
-    const fullscreenButton = document.getElementById('fullscreenButton');
-    if (!document.fullscreenEnabled) fullscreenButton.hidden = true;
-    fullscreenButton.addEventListener('click', async () => {
-      try {
-        if (document.fullscreenElement === editorPane) await document.exitFullscreen();
-        else await editorPane.requestFullscreen();
-      } catch {
-        document.getElementById('runStatus').textContent = 'Fullscreen unavailable';
-      }
-    });
-    document.addEventListener('fullscreenchange', () => {
-      const active = document.fullscreenElement === editorPane;
-      fullscreenButton.textContent = active ? '×' : '⛶';
-      fullscreenButton.title = active ? 'Exit fullscreen' : 'Fullscreen editor';
-      fullscreenButton.setAttribute('aria-label', fullscreenButton.title);
-      if (editor) requestAnimationFrame(() => editor.layout());
-    });
-    const clamp=(value,min,max)=>Math.min(Math.max(value,min),max);const drag=(handle,onMove)=>handle.addEventListener('pointerdown',event=>{event.preventDefault();handle.classList.add('is-dragging');handle.setPointerCapture(event.pointerId);const move=next=>onMove(next);const up=()=>{handle.classList.remove('is-dragging');window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);if(editor)editor.layout()};window.addEventListener('pointermove',move);window.addEventListener('pointerup',up)});
-    const resizeColumns = offset => {
-      const width = clamp(offset,340,workspaceLayout.clientWidth-430);
-      workspaceLayout.style.gridTemplateColumns = width + 'px 10px minmax(420px,1fr)';
-      mainResizer.setAttribute('aria-valuenow', Math.round(100*width/workspaceLayout.clientWidth));
-    };
-    drag(mainResizer, event => resizeColumns(event.clientX-workspaceLayout.getBoundingClientRect().left));
-    mainResizer.addEventListener('keydown', event => {
-      if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
-      event.preventDefault();
-      resizeColumns(workspaceLayout.firstElementChild.clientWidth + (event.key==='ArrowLeft' ? -20 : 20));
-    });
-    window.addEventListener('resize', () => {
-      workspaceLayout.style.removeProperty('grid-template-columns');
-      mainResizer.setAttribute('aria-valuenow','42');
-    });
-    // Load the compiler before the AMD loader so TypeScript stays available as window.ts.
-    let loadingEditor = false;
-    const loadScript = src => new Promise((resolve,reject) => {
-      const script = document.createElement('script');
-      script.src = src;
-      script.crossOrigin = 'anonymous';
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.append(script);
-    });
-    const loadEditor = async () => {
-      if (loadingEditor) return;
-      loadingEditor = true;
-      const tools = document.querySelectorAll('.toolbar button:not(#markComplete), #language');
-      tools.forEach(control => control.disabled = true);
-      setRunState('running','Loading editor…');
-      const failed = () => {
-        setRunState('error','Editor unavailable');
-        runButton.disabled = true;
-        write(['Could not load the editor. Check your connection and reload the page.'],'error');
-      };
-      try {
-        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/typescript/5.6.3/typescript.min.js');
-        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.0/min/vs/loader.min.js');
-        require.config({paths:{vs:'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.0/min/vs'}});window.MonacoEnvironment={getWorkerUrl:()=>URL.createObjectURL(new Blob(["self.MonacoEnvironment={baseUrl:'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.0/min/'};importScripts('https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.0/min/vs/base/worker/workerMain.js');"],{type:'text/javascript'}))};require(['vs/editor/editor.main'],()=>{configureMonaco();monaco.editor.defineTheme('study-dark',{base:'vs-dark',inherit:true,rules:[{token:'comment',foreground:'9AAA9C'},{token:'keyword',foreground:'A8C4DD'},{token:'string',foreground:'D9BE9D'}],colors:{'editor.background':'#222528','editor.foreground':'#E0E3E2','editorLineNumber.foreground':'#8D9696','editorLineNumber.activeForeground':'#CFD7D4','editor.lineHighlightBackground':'#2B3031','editorCursor.foreground':'#CBD9CE'}});editor=monaco.editor.create(document.getElementById('editor'),{value:lastStarter,language:language.value,theme:document.body.classList.contains('light')?'vs':'study-dark',fontFamily:"'JetBrains Mono', Consolas, 'Courier New', monospace",fontSize:15,lineHeight:25,fontWeight:'400',fontLigatures:false,quickSuggestions:true,suggestOnTriggerCharacters:true,wordBasedSuggestions:'currentDocument',minimap:{enabled:false},automaticLayout:true,tabSize:2,padding:{top:14,bottom:14},scrollBeyondLastLine:false});tools.forEach(control => control.disabled = false);setRunState('ready','Ready');if(document.fonts&&document.fonts.load){document.fonts.load('400 15px "JetBrains Mono"').then(()=>monaco.editor.remeasureFonts()).catch(()=>{})}language.addEventListener('change',()=>{const ts=language.value==='typescript';monaco.editor.setModelLanguage(editor.getModel(),language.value);document.getElementById('fileType').textContent=ts?'TS':'JS';document.getElementById('fileName').textContent=ts?'solution.ts':'solution.js';if(current)editor.setValue(starter(current))})},failed);
-      } catch { failed(); }
-    };
-    count.textContent='Loading problems…';
-    fetch('dsa-data.json').then(response=>{if(!response.ok)throw new Error('Unable to load problem data');return response.json()}).then(data=>{problems=['easy','medium','hard'].flatMap(difficulty=>(data[difficulty]||[]).map(problem=>({...problem,difficulty}))).map((problem,i)=>({...problem,id:i+1}));render()}).catch(()=>{count.textContent='Problems unavailable';list.innerHTML='<div class="empty">Could not load the questions. Open this page through a local web server and check that dsa-data.json is available.</div>'});
-      function configureMonaco() {
-        if (!window.monaco || !monaco.languages || !monaco.languages.typescript) {
-          return;
-        }
-        monaco.languages.typescript.typescriptDefaults.setCompilerOptions({
-          target: monaco.languages.typescript.ScriptTarget.ES2020,
-          strict: true,
-          allowNonTsExtensions: true
-        });
-        monaco.languages.typescript.typescriptDefaults.setEagerModelSync(true);
-        monaco.languages.typescript.javascriptDefaults.setEagerModelSync(true);
-      };
-      document.addEventListener('keydown', event => {
-        if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && document.activeElement.closest('#editor')) {
-          event.preventDefault();
-          document.getElementById('runButton').click();
-        }
-      });
-    })();
-  </script>
+  <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+  <div id="toast" role="status" hidden></div>
 </body>
 </html>

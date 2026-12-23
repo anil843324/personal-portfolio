@@ -11,6 +11,7 @@ const files = [
   'styles.css', 'fonts.css', 'coding.css', 'sql.css', 'sql-interactions.css',
   'sql-practice-readability.css', 'api-learning.css',
   'script.js', 'personal-projects.js', 'api-learning.js', 'api-learning-content.js',
+  'coding.js', 'coding-progress.js', 'coding-views.js', 'coding-editor.js', 'coding-runner.js', 'coding-art.js',
   'sql.js', 'dsa-data.json', 'sql-data.json', 'sql-module-six.json',
   'robots.txt', 'sitemap.xml', 'favicon.svg', 'preview.png',
   'fonts/dm-sans.woff2', 'fonts/dm-sans-LICENSE.txt',
