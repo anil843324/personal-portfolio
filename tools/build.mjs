@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = join(root, 'dist');
 
-// Keep tests, private audit reports and development dependencies out of the site.
+// Publish only the files used by the website.
 const files = [
   'index.html', 'compiler.html', 'sql.html', 'api-learning.html',
   'styles.css', 'fonts.css', 'coding.css', 'sql.css', 'sql-interactions.css',
