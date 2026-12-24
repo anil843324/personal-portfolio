@@ -59,7 +59,7 @@
     {
       "number": 12,
       "question": "What is normalization?",
-      "answer": "Structuring data to reduce redundant facts and update anomalies. Split entities into related tables based on dependencies. SQL MASTERY / QA & SDET MySQL 8.x • Practical workbook"
+      "answer": "Structuring data to reduce redundant facts and update anomalies. Split entities into related tables based on dependencies."
     },
     {
       "number": 13,
@@ -69,7 +69,7 @@
     {
       "number": 14,
       "question": "Explain second normal form.",
-      "answer": "In 1NF, every non-key attribute must depend on the whole candidate key, not a proper subset of a composite candidate key."
+      "answer": "Second normal form requires first normal form plus full dependence of every non-prime attribute on each whole candidate key. A non-prime attribute belongs to no candidate key."
     },
     {
       "number": 15,
@@ -129,7 +129,7 @@
     {
       "number": 26,
       "question": "What is logical query processing order?",
-      "answer": "Typically FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT. Window evaluation occurs after grouping/HAVING and before final ordering; physical execution may differ. SQL MASTERY / QA & SDET MySQL 8.x • Practical workbook"
+      "answer": "Typically FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT. Window evaluation occurs after grouping/HAVING and before final ordering; physical execution may differ."
     },
     {
       "number": 27,
@@ -209,7 +209,7 @@
     {
       "number": 42,
       "question": "What is a LEFT JOIN?",
-      "answer": "Keeps every left-side record, matching right rows when possible and adding NULLs when absent. SQL MASTERY / QA & SDET MySQL 8.x • Practical workbook"
+      "answer": "Keeps every left-side record, matching right rows when possible and adding NULLs when absent."
     },
     {
       "number": 43,
@@ -284,7 +284,7 @@
     {
       "number": 57,
       "question": "What is a CTE?",
-      "answer": "A named result definition scoped to one statement using WITH. Useful for breaking complex queries into readable stages. SQL MASTERY / QA & SDET MySQL 8.x • Practical workbook"
+      "answer": "A named result definition scoped to one statement using WITH. Useful for breaking complex queries into readable stages."
     },
     {
       "number": 58,
@@ -354,7 +354,7 @@
     {
       "number": 71,
       "question": "What is EXPLAIN?",
-      "answer": "Shows an estimated execution plan, including selected access methods, indexes and row estimates. It does not prove real-world latency. SQL MASTERY / QA & SDET MySQL 8.x • Practical workbook"
+      "answer": "Shows an estimated execution plan, including selected access methods, indexes and row estimates. It does not prove real-world latency."
     },
     {
       "number": 72,
@@ -419,7 +419,7 @@
     {
       "number": 84,
       "question": "What is a stored procedure?",
-      "answer": "Named server-side SQL logic called with CALL. It can accept parameters and return result sets. SQL MASTERY / QA & SDET MySQL 8.x • Practical workbook"
+      "answer": "Named server-side SQL logic called with CALL. It can accept parameters and return result sets."
     },
     {
       "number": 85,
@@ -484,7 +484,7 @@
     {
       "number": 97,
       "question": "How do you handle DECIMAL returned as string?",
-      "answer": "Compare exact decimal strings after canonical formatting or use a decimal library; avoid lossy binary conversion for money. SQL MASTERY / QA & SDET MySQL 8.x • Practical workbook"
+      "answer": "Compare exact decimal strings after canonical formatting or use a decimal library; avoid lossy binary conversion for money."
     },
     {
       "number": 98,
@@ -506,43 +506,59 @@
     {
       "number": 1,
       "title": "API returns 200 but order is missing",
-      "guidance": "Query by response order ID. If missing, check the contract, eventual consistency and authorization. Use a bounded poll. A 200 response alone does not prove persistence. Capture request and response IDs. SELECT a.event_id, a.order_id FROM api_audit a LEFT JOIN orders o ON a.order_id=o.order_id WHERE a.http_status=200 AND o.order_id IS NULL; event_id order_id 5 999 1 row returned."
+      "guidance": "Query by response order ID. If missing, check the contract, eventual consistency and authorization. Use a bounded poll. A 200 response alone does not prove persistence. Capture request and response IDs.",
+      "query": "SELECT a.event_id, a.order_id FROM api_audit a LEFT JOIN orders o ON a.order_id=o.order_id WHERE a.http_status=200 AND o.order_id IS NULL;",
+      "explanation": "Keep successful audit rows. Match their order IDs and show any missing parent."
     },
     {
       "number": 2,
       "title": "Duplicate loan repayment after retry",
-      "guidance": "Repeat the same business request using the same idempotency key. Verify the business transaction count and ledger effects, not merely number of logs. In this fixture the audit table can show repeated requests without proving duplicate transactions. SELECT request_key, COUNT(*) AS events, COUNT(DISTINCT order_id) AS orders FROM api_audit GROUP BY request_key HAVING COUNT(*)>1; request_key events orders req-c 2 1 1 row returned."
+      "guidance": "Repeat the same business request using the same idempotency key. Verify the business transaction count and ledger effects, not merely number of logs. In this fixture the audit table can show repeated requests without proving duplicate transactions.",
+      "query": "SELECT request_key, COUNT(*) AS events, COUNT(DISTINCT order_id) AS orders FROM api_audit GROUP BY request_key HAVING COUNT(*)>1;",
+      "explanation": "Group audit rows by request key. Compare repeated events with distinct orders. This models retries. The sample data has no loan repayment request key."
     },
     {
       "number": 3,
       "title": "UI dashboard total is wrong",
-      "guidance": "Clarify whether the report counts created, paid or completed orders. Match date boundaries and time zone. Compare both totals and drill-down records. SELECT order_date, COUNT(*) AS n, SUM(total) AS revenue FROM orders WHERE status='PAID' GROUP BY order_date ORDER BY order_date; order_date n revenue 2026-03-01 2 1700 2026-03-03 1 500 2 rows returned."
+      "guidance": "Clarify whether the report counts created, paid or completed orders. Match date boundaries and time zone. Compare both totals and drill-down records.",
+      "query": "SELECT order_date, COUNT(*) AS n, SUM(total) AS revenue FROM orders WHERE status='PAID' GROUP BY order_date ORDER BY order_date;",
+      "explanation": "Keep paid orders. Group by date and compare both count and revenue."
     },
     {
       "number": 4,
       "title": "Database migration appears successful by count",
-      "guidance": "Counts may agree despite duplicates or changed fields. Compare business keys, missing keys both ways, mandatory values and per-group sums. Staging data here is deliberately dirty. SQL MASTERY / QA & SDET MySQL 8.x • Practical workbook SELECT email, COUNT(*) AS n FROM employee_stage WHERE email IS NOT NULL GROUP BY email HAVING COUNT(*)>1; email n anil@example.test 2 1 row returned."
+      "guidance": "Counts may agree despite duplicates or changed fields. Compare business keys, missing keys both ways, mandatory values and per-group sums. Staging data here is deliberately dirty.",
+      "query": "SELECT email, COUNT(*) AS n FROM employee_stage WHERE email IS NOT NULL GROUP BY email HAVING COUNT(*)>1;",
+      "explanation": "Remove NULL emails. Count each remaining address and isolate repeated values."
     },
     {
       "number": 5,
       "title": "Failed debit changed account balance",
-      "guidance": "Define which statuses contribute to posted balance. Query successful credits/debits and reconcile with opening balance. Verify rollback and ensure the test uses an isolated account. SELECT account_id, txn_type, amount, status FROM ledger WHERE account_id=203 ORDER BY txn_id; account_id txn_type amount status 203 DEBIT 100 FAILED 1 row returned."
+      "guidance": "Define which statuses contribute to posted balance. Query successful credits/debits and reconcile with opening balance. Verify rollback and ensure the test uses an isolated account.",
+      "query": "SELECT account_id, txn_type, amount, status FROM ledger WHERE account_id=203 ORDER BY txn_id;",
+      "explanation": "Read account 203 in transaction order. A failed debit should leave its posted balance unchanged."
     },
     {
       "number": 6,
       "title": "Left join report excludes zero rows",
-      "guidance": "Move right-side status predicates to ON, count the right primary key and retain all parents. Confirm the expected result grain. SELECT c.customer_id, COUNT(o.order_id) AS n FROM customers c LEFT JOIN orders o ON c.customer_id=o.customer_id AND o.status='PAID' GROUP BY c.customer_id ORDER BY c.customer_id; customer_id n 101 1 102 1 103 0 104 0 105 1 5 rows returned."
+      "guidance": "Move right-side status predicates to ON, count the right primary key and retain all parents. Confirm the expected result grain.",
+      "query": "SELECT c.customer_id, COUNT(o.order_id) AS n FROM customers c LEFT JOIN orders o ON c.customer_id=o.customer_id AND o.status='PAID' GROUP BY c.customer_id ORDER BY c.customer_id;",
+      "explanation": "Keep every customer. Match only paid orders in ON, then count the non-NULL order IDs."
     },
     {
       "number": 7,
       "title": "Parallel tests interfere with each other",
-      "guidance": "Allocate unique business IDs per worker, scope cleanup to owned rows and keep read-only shared data immutable. Use parameterized queries and a connection pool. SELECT order_id,status,total FROM orders WHERE order_id=701; order_id status total 701 PAID 700 1 row returned. SQL MASTERY / QA & SDET MySQL 8.x • Practical workbook"
+      "guidance": "Allocate unique business IDs per worker, scope cleanup to owned rows and keep read-only shared data immutable. Use parameterized queries and a connection pool.",
+      "query": "SELECT order_id,status,total FROM orders WHERE order_id=701;",
+      "explanation": "Read only the assigned order. Confirm its status and total before and after a concurrent test."
     },
     {
       "number": 8,
       "title": "Top three salaries with ties",
-      "guidance": "Ask whether the interviewer wants three rows or three distinct salary levels. Use ROW_NUMBER for a strict row count and DENSE_RANK for distinct levels including ties. WITH r AS (SELECT emp_name, salary, DENSE_RANK() OVER(ORDER BY salary DESC) AS dr FROM employees) SELECT emp_name, salary FROM r WHERE dr<=3 ORDER BY salary DESC, emp_name; emp_name salary Priya 100000 Meera 90000 Amit 80000 Karan 80000 4 rows returned."
+      "guidance": "Ask whether the interviewer wants three rows or three distinct salary levels. Use ROW_NUMBER for a strict row count and DENSE_RANK for distinct levels including ties.",
+      "query": "WITH r AS (SELECT emp_name, salary, DENSE_RANK() OVER(ORDER BY salary DESC) AS dr FROM employees) SELECT emp_name, salary FROM r WHERE dr<=3 ORDER BY salary DESC, emp_name;",
+      "explanation": "Rank each salary level without gaps. Include all employees at the first three levels, including ties."
     }
   ],
-  "mockInterviewText": "SQL MASTERY  /  QA & SDET MySQL 8.x  •  Practical workbook\n40. Mock SQL technical interviews\nEach round has a mix of theory, coding and practical testing. Use a timer, explain the query plan\naloud, then compare with the model answer references. Score each question 0 (unable), 1 (partly\ncorrect) or 2 (correct with explanation). Aim for at least 8/10 per round.\nFoundation / 20 minutes\nWarm-up theory (self-check, not scored): What is SQL?; What is a primary key?\nScored practical questions:\n1. Find the employee with ID 4, including name and salary.\n2. List products priced below 500 with stock above zero.\n3. Show employee IDs with no email or no department.\n4. Get the third page of customers, page size two.\n5. Show annual salary of employees earning over 80000 per month.\nSolution references: Chapter 38 answer key, problems 1, 4, 6, 8, 10. Theory: Chapter 37 questions 1, 4, 11, 16, 25.\nInterviewer rubric\n2 points: correct SQL, correct grain, handles relevant NULLs/ties/missing records and can explain the\nresult. 1 point: minor fix or partial logic. 0 points: incorrect approach. Record which topic needs\nrevision.\nJoins and grouping / 25 minutes\nWarm-up theory (self-check, not scored): What is GROUP BY?; How do you find duplicates?\nScored practical questions:\n1. Find total inventory value at current price.\n2. Find all accounts with customer names and balances.\n3. Find customers without any accounts.\n4. Get every customer and their total approved principal, including zero.\n5. Calculate units sold for each product on paid orders.\nSolution references: Chapter 38 answer key, problems 13, 21, 23, 25, 27. Theory: Chapter 37 questions 36, 39, 42, 47,\n50.\nInterviewer rubric\n2 points: correct SQL, correct grain, handles relevant NULLs/ties/missing records and can explain the\nresult. 1 point: minor fix or partial logic. 0 points: incorrect approach. Record which topic needs\nrevision.\nAdvanced SQL / 30 minutes\nWarm-up theory (self-check, not scored): How do you find the second-highest distinct salary?; What\nis a CTE?\nScored practical questions:\n1. Find employees with the third-highest distinct salary without windows.\nSQL MASTERY  /  QA & SDET MySQL 8.x  •  Practical workbook\n2. Find customers having loans but no successful loan repayment.\n3. Find top two distinct salary levels in each assigned department, including ties.\n4. Get each customer's latest loan using applied date and ID.\n5. Calculate cumulative successful credits by transaction date and ID.\nSolution references: Chapter 38 answer key, problems 32, 34, 37, 39, 40. Theory: Chapter 37 questions 40, 57, 60, 63,\n65.\nInterviewer rubric\n2 points: correct SQL, correct grain, handles relevant NULLs/ties/missing records and can explain the\nresult. 1 point: minor fix or partial logic. 0 points: incorrect approach. Record which topic needs\nrevision.\nSDET and transactions / 30 minutes\nWarm-up theory (self-check, not scored): Explain ACID.; COMMIT versus ROLLBACK?\nScored practical questions:\n1. Identify all staged records that violate non-null email, positive salary or valid department.\n2. Return API rows with mismatched or missing totals for matched orders (NULL-safe).\n3. Find paid orders with insufficient successful payment sum.\n4. Find accounts whose recorded balance violates the demo ledger equation.\n5. Produce a daily paid-order dashboard with count, total and average ticket.\nSolution references: Chapter 38 answer key, problems 41, 42, 46, 48, 50. Theory: Chapter 37 questions 75, 76, 89, 92,\n95.\nInterviewer rubric\n2 points: correct SQL, correct grain, handles relevant NULLs/ties/missing records and can explain the\nresult. 1 point: minor fix or partial logic. 0 points: incorrect approach. Record which topic needs\nrevision."
+  "mockInterviewText": "40. Mock SQL technical interviews\nEach round has a mix of theory, coding and practical testing. Use a timer, explain the query plan\naloud, then compare with the model answer references. Score each question 0 (unable), 1 (partly\ncorrect) or 2 (correct with explanation). Aim for at least 8/10 per round.\nFoundation / 20 minutes\nWarm-up theory (self-check, not scored): What is SQL?; What is a primary key?\nScored practical questions:\n1. Find the employee with ID 4, including name and salary.\n2. List products priced below 500 with stock above zero.\n3. Show employee IDs with no email or no department.\n4. Get the third page of customers, page size two.\n5. Show annual salary of employees earning over 80000 per month.\nSolution references: Chapter 38 answer key, problems 1, 4, 6, 8, 10. Theory: Chapter 37 questions 1, 4, 11, 16, 25.\nInterviewer rubric\n2 points: correct SQL, correct grain, handles relevant NULLs/ties/missing records and can explain the\nresult. 1 point: minor fix or partial logic. 0 points: incorrect approach. Record which topic needs\nrevision.\nJoins and grouping / 25 minutes\nWarm-up theory (self-check, not scored): What is GROUP BY?; How do you find duplicates?\nScored practical questions:\n1. Find total inventory value at current price.\n2. Find all accounts with customer names and balances.\n3. Find customers without any accounts.\n4. Get every customer and their total approved principal, including zero.\n5. Calculate units sold for each product on paid orders.\nSolution references: Chapter 38 answer key, problems 13, 21, 23, 25, 27. Theory: Chapter 37 questions 36, 39, 42, 47,\n50.\nInterviewer rubric\n2 points: correct SQL, correct grain, handles relevant NULLs/ties/missing records and can explain the\nresult. 1 point: minor fix or partial logic. 0 points: incorrect approach. Record which topic needs\nrevision.\nAdvanced SQL / 30 minutes\nWarm-up theory (self-check, not scored): How do you find the second-highest distinct salary?; What\nis a CTE?\nScored practical questions:\n1. Find employees with the third-highest distinct salary without windows.\n2. Find customers having loans but no successful loan repayment.\n3. Find top two distinct salary levels in each assigned department, including ties.\n4. Get each customer's latest loan using applied date and ID.\n5. Calculate cumulative successful credits by transaction date and ID.\nSolution references: Chapter 38 answer key, problems 32, 34, 37, 39, 40. Theory: Chapter 37 questions 40, 57, 60, 63,\n65.\nInterviewer rubric\n2 points: correct SQL, correct grain, handles relevant NULLs/ties/missing records and can explain the\nresult. 1 point: minor fix or partial logic. 0 points: incorrect approach. Record which topic needs\nrevision.\nSDET and transactions / 30 minutes\nWarm-up theory (self-check, not scored): Explain ACID.; COMMIT versus ROLLBACK?\nScored practical questions:\n1. Identify all staged records that violate non-null email, positive salary or valid department.\n2. Return API rows with mismatched or missing totals for matched orders (NULL-safe).\n3. Find paid orders with insufficient successful payment sum.\n4. Find accounts whose recorded balance violates the demo ledger equation.\n5. Produce a daily paid-order dashboard with count, total and average ticket.\nSolution references: Chapter 38 answer key, problems 41, 42, 46, 48, 50. Theory: Chapter 37 questions 75, 76, 89, 92,\n95.\nInterviewer rubric\n2 points: correct SQL, correct grain, handles relevant NULLs/ties/missing records and can explain the\nresult. 1 point: minor fix or partial logic. 0 points: incorrect approach. Record which topic needs\nrevision."
 }

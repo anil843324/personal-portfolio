@@ -3,163 +3,1038 @@
   "chapters": [
     {
       "number": 1,
-      "title": "Database, DBMS and RDBMS"
+      "title": "Database, DBMS and RDBMS",
+      "intro": "Learn what a database stores, what a DBMS manages, and why relational databases organise information into related tables.",
+      "points": [
+        "Tell the difference between a database, a DBMS and an RDBMS.",
+        "Recognise tables, rows, columns and relationships in a simple business system."
+      ],
+      "more": [
+        {
+          "title": "Read three employee records",
+          "query": "SELECT emp_id, emp_name, dept_id FROM employees ORDER BY emp_id LIMIT 3;",
+          "explanation": "FROM chooses the table; SELECT chooses the columns; ORDER BY makes the first rows predictable."
+        },
+        {
+          "title": "Read departments and their identifiers",
+          "query": "SELECT dept_id, dept_name FROM departments ORDER BY dept_id;",
+          "explanation": "Department IDs are stable references that let employee rows point to one department."
+        }
+      ],
+      "concept": "A database stores records. A DBMS is the software that manages them. A relational DBMS connects tables using keys.",
+      "task": "Read one employee and look up their team by ID.",
+      "query": "SELECT e.emp_id, e.emp_name, d.dept_name FROM employees e JOIN departments d ON e.dept_id=d.dept_id WHERE e.emp_id=4;",
+      "steps": "Find employee 4. Match the department ID. Return the two employee fields and the team name.",
+      "mistake": "Names can repeat. Use an ID to identify the row.",
+      "qa": "Trace the team shown on a profile page back to the employee record.",
+      "check": "Which field links these tables?",
+      "answer": "dept_id",
+      "distractor": "emp_name",
+      "related": [
+        1,
+        21
+      ]
     },
     {
       "number": 2,
-      "title": "MySQL installation and setup"
+      "title": "MySQL installation and setup",
+      "intro": "Set up a local SQL environment and understand the connection between the database server, a client and a schema.",
+      "points": [
+        "Connect to a database safely with the right credentials.",
+        "Create and select a schema before running queries."
+      ],
+      "concept": "MySQL runs as a server. Install MySQL Server and a client such as Workbench, start the service, then connect to localhost on port 3306 with your development account. Select a schema, the named collection of tables, with USE lab in MySQL. This page already has its own SQLite database.",
+      "task": "Identify the database engine before testing.",
+      "query": "SELECT sqlite_version() AS engine_version;",
+      "steps": "Call the SQLite version function. Give the result a readable label. In MySQL use SELECT VERSION(), then SELECT DATABASE() to check the selected schema.",
+      "mistake": "MySQL client commands such as USE lab cannot select a schema here.",
+      "qa": "Verify the engine and test environment before changing any data.",
+      "check": "Where would you run USE lab?",
+      "answer": "MySQL client",
+      "distractor": "This SQLite editor",
+      "related": [
+        1
+      ]
     },
     {
       "number": 3,
-      "title": "Tables and data types"
+      "title": "Tables and data types",
+      "intro": "Design tables that represent real entities and select data types that preserve valid values.",
+      "points": [
+        "Choose text, numeric, date and boolean-like data types.",
+        "Understand nullable columns and how table design affects queries."
+      ],
+      "concept": "A column describes one kind of value. SQLite gives each value a storage type. Dates in this lab use year-month-day text, which sorts chronologically.",
+      "task": "Inspect how pay and hire dates are stored.",
+      "query": "SELECT salary, typeof(salary) AS pay_type, hire_date, typeof(hire_date) AS date_type FROM employees LIMIT 3;",
+      "steps": "Read three rows. Ask typeof for the stored type beside each value. Compare the numbers with the date strings.",
+      "mistake": "A date-looking string does not by itself enforce a valid date.",
+      "qa": "Check that salary imports contain numbers before computing payroll.",
+      "check": "What is the storage type of hire_date here?",
+      "answer": "text",
+      "distractor": "integer",
+      "related": [
+        3,
+        10
+      ]
     },
     {
       "number": 4,
-      "title": "CREATE, INSERT, UPDATE and DELETE"
+      "title": "CREATE, INSERT, UPDATE and DELETE",
+      "intro": "Use data-definition and data-manipulation statements to create tables and safely change their contents.",
+      "points": [
+        "Know when to use CREATE, INSERT, UPDATE and DELETE.",
+        "Use WHERE with changes so you do not affect unintended rows."
+      ],
+      "concept": "CREATE defines a table. INSERT adds a row, UPDATE edits it and DELETE removes it. This example changes a temporary copy only.",
+      "task": "Change one product price, then remove that product.",
+      "query": "CREATE TEMP TABLE demo AS SELECT * FROM products WHERE product_id=601; INSERT INTO demo VALUES(699,'Test','Demo',5,1); UPDATE demo SET price=8 WHERE product_id=699; SELECT product_name,price FROM demo; DELETE FROM demo WHERE product_id=699; SELECT product_name,price FROM demo;",
+      "steps": "Copy one real product. Add and update the test item. Compare the results before and after deleting it.",
+      "mistake": "Omitting WHERE in an UPDATE or DELETE targets every row.",
+      "qa": "Run a SELECT with the same condition first to check which rows a cleanup will affect.",
+      "check": "Which statement edits existing values?",
+      "answer": "UPDATE",
+      "distractor": "INSERT",
+      "related": [
+        4
+      ]
     },
     {
       "number": 5,
-      "title": "SELECT and DISTINCT"
+      "title": "SELECT and DISTINCT",
+      "intro": "Retrieve only the columns you need and remove duplicate results when the question calls for unique values.",
+      "points": [
+        "Write SELECT queries with clear column lists and aliases.",
+        "Use DISTINCT only when duplicate values are not meaningful."
+      ],
+      "concept": "SELECT lists the columns to show. DISTINCT keeps one copy of each combination of selected values, including one copy of repeated NULLs. NULL means missing or unknown.",
+      "task": "List each department ID once.",
+      "query": "SELECT DISTINCT dept_id FROM employees;",
+      "steps": "Read the employee list. Project just dept_id. Keep one row per distinct value, including the unassigned group. Add emp_id and notice why the rows become unique.",
+      "mistake": "DISTINCT applies to the entire selected row. Adding a unique employee ID defeats department deduplication.",
+      "qa": "Compare a department dropdown with the unique IDs and handle the unassigned option explicitly.",
+      "check": "How many copies of a repeated NULL survive DISTINCT on one column?",
+      "answer": "One",
+      "distractor": "Zero",
+      "related": [
+        9,
+        1
+      ],
+      "contrast": [
+        "All IDs",
+        "SELECT dept_id FROM employees;"
+      ]
     },
     {
       "number": 6,
-      "title": "WHERE and comparison operators"
+      "title": "WHERE and comparison operators",
+      "intro": "Filter rows using comparisons so a query returns precisely the requested slice of data.",
+      "points": [
+        "Use =, <>, >, >=, < and <= correctly.",
+        "Separate row filters from column selection."
+      ],
+      "more": [
+        {
+          "title": "Filter employees by salary",
+          "query": "SELECT emp_name, salary FROM employees WHERE salary >= 80000 ORDER BY salary DESC, emp_id;",
+          "explanation": "WHERE keeps only matching rows; the second sort column makes ties deterministic."
+        }
+      ],
+      "concept": "WHERE keeps rows for which a condition is true. The equals sign includes the boundary in >= or <=.",
+      "task": "Find employees earning at least 80000.",
+      "query": "SELECT emp_name, salary FROM employees WHERE salary >= 80000 ORDER BY salary DESC, emp_id;",
+      "steps": "Read salary for each person. Include the exact threshold. Use ID to order people with equal pay.",
+      "mistake": "Using > skips the boundary value.",
+      "qa": "Test a salary filter with records below, at and above the threshold.",
+      "check": "Does >= 80000 include exactly 80000?",
+      "answer": "Yes",
+      "distractor": "No",
+      "related": [
+        1,
+        3
+      ]
     },
     {
       "number": 7,
-      "title": "AND, OR and NOT"
+      "title": "AND, OR and NOT",
+      "intro": "Combine conditions without changing the intended logic of the business rule.",
+      "points": [
+        "Use AND, OR and NOT with deliberate parentheses.",
+        "Predict which records match before running the query."
+      ],
+      "concept": "AND requires both conditions. OR accepts either. NOT reverses a true or false result. Parentheses tell SQL which conditions belong together.",
+      "task": "Find employees in QA or Development who earn less than 90000.",
+      "query": "SELECT emp_name, dept_id, salary FROM employees WHERE (dept_id=10 OR dept_id=20) AND NOT (salary>=90000);",
+      "steps": "Combine the two department options. Exclude the high salaries from that entire set.",
+      "mistake": "Without parentheses, AND binds more tightly and can let high-paid QA rows through.",
+      "qa": "Try removing the parentheses to catch a filter bug that affects only one team.",
+      "check": "Which operator normally runs before OR?",
+      "answer": "AND",
+      "distractor": "Neither",
+      "related": [
+        4,
+        6
+      ]
     },
     {
       "number": 8,
-      "title": "LIKE, IN, BETWEEN and NULL"
+      "title": "LIKE, IN, BETWEEN and NULL",
+      "intro": "Match patterns, sets and ranges while handling NULL values correctly.",
+      "points": [
+        "Use LIKE, IN and BETWEEN for readable filters.",
+        "Use IS NULL and IS NOT NULL instead of equality checks with NULL."
+      ],
+      "more": [
+        {
+          "title": "Find incomplete employee records",
+          "query": "SELECT emp_id, emp_name FROM employees WHERE email IS NULL OR dept_id IS NULL ORDER BY emp_id;",
+          "explanation": "IS NULL finds missing data, and OR keeps a row when either required value is absent."
+        }
+      ],
+      "concept": "LIKE matches patterns where % means any sequence. IN checks a list, BETWEEN includes both ends and IS NULL finds missing data.",
+      "task": "Inspect missing emails or matching names in two teams.",
+      "query": "SELECT emp_name, email FROM employees WHERE email IS NULL OR (LOWER(emp_name) LIKE '%a%' AND dept_id IN (10,20) AND salary BETWEEN 60000 AND 80000);",
+      "steps": "Keep missing emails. For other rows test the lower-case name, team list and inclusive pay range together.",
+      "mistake": "A comparison with = NULL is unknown. Use IS NULL.",
+      "qa": "Test missing input separately from empty text in a search form.",
+      "check": "How do you find a missing email?",
+      "answer": "email IS NULL",
+      "distractor": "email = NULL",
+      "related": [
+        6,
+        5,
+        3
+      ]
     },
     {
       "number": 9,
-      "title": "ORDER BY, LIMIT and OFFSET"
+      "title": "ORDER BY, LIMIT and OFFSET",
+      "intro": "Present a reliable result order and return one predictable page of data at a time.",
+      "points": [
+        "Use ORDER BY with a deterministic tie-breaker.",
+        "Use LIMIT and OFFSET for controlled result windows."
+      ],
+      "more": [
+        {
+          "title": "Return the highest-paid employees",
+          "query": "SELECT emp_name, salary FROM employees ORDER BY salary DESC, emp_id LIMIT 4;",
+          "explanation": "A stable ordering makes the top-four answer predictable even when salaries tie."
+        }
+      ],
+      "concept": "ORDER BY defines the sequence. LIMIT sets page size. OFFSET skips rows in that sequence.",
+      "task": "Fetch page two with two customers per page.",
+      "query": "SELECT customer_id, customer_name FROM customers ORDER BY customer_id LIMIT 2 OFFSET 2;",
+      "steps": "Sort by the unique customer ID. Skip the first two records. Keep the next two.",
+      "mistake": "Ordering only by a non-unique value can move tied rows between pages.",
+      "qa": "Check consecutive API pages for missing or repeated IDs.",
+      "check": "How many rows are skipped for page three at size two?",
+      "answer": "4",
+      "distractor": "6",
+      "related": [
+        8,
+        7
+      ]
     },
     {
       "number": 10,
-      "title": "Aggregate functions"
+      "title": "Aggregate functions",
+      "intro": "Summarise many rows into useful business metrics.",
+      "points": [
+        "Use COUNT, SUM, AVG, MIN and MAX at the correct result grain.",
+        "Understand the difference between COUNT(*) and COUNT(column)."
+      ],
+      "more": [
+        {
+          "title": "Find the employee count",
+          "query": "SELECT COUNT(*) AS employee_count FROM employees;",
+          "explanation": "COUNT(*) counts records, not columns, so it is useful for a quick dataset check."
+        }
+      ],
+      "concept": "An aggregate turns many inputs into a summary. COUNT(*) counts all rows. COUNT(column), SUM, AVG, MIN and MAX ignore NULL inputs.",
+      "task": "Compare headcount with the number of known emails.",
+      "query": "SELECT COUNT(*) AS people, COUNT(email) AS emails, MIN(salary) AS lowest, MAX(salary) AS highest, ROUND(AVG(salary),2) AS mean FROM employees;",
+      "steps": "Read the full staff list. Count all rows and then non-missing emails. Summarise pay across the same group.",
+      "mistake": "COUNT(email) will miss an employee who has no email.",
+      "qa": "Subtract known emails from headcount to check profile completeness.",
+      "check": "Which expression includes employees without email?",
+      "answer": "COUNT(*)",
+      "distractor": "COUNT(email)",
+      "related": [
+        11,
+        12,
+        13
+      ],
+      "contrast": [
+        "Source emails",
+        "SELECT emp_name,email,salary FROM employees;"
+      ]
     },
     {
       "number": 11,
-      "title": "GROUP BY"
+      "title": "GROUP BY",
+      "intro": "Group rows before summarising them so each output row has a meaningful business label.",
+      "points": [
+        "Choose the columns that define one output row.",
+        "Keep non-aggregated selected columns in GROUP BY."
+      ],
+      "more": [
+        {
+          "title": "Count employees in every department",
+          "query": "SELECT dept_id, COUNT(*) AS employee_count FROM employees GROUP BY dept_id ORDER BY dept_id;",
+          "explanation": "Each department ID becomes one output row with its employee total."
+        }
+      ],
+      "concept": "GROUP BY creates a bucket for every distinct grouping key. An aggregate then produces one value for each bucket.",
+      "task": "Compare individual salaries with department payroll.",
+      "query": "SELECT dept_id, COUNT(*) AS people, SUM(salary) AS payroll FROM employees GROUP BY dept_id ORDER BY dept_id;",
+      "steps": "Group by department ID, including the NULL group. Count employees and total their salaries within each group.",
+      "mistake": "A person’s name is ambiguous in a row that represents an entire team.",
+      "qa": "Compare a payroll export with the sum of its department totals.",
+      "check": "What does one result row represent?",
+      "answer": "One department group",
+      "distractor": "One employee",
+      "related": [
+        14,
+        15
+      ],
+      "contrast": [
+        "Individual rows",
+        "SELECT dept_id,salary FROM employees ORDER BY dept_id;"
+      ]
     },
     {
       "number": 12,
-      "title": "HAVING"
+      "title": "HAVING",
+      "intro": "Filter grouped results after an aggregate calculation is made.",
+      "points": [
+        "Use WHERE before grouping and HAVING after grouping.",
+        "Write conditions such as departments with more than five employees."
+      ],
+      "more": [
+        {
+          "title": "Keep only groups with two or more employees",
+          "query": "SELECT dept_id, COUNT(*) AS employee_count FROM employees GROUP BY dept_id HAVING COUNT(*) >= 2 ORDER BY dept_id;",
+          "explanation": "HAVING tests the count after each department group has been created."
+        }
+      ],
+      "concept": "WHERE filters individual rows. HAVING filters groups after SQL has calculated their totals.",
+      "task": "Keep departments with at least two employees.",
+      "query": "SELECT dept_id, COUNT(*) AS people FROM employees GROUP BY dept_id HAVING COUNT(*) >= 2 ORDER BY dept_id;",
+      "steps": "Build the department counts. Test each count against two. Drop smaller groups.",
+      "mistake": "WHERE COUNT(*) >= 2 tries to test a group before it exists.",
+      "qa": "Use the same pattern with email to detect duplicate registrations.",
+      "check": "Which clause can test a group count?",
+      "answer": "HAVING",
+      "distractor": "WHERE",
+      "related": [
+        16,
+        17,
+        20
+      ],
+      "contrast": [
+        "Before HAVING",
+        "SELECT dept_id,COUNT(*) AS people FROM employees GROUP BY dept_id ORDER BY dept_id;"
+      ]
     },
     {
       "number": 13,
-      "title": "String, date and numeric functions"
+      "title": "String, date and numeric functions",
+      "intro": "Transform stored values into useful reporting values without changing the source data.",
+      "points": [
+        "Use text, date and numeric functions deliberately.",
+        "Give calculated fields clear aliases for readers and tests."
+      ],
+      "concept": "Functions transform values in the result. UPPER changes letters, strftime formats dates in SQLite and ROUND limits decimal places.",
+      "task": "Format a monthly staff report.",
+      "query": "SELECT UPPER(emp_name) AS name, strftime('%Y-%m', hire_date) AS month, ROUND(salary/30.0,2) AS daily_pay FROM employees LIMIT 4;",
+      "steps": "Convert each name. Extract the year and month. Divide by a decimal so SQLite retains the fraction before rounding. MySQL uses DATE_FORMAT for dates.",
+      "mistake": "Dividing two integers in SQLite can discard the fraction before ROUND runs.",
+      "qa": "Compare displayed pay with the agreed rounding rule.",
+      "check": "What keeps the fraction in SQLite?",
+      "answer": "salary / 30.0",
+      "distractor": "salary / 30",
+      "related": [
+        10,
+        19
+      ]
     },
     {
       "number": 14,
-      "title": "Primary keys, foreign keys and constraints"
+      "title": "Primary keys, foreign keys and constraints",
+      "intro": "Protect data quality through unique identifiers, relationships and validation rules.",
+      "points": [
+        "Identify primary keys and foreign keys.",
+        "Explain how constraints prevent invalid records."
+      ],
+      "concept": "A primary key identifies a row. A foreign key requires a matching parent for non-NULL values when enforced. A CHECK rule restricts valid values.",
+      "task": "Create an isolated child table and inspect its foreign key.",
+      "query": "CREATE TABLE demo_team (id INTEGER PRIMARY KEY, dept_id INTEGER REFERENCES departments(dept_id), pay INTEGER CHECK(pay>0)); INSERT INTO demo_team SELECT emp_id,dept_id,salary FROM employees; PRAGMA foreign_key_list(demo_team);",
+      "steps": "Create the rule. Copy employees with their team IDs. Inspect the declared parent table and columns with SQLite PRAGMA. The original lab tables deliberately allow bad data.",
+      "mistake": "Matching column names alone do not enforce a foreign key.",
+      "qa": "Identify staged department IDs that have no parent before importing.",
+      "check": "What enforces a parent relationship?",
+      "answer": "A foreign key constraint",
+      "distractor": "A matching column name",
+      "related": [
+        41,
+        20
+      ]
     },
     {
       "number": 15,
-      "title": "INNER JOIN"
+      "title": "INNER JOIN",
+      "intro": "Return records only when a matching relationship exists on both sides of a join.",
+      "points": [
+        "Write INNER JOIN with an explicit join condition.",
+        "Check for accidental row multiplication."
+      ],
+      "more": [
+        {
+          "title": "Match employees to their departments",
+          "query": "SELECT e.emp_name, d.dept_name FROM employees e INNER JOIN departments d ON d.dept_id = e.dept_id ORDER BY e.emp_id;",
+          "explanation": "INNER JOIN keeps employees that have a matching department record."
+        }
+      ],
+      "concept": "An INNER JOIN pairs rows when the ON condition matches. Rows without a partner disappear.",
+      "task": "Show employees who belong to a known team.",
+      "query": "SELECT e.emp_name, d.dept_name FROM employees e INNER JOIN departments d ON d.dept_id=e.dept_id ORDER BY e.emp_id;",
+      "steps": "Use e and d as short table names. Match on dept_id. Compare with the left join to see why Riya drops out.",
+      "mistake": "Joining on an unrelated ID can produce plausible but incorrect pairs.",
+      "qa": "Verify that each assigned user sees the correct team label.",
+      "check": "Does INNER JOIN retain an unmatched employee?",
+      "answer": "No",
+      "distractor": "Yes",
+      "related": [
+        21,
+        26
+      ],
+      "contrast": [
+        "LEFT JOIN",
+        "SELECT e.emp_name, d.dept_name FROM employees e LEFT JOIN departments d ON d.dept_id=e.dept_id ORDER BY e.emp_id;"
+      ]
     },
     {
       "number": 16,
-      "title": "LEFT JOIN"
+      "title": "LEFT JOIN",
+      "intro": "Keep every record from the left table even when the right table has no matching row.",
+      "points": [
+        "Recognise unmatched rows as NULL values on the right side.",
+        "Use LEFT JOIN for missing-relationship checks."
+      ],
+      "more": [
+        {
+          "title": "Keep employees even when a department is missing",
+          "query": "SELECT e.emp_name, COALESCE(d.dept_name, 'Unassigned') AS department FROM employees e LEFT JOIN departments d ON d.dept_id = e.dept_id ORDER BY e.emp_id;",
+          "explanation": "LEFT JOIN preserves every employee and shows a clear label where the relationship is missing."
+        }
+      ],
+      "concept": "A LEFT JOIN keeps every left row. Missing fields from the right become NULL.",
+      "task": "Keep employees without a department in the report.",
+      "query": "SELECT e.emp_name, d.dept_name FROM employees e LEFT JOIN departments d ON d.dept_id=e.dept_id ORDER BY e.emp_id;",
+      "steps": "Start with all employees. Match the department where possible. Look for Riya’s NULL team in the highlighted row.",
+      "mistake": "Filtering a right-hand value in WHERE can discard the missing rows.",
+      "qa": "Find customers missing accounts by checking the right-hand key for NULL.",
+      "check": "Which side is always preserved?",
+      "answer": "Left",
+      "distractor": "Right",
+      "related": [
+        22,
+        23,
+        25
+      ],
+      "contrast": [
+        "INNER JOIN",
+        "SELECT e.emp_name, d.dept_name FROM employees e INNER JOIN departments d ON d.dept_id=e.dept_id ORDER BY e.emp_id;"
+      ]
     },
     {
       "number": 17,
-      "title": "RIGHT JOIN"
+      "title": "RIGHT JOIN",
+      "intro": "Understand the right-sided form of an outer join and when reversing table order improves readability.",
+      "points": [
+        "Explain how RIGHT JOIN mirrors LEFT JOIN.",
+        "Choose a join direction that makes the preserved table obvious."
+      ],
+      "concept": "RIGHT JOIN preserves every row from the table on the right. Swapping table positions and using LEFT JOIN expresses the same rule.",
+      "task": "List every team, even those with no staff.",
+      "query": "SELECT d.dept_name,e.emp_name FROM employees e RIGHT JOIN departments d ON e.dept_id=d.dept_id ORDER BY d.dept_id,e.emp_id;",
+      "steps": "Keep the department list. Add matching people. Support remains with a NULL name. This lab uses a recent SQLite version with RIGHT JOIN.",
+      "mistake": "Reversing only the keyword changes which rows survive.",
+      "qa": "Check that zero-staff teams remain visible in the report.",
+      "check": "Which table survives here?",
+      "answer": "departments",
+      "distractor": "employees",
+      "related": [
+        22
+      ],
+      "contrast": [
+        "Reversed LEFT JOIN",
+        "SELECT d.dept_name,e.emp_name FROM departments d LEFT JOIN employees e ON d.dept_id=e.dept_id ORDER BY d.dept_id,e.emp_id;"
+      ]
     },
     {
       "number": 18,
-      "title": "FULL OUTER JOIN in MySQL"
+      "title": "FULL OUTER JOIN in MySQL",
+      "intro": "Return all matching and unmatched records, including the MySQL approach to full outer join behaviour.",
+      "points": [
+        "Understand what a full outer join should return.",
+        "Combine left and right unmatched sets when the engine lacks FULL OUTER JOIN."
+      ],
+      "concept": "A full outer join keeps matches and unmatched rows from both sides. MySQL has no direct FULL OUTER JOIN. Two left joins can reproduce it.",
+      "task": "Keep every employee and every department once per match.",
+      "query": "SELECT e.emp_name,d.dept_name FROM employees e LEFT JOIN departments d ON e.dept_id=d.dept_id UNION ALL SELECT e.emp_name,d.dept_name FROM departments d LEFT JOIN employees e ON d.dept_id=e.dept_id WHERE e.emp_id IS NULL;",
+      "steps": "Keep all employees with any team match. Reverse the join and take only teams with no people. Append those rows with UNION ALL. Compare with native SQLite FULL OUTER JOIN.",
+      "mistake": "Combining both complete outer halves repeats every match.",
+      "qa": "Reconcile two exports and flag records missing on either side.",
+      "check": "What belongs in the second half?",
+      "answer": "Only unmatched departments",
+      "distractor": "Every department",
+      "related": [
+        22,
+        23
+      ],
+      "contrast": [
+        "SQLite FULL OUTER JOIN",
+        "SELECT e.emp_name,d.dept_name FROM employees e FULL OUTER JOIN departments d ON d.dept_id=e.dept_id;"
+      ]
     },
     {
       "number": 19,
-      "title": "SELF JOIN and CROSS JOIN"
+      "title": "SELF JOIN and CROSS JOIN",
+      "intro": "Join a table to itself for hierarchies and use cross joins only when every combination is intended.",
+      "points": [
+        "Use aliases in a self join to separate roles.",
+        "Estimate cross-join row counts before running one."
+      ],
+      "concept": "A self join gives one table two roles. A cross join creates every possible pair.",
+      "task": "Look up employees and their managers.",
+      "query": "SELECT e.emp_name, m.emp_name AS manager FROM employees e LEFT JOIN employees m ON e.manager_id=m.emp_id;",
+      "steps": "Read e as the employee and m as the manager. Follow manager_id to the manager’s emp_id. Compare with the count of all possible pairs.",
+      "mistake": "A cross join would pair each person with every employee, including themselves.",
+      "qa": "Check that a top-level manager remains visible with no manager ID.",
+      "check": "Which join gives every possible pairing?",
+      "answer": "CROSS JOIN",
+      "distractor": "A self join on manager_id",
+      "related": [
+        24,
+        30
+      ],
+      "contrast": [
+        "CROSS JOIN pairs",
+        "SELECT COUNT(*) AS pairs FROM employees e CROSS JOIN employees m;"
+      ]
     },
     {
       "number": 20,
-      "title": "Joining multiple tables"
+      "title": "Joining multiple tables",
+      "intro": "Build multi-table queries one relationship at a time and validate the result grain after every join.",
+      "points": [
+        "Trace keys through a chain of tables.",
+        "Use join conditions that prevent duplicate facts."
+      ],
+      "concept": "A multi-table join follows a chain of IDs. Decide whether a row means an order or an individual line before calculating money.",
+      "task": "List the items bought in order 701.",
+      "query": "SELECT c.customer_name,p.product_name,i.qty FROM orders o JOIN customers c ON c.customer_id=o.customer_id JOIN order_items i ON i.order_id=o.order_id JOIN products p ON p.product_id=i.product_id WHERE o.order_id=701;",
+      "steps": "Find the order’s customer. Expand the order to its lines. Look up each product name.",
+      "mistake": "Summing order totals after joining to lines counts the same order more than once.",
+      "qa": "Match the individual lines on a receipt to the records behind it.",
+      "check": "What is one output row here?",
+      "answer": "An order line",
+      "distractor": "A whole order",
+      "related": [
+        26,
+        27
+      ]
     },
     {
       "number": 21,
-      "title": "Subqueries"
+      "title": "Subqueries",
+      "intro": "Use one query inside another when a result needs to drive a second filter, comparison or calculation.",
+      "points": [
+        "Choose between scalar, list and table subqueries.",
+        "Keep a subquery focused on one purpose."
+      ],
+      "concept": "A subquery is a query inside another query. A scalar subquery supplies one value for a comparison.",
+      "task": "Find people earning more than the company average.",
+      "query": "SELECT emp_name,salary FROM employees WHERE salary>(SELECT AVG(salary) FROM employees);",
+      "steps": "Calculate the single average first. Compare each salary with that value. Keep only employees above it.",
+      "mistake": "A scalar comparison expects one value. Use IN when the inner query returns a list.",
+      "qa": "Validate a report that flags unusually high salaries.",
+      "check": "What does the inner query return?",
+      "answer": "One average",
+      "distractor": "One row per employee",
+      "related": [
+        31,
+        32
+      ],
+      "contrast": [
+        "Inner query",
+        "SELECT AVG(salary) AS average FROM employees;"
+      ]
     },
     {
       "number": 22,
-      "title": "Correlated subqueries"
+      "title": "Correlated subqueries",
+      "intro": "Evaluate a subquery once for each outer row when the question depends on that row.",
+      "points": [
+        "Reference outer-query columns intentionally.",
+        "Know when a join or window function may be clearer."
+      ],
+      "concept": "A correlated subquery uses a value from the current outer row. EXISTS asks whether any matching record exists.",
+      "task": "Find customers with at least one loan.",
+      "query": "SELECT c.customer_name FROM customers c WHERE EXISTS (SELECT 1 FROM loans l WHERE l.customer_id=c.customer_id);",
+      "steps": "Take a customer ID from c. Search loans for that ID. Return the customer once if any match exists.",
+      "mistake": "Leaving out the link to c tests whether anyone has a loan.",
+      "qa": "Compare the borrower flag in a profile with actual loan records.",
+      "check": "What connects this subquery to its outer row?",
+      "answer": "c.customer_id",
+      "distractor": "SELECT 1",
+      "related": [
+        33,
+        34,
+        29
+      ]
     },
     {
       "number": 23,
-      "title": "UNION and UNION ALL"
+      "title": "UNION and UNION ALL",
+      "intro": "Combine compatible result sets while deciding whether duplicate rows should be preserved.",
+      "points": [
+        "Use UNION to remove duplicates and UNION ALL to keep them.",
+        "Align column order and data types across both queries."
+      ],
+      "concept": "UNION ALL appends compatible rows. UNION removes duplicate result rows from the combined set.",
+      "task": "List distinct customer IDs that appear in loans or orders.",
+      "query": "SELECT customer_id FROM loans UNION SELECT customer_id FROM orders;",
+      "steps": "Take IDs from each source. Append both lists. Compare with UNION ALL to see which repeats were removed.",
+      "mistake": "SQL aligns columns by position. Matching names alone cannot fix a reversed column list.",
+      "qa": "Check how many unique customers appear across two exports.",
+      "check": "Which operator preserves repeats?",
+      "answer": "UNION ALL",
+      "distractor": "UNION",
+      "related": [
+        18,
+        29
+      ],
+      "contrast": [
+        "UNION ALL",
+        "SELECT customer_id FROM loans UNION ALL SELECT customer_id FROM orders;"
+      ]
     },
     {
       "number": 24,
-      "title": "CASE WHEN"
+      "title": "CASE WHEN",
+      "intro": "Turn business rules into readable conditional columns.",
+      "points": [
+        "Build mutually exclusive CASE branches in the correct order.",
+        "Give derived categories clear names."
+      ],
+      "concept": "CASE tests conditions in order and returns the first matching label. ELSE handles all remaining rows.",
+      "task": "Label products as sold out, low or available.",
+      "query": "SELECT product_name,stock, CASE WHEN stock=0 THEN 'Sold out' WHEN stock<10 THEN 'Low' ELSE 'Available' END AS availability FROM products;",
+      "steps": "Test zero first. Check low stock next. Assign the fallback label to all other products.",
+      "mistake": "Testing stock below ten first also catches zero and hides the sold-out label.",
+      "qa": "Compare the availability badge for zero and low stock with the database.",
+      "check": "Which branch wins when two conditions match?",
+      "answer": "The first true one",
+      "distractor": "The last true one",
+      "related": [
+        35,
+        48
+      ]
     },
     {
       "number": 25,
-      "title": "Common Table Expressions (CTEs)"
+      "title": "Common Table Expressions (CTEs)",
+      "intro": "Name intermediate results to make complex queries easier to read, review and test.",
+      "points": [
+        "Write a CTE with WITH and query it below.",
+        "Split a multi-step calculation into understandable stages."
+      ],
+      "more": [
+        {
+          "title": "Name paid orders before calculating revenue",
+          "query": "WITH paid_orders AS (SELECT customer_id, total FROM orders WHERE status = 'PAID') SELECT customer_id, SUM(total) AS paid_total FROM paid_orders GROUP BY customer_id ORDER BY customer_id;",
+          "explanation": "The CTE gives the filtered dataset a meaningful name before the final aggregation."
+        }
+      ],
+      "concept": "A common table expression names a temporary result for one statement. WITH introduces that name.",
+      "task": "Find customers who spent at least 1000 on paid orders.",
+      "query": "WITH paid AS (SELECT customer_id,total FROM orders WHERE status='PAID') SELECT customer_id,SUM(total) AS spent FROM paid GROUP BY customer_id HAVING SUM(total)>=1000;",
+      "steps": "Name the paid rows. Group by customer. Keep qualifying totals.",
+      "mistake": "A CTE ends with its statement. It cannot be queried again after the semicolon.",
+      "qa": "Validate paid totals separately from cancelled and pending orders.",
+      "check": "How long is paid available?",
+      "answer": "One statement",
+      "distractor": "Until logout",
+      "related": [
+        36,
+        46
+      ]
     },
     {
       "number": 26,
-      "title": "Window functions"
+      "title": "Window functions",
+      "intro": "Calculate across related rows without collapsing them into one result per group.",
+      "points": [
+        "Use OVER with PARTITION BY and ORDER BY.",
+        "Separate window calculations from GROUP BY summaries."
+      ],
+      "more": [
+        {
+          "title": "Compare each salary with the department average",
+          "query": "SELECT emp_name, dept_id, salary, ROUND(AVG(salary) OVER (PARTITION BY dept_id), 0) AS department_average FROM employees WHERE dept_id IS NOT NULL ORDER BY dept_id, emp_id;",
+          "explanation": "The window function adds a department metric without collapsing individual employee rows."
+        }
+      ],
+      "concept": "A window function calculates across a group while keeping the individual rows. PARTITION BY defines each group.",
+      "task": "Compare each salary with its team average.",
+      "query": "SELECT emp_name,dept_id,salary,ROUND(AVG(salary) OVER (PARTITION BY dept_id),2) AS team_mean FROM employees WHERE dept_id IS NOT NULL ORDER BY dept_id,emp_id;",
+      "steps": "Keep assigned employees. Partition rows by team. Place the same team mean beside each member. Compare with GROUP BY.",
+      "mistake": "Adding ORDER BY inside OVER can turn a full-team average into a running average.",
+      "qa": "Validate employee-level comparisons without losing detail rows.",
+      "check": "Which clause keeps each employee visible?",
+      "answer": "OVER",
+      "distractor": "GROUP BY dept_id alone",
+      "related": [
+        38,
+        40
+      ],
+      "contrast": [
+        "Grouped result",
+        "SELECT dept_id,ROUND(AVG(salary),2) AS team_mean FROM employees WHERE dept_id IS NOT NULL GROUP BY dept_id;"
+      ]
     },
     {
       "number": 27,
-      "title": "ROW_NUMBER, RANK and DENSE_RANK"
+      "title": "ROW_NUMBER, RANK and DENSE_RANK",
+      "intro": "Rank rows predictably and understand how ties affect row numbers and ranks.",
+      "points": [
+        "Choose ROW_NUMBER, RANK or DENSE_RANK for the requirement.",
+        "Include a deterministic ordering rule."
+      ],
+      "concept": "ROW_NUMBER gives a unique position. RANK shares a position for ties and leaves gaps. DENSE_RANK shares positions without gaps.",
+      "task": "Compare ranks where salaries tie.",
+      "query": "SELECT emp_name,salary,ROW_NUMBER() OVER(ORDER BY salary DESC,emp_id) AS pos,RANK() OVER(ORDER BY salary DESC) AS rank_no,DENSE_RANK() OVER(ORDER BY salary DESC) AS dense_no FROM employees ORDER BY salary DESC,emp_id;",
+      "steps": "Sort salaries high to low. Find the two employees earning 80000. Compare the next rank in each column.",
+      "mistake": "Adding a unique ID to DENSE_RANK breaks salary ties.",
+      "qa": "Check whether a top-two report includes everyone tied at the second pay level.",
+      "check": "Which ranking shares ties without gaps?",
+      "answer": "DENSE_RANK",
+      "distractor": "ROW_NUMBER",
+      "related": [
+        37,
+        39
+      ]
     },
     {
       "number": 28,
-      "title": "Views, indexes and query performance"
+      "title": "Views, indexes and query performance",
+      "intro": "Improve query reliability and performance through reusable views, indexes and inspection.",
+      "points": [
+        "Use a view to expose a stable query interface.",
+        "Know that indexes help reads but add write cost."
+      ],
+      "concept": "A view gives a saved query a name. An index stores searchable keys. A query plan describes how the engine intends to find records.",
+      "task": "Inspect a lookup through a view and index.",
+      "query": "CREATE VIEW directory AS SELECT emp_id,email FROM employees; CREATE INDEX email_idx ON employees(email); EXPLAIN QUERY PLAN SELECT emp_id FROM directory WHERE email='anil@example.test';",
+      "steps": "Create the view. Index its email source. Read the plan detail to see which access path SQLite chooses.",
+      "mistake": "An index adds work on writes and the planner may still prefer scanning a small table.",
+      "qa": "Check the plan for a frequent lookup before tuning performance.",
+      "check": "Which object stores searchable keys?",
+      "answer": "Index",
+      "distractor": "Ordinary view",
+      "related": [
+        1,
+        5
+      ]
     },
     {
       "number": 29,
-      "title": "Transactions and ACID"
+      "title": "Transactions and ACID",
+      "intro": "Keep related changes safe by treating them as one all-or-nothing unit of work.",
+      "points": [
+        "Explain atomicity, consistency, isolation and durability.",
+        "Use commit and rollback intentionally in test scenarios."
+      ],
+      "concept": "A transaction groups changes. ACID means all changes succeed together, rules remain valid, concurrent work stays isolated and committed data survives failures.",
+      "task": "Try a balance adjustment and roll it back.",
+      "query": "BEGIN; UPDATE accounts SET balance=balance-100 WHERE account_id=201; SELECT balance FROM accounts WHERE account_id=201; ROLLBACK; SELECT balance FROM accounts WHERE account_id=201;",
+      "steps": "Begin a transaction. Change and read the balance. Roll back and compare the original value. COMMIT would keep the change.",
+      "mistake": "An update outside the transaction cannot be undone by this rollback.",
+      "qa": "Simulate a failed transfer and check that neither balance was partially changed.",
+      "check": "Which command cancels pending changes?",
+      "answer": "ROLLBACK",
+      "distractor": "COMMIT",
+      "related": [
+        48,
+        49
+      ]
     },
     {
       "number": 30,
-      "title": "Stored procedures and triggers"
+      "title": "Stored procedures and triggers",
+      "intro": "Move repeated database logic close to the data while keeping behaviour observable and testable.",
+      "points": [
+        "Know the roles of stored procedures and triggers.",
+        "Avoid hidden side effects when validating data changes."
+      ],
+      "concept": "A trigger runs automatically on a specified change. A stored procedure is called explicitly. MySQL supports CREATE PROCEDURE and CALL. SQLite supports triggers without stored procedures.",
+      "task": "Log a change to a product’s stock.",
+      "query": "CREATE TABLE changes (before_qty INTEGER, after_qty INTEGER); CREATE TRIGGER record_stock AFTER UPDATE OF stock ON products BEGIN INSERT INTO changes VALUES(OLD.stock,NEW.stock); END; UPDATE products SET stock=4 WHERE product_id=605; SELECT * FROM changes;",
+      "steps": "Create an audit table. Register the trigger using OLD and NEW. Update one product and inspect the automatic record.",
+      "mistake": "Repeating the update can create more than one audit entry.",
+      "qa": "Compare the number of audit events with the number of changed items.",
+      "check": "Which runs automatically on UPDATE?",
+      "answer": "Trigger",
+      "distractor": "Stored procedure",
+      "related": [
+        44,
+        4
+      ]
     },
     {
       "number": 31,
-      "title": "Database testing fundamentals"
+      "title": "Database testing fundamentals",
+      "intro": "Apply testing thinking to tables, transformations and reports.",
+      "points": [
+        "Check schema, values, completeness and business rules.",
+        "Create positive, negative and boundary test cases."
+      ],
+      "concept": "A database assertion is a rule that can be checked against stored rows. A negative check returns the rows that break the rule.",
+      "task": "Find staged employees with missing or invalid pay.",
+      "query": "SELECT stage_id,salary FROM employee_stage WHERE salary IS NULL OR salary<=0;",
+      "steps": "State the positive-pay rule. Reverse it to catch invalid values. Return the ID needed to reproduce the defect.",
+      "mistake": "Testing only negative values misses zero and NULL.",
+      "qa": "Include zero, missing and positive pay in boundary cases.",
+      "check": "Would salary < 0 detect a missing salary?",
+      "answer": "No",
+      "distractor": "Yes",
+      "related": [
+        41,
+        45
+      ]
     },
     {
       "number": 32,
-      "title": "API response versus database validation"
+      "title": "API response versus database validation",
+      "intro": "Compare API contracts with database truth without relying on manual inspection.",
+      "points": [
+        "Match keys, expected fields and calculated totals.",
+        "Report missing, extra and mismatched records clearly."
+      ],
+      "more": [
+        {
+          "title": "Compare API totals with order totals",
+          "query": "SELECT a.request_key, a.order_id, a.reported_total, o.total FROM api_audit a JOIN orders o ON o.order_id = a.order_id WHERE a.reported_total IS NOT o.total ORDER BY a.event_id;",
+          "explanation": "For each matched order, IS NOT compares totals even if one value is NULL. Missing orders are a separate check."
+        }
+      ],
+      "concept": "An API contract describes expected fields. Compare the response against the matching database row using a stable ID. SQLite IS NOT compares values even when one is NULL.",
+      "task": "Find successful API events with no stored order.",
+      "query": "SELECT a.event_id,a.order_id FROM api_audit a LEFT JOIN orders o ON a.order_id=o.order_id WHERE a.http_status BETWEEN 200 AND 299 AND o.order_id IS NULL;",
+      "steps": "Keep all audit events. Limit to successful HTTP responses. Report where the matched order is missing.",
+      "mistake": "An inner join would drop the exact missing orders you want to find.",
+      "qa": "Check the agreed processing delay before reporting a missing order as a defect.",
+      "check": "What identifies the missing match?",
+      "answer": "o.order_id IS NULL",
+      "distractor": "a.http_status IS NULL",
+      "related": [
+        43,
+        42
+      ]
     },
     {
       "number": 33,
-      "title": "Data integrity and duplicate validation"
+      "title": "Data integrity and duplicate validation",
+      "intro": "Find quality defects caused by duplicates, missing relationships and invalid values.",
+      "points": [
+        "Use GROUP BY and HAVING to identify duplicates.",
+        "Use joins and NULL checks to find integrity gaps."
+      ],
+      "more": [
+        {
+          "title": "Find duplicate staged email records",
+          "query": "SELECT email, COUNT(*) AS duplicate_count FROM employee_stage WHERE email IS NOT NULL GROUP BY email HAVING COUNT(*) > 1;",
+          "explanation": "GROUP BY plus HAVING identifies duplicate business keys before data is promoted."
+        }
+      ],
+      "concept": "A business key identifies a real entity, even when two imported rows have different technical IDs.",
+      "task": "Find repeated email addresses in staging.",
+      "query": "SELECT email,COUNT(*) AS copies FROM employee_stage WHERE email IS NOT NULL GROUP BY email HAVING COUNT(*)>1;",
+      "steps": "Remove missing emails for a separate check. Count equal emails. Return only repeated keys.",
+      "mistake": "Grouping by unique stage_id cannot reveal duplicate business keys.",
+      "qa": "Report duplicates before the import creates two customer profiles.",
+      "check": "Which column should group duplicate addresses?",
+      "answer": "email",
+      "distractor": "stage_id",
+      "related": [
+        20,
+        41,
+        44
+      ]
     },
     {
       "number": 34,
-      "title": "Banking, loans and transaction testing"
+      "title": "Banking, loans and transaction testing",
+      "intro": "Validate money movements and status changes with the caution required in banking-style domains.",
+      "points": [
+        "Check balances, approvals, payments and refunds.",
+        "Use transaction dates and statuses to validate the workflow."
+      ],
+      "concept": "Reconciliation compares stored values with an independent calculation. Payment status determines which amounts actually moved.",
+      "task": "Report successful repayments on each approved loan.",
+      "query": "SELECT l.loan_id,COALESCE(SUM(p.amount),0) AS repaid FROM loans l LEFT JOIN payments p ON l.loan_id=p.loan_id AND p.status='SUCCESS' WHERE l.status='APPROVED' GROUP BY l.loan_id;",
+      "steps": "Keep approved loans. Match only successful payments. Replace a missing sum with zero using COALESCE.",
+      "mistake": "A failed payment is an attempt and does not reduce the amount owed.",
+      "qa": "Compare the result with the repayment total on a loan statement.",
+      "check": "Where should payment status be filtered to keep loans with no payment?",
+      "answer": "In ON",
+      "distractor": "In WHERE",
+      "related": [
+        28,
+        34,
+        48
+      ]
     },
     {
       "number": 35,
-      "title": "Database testing with Playwright and TypeScript"
+      "title": "Database testing with Playwright and TypeScript",
+      "intro": "Connect browser automation to data checks while keeping tests deterministic and safe.",
+      "points": [
+        "Use TypeScript test code to query or verify seeded data.",
+        "Keep test data isolated so tests do not affect each other."
+      ],
+      "concept": "A browser check needs a stable record ID and an independent expected value. In a TypeScript test environment, use a parameterised database client outside the browser and isolate each test’s records.",
+      "task": "Look up the persisted total for one receipt.",
+      "query": "SELECT order_id,status,total FROM orders WHERE order_id=701;",
+      "steps": "Take the ID from the receipt. Read the corresponding record. Compare the status and amount with what the browser displays.",
+      "mistake": "Choosing the most recent order can pick up someone else’s transaction.",
+      "qa": "Keep credentials outside the page. In a real test, bind the receipt ID as a parameter and record only safe evidence.",
+      "check": "Which lookup is stable across concurrent purchases?",
+      "answer": "An exact order ID",
+      "distractor": "The newest order",
+      "related": [
+        26,
+        42
+      ]
     },
     {
       "number": 36,
-      "title": "Real-world database testing scenarios"
+      "title": "Real-world database testing scenarios",
+      "intro": "Practise end-to-end scenarios that combine SQL, business rules and clear defect reporting.",
+      "points": [
+        "Translate a product workflow into data assertions.",
+        "Explain the evidence for a defect with reproducible queries."
+      ],
+      "more": [
+        {
+          "title": "Find orders without a successful payment",
+          "query": "SELECT o.order_id, o.status FROM orders o LEFT JOIN order_payments p ON p.order_id = o.order_id AND p.status = 'SUCCESS' WHERE o.status = 'PAID' AND p.order_id IS NULL ORDER BY o.order_id;",
+          "explanation": "This is a common interview pattern: keep required records, then find the missing matching event."
+        }
+      ],
+      "concept": "A business invariant is a condition that must remain true. Build an exception list and explain what each row would prove.",
+      "task": "Flag paid orders that have no successful payment.",
+      "query": "SELECT o.order_id,o.total FROM orders o WHERE o.status='PAID' AND NOT EXISTS (SELECT 1 FROM order_payments p WHERE p.order_id=o.order_id AND p.status='SUCCESS');",
+      "steps": "Select paid orders. Look for any successful receipt per order. Report only those without one. An empty result is valid.",
+      "mistake": "One successful receipt does not prove that its amount covers the full order.",
+      "qa": "Follow this presence check with a sum to catch partial payments.",
+      "check": "Can a valid exception report be empty?",
+      "answer": "Yes",
+      "distractor": "No",
+      "related": [
+        46,
+        47
+      ]
     },
     {
       "number": 37,
-      "title": "100 SQL interview questions"
+      "title": "100 SQL interview questions",
+      "intro": "Prepare for SQL interview questions by explaining choices, trade-offs and result shapes.",
+      "points": [
+        "Practise concise explanations as well as syntax.",
+        "Use the challenge library to rehearse common patterns."
+      ],
+      "concept": "A clear interview answer names what one result row means, explains the choice of clause and covers an edge case.",
+      "task": "Explain why two counts differ for the same team.",
+      "query": "SELECT dept_id,COUNT(*) AS employees,COUNT(email) AS emails FROM employees GROUP BY dept_id;",
+      "steps": "Define the row as one team. Count everyone. Compare with the count of known emails and explain the gap.",
+      "mistake": "COUNT(column) skips NULL even when the row exists.",
+      "qa": "Explain how the difference detects a missing contact detail.",
+      "check": "Which count skips NULL emails?",
+      "answer": "COUNT(email)",
+      "distractor": "COUNT(*)",
+      "related": [
+        11,
+        14
+      ]
     },
     {
       "number": 38,
-      "title": "50 practical SQL coding problems"
+      "title": "50 practical SQL coding problems",
+      "intro": "Work through the full set of 50 practical coding problems in increasing complexity.",
+      "points": [
+        "Attempt a question before opening its reference answer.",
+        "Use the browser lab to validate each result against the sample data."
+      ],
+      "concept": "Translate each prompt into output columns, qualifying rows and ordering rules before writing SQL.",
+      "task": "Build a deterministic two-row shortlist.",
+      "query": "SELECT emp_name,salary FROM employees ORDER BY salary DESC,emp_id LIMIT 2;",
+      "steps": "Choose name and pay. Sort by highest pay and break ties with ID. Return two people.",
+      "mistake": "Two people and two distinct salary levels can return different counts.",
+      "qa": "Check the exact column labels expected by a downstream report.",
+      "check": "Which clause limits the result size?",
+      "answer": "LIMIT",
+      "distractor": "DISTINCT",
+      "related": [
+        7,
+        37
+      ]
     },
     {
       "number": 39,
-      "title": "Scenario-based SDET interview questions"
+      "title": "Scenario-based SDET interview questions",
+      "intro": "Handle SDET scenarios where the correct answer is a validation approach, not only a query.",
+      "points": [
+        "Clarify the system behaviour and test oracle first.",
+        "Explain data risks, edge cases and evidence."
+      ],
+      "concept": "In a scenario interview, identify the source of truth and the key that connects a request to its effects.",
+      "task": "Look for a request key recorded more than once.",
+      "query": "SELECT request_key,COUNT(*) AS events FROM api_audit GROUP BY request_key HAVING COUNT(*)>1;",
+      "steps": "Group by request key. Count occurrences. Investigate repeated requests against actual orders before concluding that a duplicate charge exists.",
+      "mistake": "Repeated attempts alone do not prove repeated business effects.",
+      "qa": "Compare order IDs, payment receipts and timestamps for the same key.",
+      "check": "Do repeat audit events prove duplicate payment?",
+      "answer": "No",
+      "distractor": "Yes",
+      "related": [
+        44,
+        43
+      ]
     },
     {
       "number": 40,
-      "title": "Mock SQL technical interviews"
+      "title": "Mock SQL technical interviews",
+      "intro": "Simulate a technical interview: read the question, think aloud, write SQL and verify the result.",
+      "points": [
+        "Work without hints first, then review your approach.",
+        "Practise trade-offs, performance and follow-up questions."
+      ],
+      "concept": "A timed round tests both the query and your reasoning. Reserve time to explain how ties, NULLs or failed transactions change the answer.",
+      "task": "Explain a daily revenue calculation aloud.",
+      "query": "SELECT order_date,COUNT(*) AS paid_orders,SUM(total) AS revenue FROM orders WHERE status='PAID' GROUP BY order_date ORDER BY order_date;",
+      "steps": "Define a day as the output unit. Exclude unpaid orders first. Count and sum the remaining orders per day.",
+      "mistake": "Summing every status inflates recognised revenue.",
+      "qa": "Explain which cancelled and pending orders the dashboard must exclude.",
+      "check": "Which status contributes to this revenue?",
+      "answer": "PAID",
+      "distractor": "PENDING",
+      "related": [
+        50,
+        17
+      ]
     }
   ],
   "modules": [
@@ -256,22 +1131,86 @@
     {
       "number": "01",
       "title": "Employee reporting",
-      "description": "Create payroll and salary-ranking reports, including empty departments and tied salary levels."
+      "description": "Create payroll and salary-ranking reports, including empty departments and tied salary levels.",
+      "concepts": "Payroll · LEFT JOIN · DENSE_RANK",
+      "tasks": [
+        {
+          "title": "Report headcount and payroll for every department, including empty teams.",
+          "solution": "SELECT d.dept_name, COUNT(e.emp_id) AS people, COALESCE(SUM(e.salary),0) AS payroll FROM departments d LEFT JOIN employees e ON d.dept_id=e.dept_id GROUP BY d.dept_id,d.dept_name;",
+          "explanation": "Count matching employees by ID and use zero for the payroll of an empty team.",
+          "columns": [
+            "dept_name",
+            "people",
+            "payroll"
+          ]
+        },
+        {
+          "problem": 37
+        }
+      ]
     },
     {
       "number": "02",
       "title": "Banking reconciliation",
-      "description": "Reconcile stored balances with ledger movement and summarise successful loan repayments."
+      "description": "Reconcile stored balances with ledger movement and summarise successful loan repayments.",
+      "concepts": "Ledger · CASE · Reconciliation",
+      "tasks": [
+        {
+          "problem": 48
+        },
+        {
+          "title": "Show successful repayments for every approved loan, including zero.",
+          "solution": "SELECT l.loan_id,COALESCE(SUM(p.amount),0) AS repaid FROM loans l LEFT JOIN payments p ON l.loan_id=p.loan_id AND p.status='SUCCESS' WHERE l.status='APPROVED' GROUP BY l.loan_id;",
+          "explanation": "Keep approved loans. Match only successful payments. Replace a missing sum with zero using COALESCE.",
+          "columns": [
+            "loan_id",
+            "repaid"
+          ]
+        }
+      ]
     },
     {
       "number": "03",
       "title": "E-commerce reporting",
-      "description": "Produce daily revenue reporting and identify inventory that was never sold in a paid order."
+      "description": "Produce daily revenue reporting and identify inventory that was never sold in a paid order.",
+      "concepts": "Daily reporting · Aggregation · NOT EXISTS",
+      "tasks": [
+        {
+          "problem": 50
+        },
+        {
+          "title": "Find products never sold in a paid order.",
+          "solution": "SELECT p.product_id,p.product_name FROM products p WHERE NOT EXISTS (SELECT 1 FROM order_items i JOIN orders o ON o.order_id=i.order_id WHERE i.product_id=p.product_id AND o.status='PAID');",
+          "explanation": "Look for a paid line per product. Only keep products with no such match.",
+          "columns": [
+            "product_id",
+            "product_name"
+          ]
+        }
+      ]
     },
     {
       "number": "04",
       "title": "QA automation evidence",
-      "description": "Report API total mismatches, missing orders and repeated request keys with clear reasons."
+      "description": "Report API total mismatches, missing orders and repeated request keys with clear reasons.",
+      "concepts": "API audit · NULL-safe comparison · Duplicates",
+      "tasks": [
+        {
+          "problem": 42
+        },
+        {
+          "problem": 43
+        },
+        {
+          "title": "Show repeated request keys and their event counts.",
+          "solution": "SELECT request_key,COUNT(*) AS events FROM api_audit GROUP BY request_key HAVING COUNT(*)>1;",
+          "explanation": "Group by request key. Count occurrences. Investigate repeated requests against actual orders before concluding that a duplicate charge exists.",
+          "columns": [
+            "request_key",
+            "events"
+          ]
+        }
+      ]
     }
   ],
   "practiceProblems": [
@@ -281,7 +1220,12 @@
       "topic": "SELECT and filters",
       "title": "Find the employee with ID 4, including name and salary.",
       "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
-      "solution": "SELECT emp_name,salary FROM employees WHERE emp_id=4;"
+      "solution": "SELECT emp_name,salary FROM employees WHERE emp_id=4;",
+      "columns": [
+        "emp_name",
+        "salary"
+      ],
+      "explanation": "Filter on the unique employee ID and project only name and salary."
     },
     {
       "id": 2,
@@ -289,7 +1233,13 @@
       "topic": "SELECT and filters",
       "title": "List customers in Delhi by ID.",
       "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
-      "solution": "SELECT customer_id, customer_name\nFROM customers\nWHERE city='Delhi'\nORDER BY customer_id;"
+      "solution": "SELECT customer_id, customer_name\nFROM customers\nWHERE city='Delhi'\nORDER BY customer_id;",
+      "columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "order": "customer_id ascending",
+      "explanation": "Match the city exactly, then put customer IDs in ascending order."
     },
     {
       "id": 3,
@@ -297,7 +1247,13 @@
       "topic": "SELECT and filters",
       "title": "Show loans with principal from 8000 to 15000.",
       "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
-      "solution": "SELECT loan_id, principal\nFROM loans\nWHERE principal BETWEEN 8000 AND 15000\nORDER BY loan_id;"
+      "solution": "SELECT loan_id, principal\nFROM loans\nWHERE principal BETWEEN 8000 AND 15000\nORDER BY loan_id;",
+      "columns": [
+        "loan_id",
+        "principal"
+      ],
+      "explanation": "BETWEEN includes both boundaries of the principal range.",
+      "constraint": "Include both endpoints of the range."
     },
     {
       "id": 4,
@@ -305,7 +1261,12 @@
       "topic": "SELECT and filters",
       "title": "List products priced below 500 with stock above zero.",
       "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
-      "solution": "SELECT product_name,price FROM products WHERE price<500 AND stock>0 ORDER BY price;"
+      "solution": "SELECT product_name,price FROM products WHERE price<500 AND stock>0 ORDER BY price;",
+      "columns": [
+        "product_name",
+        "price"
+      ],
+      "explanation": "Require both low price and positive stock on the same product."
     },
     {
       "id": 5,
@@ -313,7 +1274,11 @@
       "topic": "SELECT and filters",
       "title": "Get employees with names containing the letter e (case-insensitive).",
       "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
-      "solution": "SELECT emp_name FROM employees WHERE LOWER(emp_name) LIKE '%e%' ORDER BY emp_id;"
+      "solution": "SELECT emp_name FROM employees WHERE LOWER(emp_name) LIKE '%e%' ORDER BY emp_id;",
+      "columns": [
+        "emp_name"
+      ],
+      "explanation": "Lower-case the name before looking for e anywhere in it."
     },
     {
       "id": 6,
@@ -321,7 +1286,11 @@
       "topic": "SELECT and filters",
       "title": "Show employee IDs with no email or no department.",
       "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
-      "solution": "SELECT emp_id\nFROM employees\nWHERE email IS NULL OR dept_id IS NULL\nORDER BY emp_id;"
+      "solution": "SELECT emp_id\nFROM employees\nWHERE email IS NULL OR dept_id IS NULL\nORDER BY emp_id;",
+      "columns": [
+        "emp_id"
+      ],
+      "explanation": "Either missing field is enough. Use IS NULL for both checks."
     },
     {
       "id": 7,
@@ -329,7 +1298,14 @@
       "topic": "SELECT and filters",
       "title": "Return the four highest-paid employees, using ID to break ties.",
       "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
-      "solution": "SELECT emp_name,salary FROM employees ORDER BY salary DESC,emp_id LIMIT 4;"
+      "solution": "SELECT emp_name,salary FROM employees ORDER BY salary DESC,emp_id LIMIT 4;",
+      "columns": [
+        "emp_name",
+        "salary"
+      ],
+      "order": "salary descending, then emp_id ascending",
+      "explanation": "Sort by descending pay and ascending ID before limiting to four people.",
+      "constraint": "Return four individual people, even if a salary is tied."
     },
     {
       "id": 8,
@@ -337,7 +1313,14 @@
       "topic": "SELECT and filters",
       "title": "Get the third page of customers, page size two.",
       "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
-      "solution": "SELECT customer_id, customer_name\nFROM customers\nORDER BY customer_id\nLIMIT 2 OFFSET 4;"
+      "solution": "SELECT customer_id, customer_name\nFROM customers\nORDER BY customer_id\nLIMIT 2 OFFSET 4;",
+      "columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "order": "customer_id ascending",
+      "explanation": "Skip two full pages in customer ID order, then take at most two rows.",
+      "constraint": "Use the customer ID to define a stable page order."
     },
     {
       "id": 9,
@@ -345,7 +1328,11 @@
       "topic": "SELECT and filters",
       "title": "Find distinct order statuses.",
       "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
-      "solution": "SELECT DISTINCT status FROM orders ORDER BY status;"
+      "solution": "SELECT DISTINCT status FROM orders ORDER BY status;",
+      "columns": [
+        "status"
+      ],
+      "explanation": "Project status alone so identical statuses collapse into a single row."
     },
     {
       "id": 10,
@@ -353,7 +1340,13 @@
       "topic": "SELECT and filters",
       "title": "Show annual salary of employees earning over 80000 per month.",
       "hint": "Start with the table in the question. Select only the requested columns, then add WHERE, ORDER BY, LIMIT or OFFSET one clause at a time.",
-      "solution": "SELECT emp_name, salary*12 AS annual_salary\nFROM employees\nWHERE salary>80000\nORDER BY emp_id;"
+      "solution": "SELECT emp_name, salary*12 AS annual_salary\nFROM employees\nWHERE salary>80000\nORDER BY emp_id;",
+      "columns": [
+        "emp_name",
+        "annual_salary"
+      ],
+      "explanation": "Apply the monthly threshold before multiplying salary by twelve.",
+      "constraint": "Treat stored salaries as monthly amounts."
     },
     {
       "id": 11,
@@ -361,7 +1354,11 @@
       "topic": "Aggregation",
       "title": "Count customers with missing email.",
       "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
-      "solution": "SELECT COUNT(*) AS missing FROM customers WHERE email IS NULL;"
+      "solution": "SELECT COUNT(*) AS missing FROM customers WHERE email IS NULL;",
+      "columns": [
+        "missing"
+      ],
+      "explanation": "Filter to missing email and count rows, since COUNT(email) skips NULL."
     },
     {
       "id": 12,
@@ -369,7 +1366,11 @@
       "topic": "Aggregation",
       "title": "Find total value of PAID orders.",
       "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
-      "solution": "SELECT SUM(total) AS revenue FROM orders WHERE status='PAID';"
+      "solution": "SELECT SUM(total) AS revenue FROM orders WHERE status='PAID';",
+      "columns": [
+        "revenue"
+      ],
+      "explanation": "Only PAID orders contribute to revenue. Sum their stored totals."
     },
     {
       "id": 13,
@@ -377,7 +1378,11 @@
       "topic": "Aggregation",
       "title": "Find total inventory value at current price.",
       "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
-      "solution": "SELECT SUM(price*stock) AS inventory_value FROM products;"
+      "solution": "SELECT SUM(price*stock) AS inventory_value FROM products;",
+      "columns": [
+        "inventory_value"
+      ],
+      "explanation": "Multiply unit price by stock on each row before summing."
     },
     {
       "id": 14,
@@ -385,7 +1390,12 @@
       "topic": "Aggregation",
       "title": "Count employees by department, including unassigned.",
       "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
-      "solution": "SELECT dept_id,COUNT(*) AS n FROM employees GROUP BY dept_id ORDER BY dept_id;"
+      "solution": "SELECT dept_id,COUNT(*) AS n FROM employees GROUP BY dept_id ORDER BY dept_id;",
+      "columns": [
+        "dept_id",
+        "n"
+      ],
+      "explanation": "Group by department ID and count every employee, including NULL department IDs."
     },
     {
       "id": 15,
@@ -393,7 +1403,12 @@
       "topic": "Aggregation",
       "title": "Find highest salary per assigned department.",
       "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
-      "solution": "SELECT dept_id, MAX(salary) AS maximum\nFROM employees\nWHERE dept_id IS NOT NULL\nGROUP BY dept_id\nORDER BY dept_id;"
+      "solution": "SELECT dept_id, MAX(salary) AS maximum\nFROM employees\nWHERE dept_id IS NOT NULL\nGROUP BY dept_id\nORDER BY dept_id;",
+      "columns": [
+        "dept_id",
+        "maximum"
+      ],
+      "explanation": "Remove unassigned staff before taking the maximum in each group."
     },
     {
       "id": 16,
@@ -401,7 +1416,12 @@
       "topic": "Aggregation",
       "title": "Find cities with two or more customers.",
       "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
-      "solution": "SELECT city, COUNT(*) AS n\nFROM customers\nGROUP BY city\nHAVING COUNT(*)>=2\nORDER BY city;"
+      "solution": "SELECT city, COUNT(*) AS n\nFROM customers\nGROUP BY city\nHAVING COUNT(*)>=2\nORDER BY city;",
+      "columns": [
+        "city",
+        "n"
+      ],
+      "explanation": "Group customers by city and keep groups whose count reaches two."
     },
     {
       "id": 17,
@@ -409,7 +1429,12 @@
       "topic": "Aggregation",
       "title": "Find dates with paid order value above 500.",
       "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
-      "solution": "SELECT order_date, SUM(total) AS revenue\nFROM orders\nWHERE status='PAID'\nGROUP BY order_date\nHAVING SUM(total)>500\nORDER BY order_date;"
+      "solution": "SELECT order_date, SUM(total) AS revenue\nFROM orders\nWHERE status='PAID'\nGROUP BY order_date\nHAVING SUM(total)>500\nORDER BY order_date;",
+      "columns": [
+        "order_date",
+        "revenue"
+      ],
+      "explanation": "Filter to paid orders before summing each day. Apply the threshold to the sum."
     },
     {
       "id": 18,
@@ -417,7 +1442,12 @@
       "topic": "Aggregation",
       "title": "Count distinct customers with approved loans.",
       "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
-      "solution": "SELECT COUNT(DISTINCT customer_id) AS n FROM loans WHERE status='APPROVED';"
+      "solution": "SELECT COUNT(DISTINCT customer_id) AS n FROM loans WHERE status='APPROVED';",
+      "columns": [
+        "n"
+      ],
+      "explanation": "Count unique borrower IDs after filtering approved loans.",
+      "constraint": "A borrower may have more than one approved loan."
     },
     {
       "id": 19,
@@ -425,7 +1455,13 @@
       "topic": "Aggregation",
       "title": "Return the average principal per loan status.",
       "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
-      "solution": "SELECT status, ROUND(AVG(principal), 2) AS avg_principal\nFROM loans\nGROUP BY status\nORDER BY status;"
+      "solution": "SELECT status, ROUND(AVG(principal), 2) AS avg_principal\nFROM loans\nGROUP BY status\nORDER BY status;",
+      "columns": [
+        "status",
+        "avg_principal"
+      ],
+      "explanation": "Keep one group per status and round the average to two decimal places.",
+      "constraint": "Round the average principal to two decimal places."
     },
     {
       "id": 20,
@@ -433,7 +1469,13 @@
       "topic": "Aggregation",
       "title": "Find duplicate non-null business keys in employee_stage.",
       "hint": "Decide the result grain first. Use WHERE to filter rows before grouping, GROUP BY for one row per group, and HAVING only for aggregate conditions.",
-      "solution": "SELECT email, COUNT(*) AS n\nFROM employee_stage\nWHERE email IS NOT NULL\nGROUP BY email\nHAVING COUNT(*)>1;"
+      "solution": "SELECT email, COUNT(*) AS n\nFROM employee_stage\nWHERE email IS NOT NULL\nGROUP BY email\nHAVING COUNT(*)>1;",
+      "columns": [
+        "email",
+        "n"
+      ],
+      "explanation": "Ignore missing keys before grouping by email and checking for repeated values.",
+      "constraint": "Use email as the business key."
     },
     {
       "id": 21,
@@ -441,7 +1483,13 @@
       "topic": "Joins",
       "title": "Find all accounts with customer names and balances.",
       "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
-      "solution": "SELECT a.account_id, c.customer_name, a.balance\nFROM accounts a\nJOIN customers c ON a.customer_id=c.customer_id\nORDER BY a.account_id;"
+      "solution": "SELECT a.account_id, c.customer_name, a.balance\nFROM accounts a\nJOIN customers c ON a.customer_id=c.customer_id\nORDER BY a.account_id;",
+      "columns": [
+        "account_id",
+        "customer_name",
+        "balance"
+      ],
+      "explanation": "Match each account to its customer by customer ID. Keep one row per account."
     },
     {
       "id": 22,
@@ -449,7 +1497,13 @@
       "topic": "Joins",
       "title": "Show each department with its highest salary, including empty departments.",
       "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
-      "solution": "SELECT d.dept_name, MAX(e.salary) AS maximum\nFROM departments d\nLEFT JOIN employees e ON d.dept_id=e.dept_id\nGROUP BY d.dept_id, d.dept_name\nORDER BY d.dept_id;"
+      "solution": "SELECT d.dept_name, MAX(e.salary) AS maximum\nFROM departments d\nLEFT JOIN employees e ON d.dept_id=e.dept_id\nGROUP BY d.dept_id, d.dept_name\nORDER BY d.dept_id;",
+      "columns": [
+        "dept_name",
+        "maximum"
+      ],
+      "explanation": "Start with departments and keep missing employee matches. An empty team has NULL maximum pay.",
+      "constraint": "An empty department has a NULL maximum."
     },
     {
       "id": 23,
@@ -457,7 +1511,11 @@
       "topic": "Joins",
       "title": "Find customers without any accounts.",
       "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
-      "solution": "SELECT c.customer_name\nFROM customers c\nLEFT JOIN accounts a ON c.customer_id=a.customer_id\nWHERE a.account_id IS NULL\nORDER BY c.customer_id;"
+      "solution": "SELECT c.customer_name\nFROM customers c\nLEFT JOIN accounts a ON c.customer_id=a.customer_id\nWHERE a.account_id IS NULL\nORDER BY c.customer_id;",
+      "columns": [
+        "customer_name"
+      ],
+      "explanation": "Keep all customers, then select those with no matching account key."
     },
     {
       "id": 24,
@@ -465,7 +1523,11 @@
       "topic": "Joins",
       "title": "Find employees managed by Meera.",
       "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
-      "solution": "SELECT e.emp_name\nFROM employees e\nJOIN employees m ON e.manager_id=m.emp_id\nWHERE m.emp_name='Meera'\nORDER BY e.emp_id;"
+      "solution": "SELECT e.emp_name\nFROM employees e\nJOIN employees m ON e.manager_id=m.emp_id\nWHERE m.emp_name='Meera'\nORDER BY e.emp_id;",
+      "columns": [
+        "emp_name"
+      ],
+      "explanation": "Use the employee table twice, once for each employee and once for their manager."
     },
     {
       "id": 25,
@@ -473,7 +1535,12 @@
       "topic": "Joins",
       "title": "Get every customer and their total approved principal, including zero.",
       "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
-      "solution": "SELECT c.customer_name, COALESCE(SUM(l.principal), 0) AS approved_total\nFROM customers c\nLEFT JOIN loans l ON c.customer_id=l.customer_id AND l.status='APPROVED'\nGROUP BY c.customer_id, c.customer_name\nORDER BY c.customer_id;"
+      "solution": "SELECT c.customer_name, COALESCE(SUM(l.principal), 0) AS approved_total\nFROM customers c\nLEFT JOIN loans l ON c.customer_id=l.customer_id AND l.status='APPROVED'\nGROUP BY c.customer_id, c.customer_name\nORDER BY c.customer_id;",
+      "columns": [
+        "customer_name",
+        "approved_total"
+      ],
+      "explanation": "Filter approved loans in the join so customers without loans survive. Turn a missing sum into zero."
     },
     {
       "id": 26,
@@ -481,7 +1548,13 @@
       "topic": "Joins",
       "title": "Find every paid order line with customer, product and line value for order 701.",
       "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
-      "solution": "SELECT c.customer_name, p.product_name, i.qty*i.unit_price AS line_value\nFROM orders o\nJOIN customers c ON o.customer_id=c.customer_id\nJOIN order_items i ON o.order_id=i.order_id\nJOIN products p ON i.product_id=p.product_id\nWHERE o.order_id=701 AND o.status='PAID'\nORDER BY p.product_id;"
+      "solution": "SELECT c.customer_name, p.product_name, i.qty*i.unit_price AS line_value\nFROM orders o\nJOIN customers c ON o.customer_id=c.customer_id\nJOIN order_items i ON o.order_id=i.order_id\nJOIN products p ON i.product_id=p.product_id\nWHERE o.order_id=701 AND o.status='PAID'\nORDER BY p.product_id;",
+      "columns": [
+        "customer_name",
+        "product_name",
+        "line_value"
+      ],
+      "explanation": "Trace the paid order to its customer and lines, then price each line using its stored unit price."
     },
     {
       "id": 27,
@@ -489,7 +1562,13 @@
       "topic": "Joins",
       "title": "Calculate units sold for each product on paid orders.",
       "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
-      "solution": "SELECT p.product_name, SUM(i.qty) AS units\nFROM order_items i\nJOIN orders o ON i.order_id=o.order_id\nJOIN products p ON i.product_id=p.product_id\nWHERE o.status='PAID'\nGROUP BY p.product_id, p.product_name\nORDER BY p.product_id;"
+      "solution": "SELECT p.product_name, SUM(i.qty) AS units\nFROM order_items i\nJOIN orders o ON i.order_id=o.order_id\nJOIN products p ON i.product_id=p.product_id\nWHERE o.status='PAID'\nGROUP BY p.product_id, p.product_name\nORDER BY p.product_id;",
+      "columns": [
+        "product_name",
+        "units"
+      ],
+      "explanation": "Keep paid orders only and sum line quantities for each sold product.",
+      "constraint": "Include only products with paid sales."
     },
     {
       "id": 28,
@@ -497,7 +1576,11 @@
       "topic": "Joins",
       "title": "Find loans with payments whose status is FAILED.",
       "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
-      "solution": "SELECT DISTINCT l.loan_id\nFROM loans l\nJOIN payments p ON l.loan_id=p.loan_id\nWHERE p.status='FAILED'\nORDER BY l.loan_id;"
+      "solution": "SELECT DISTINCT l.loan_id\nFROM loans l\nJOIN payments p ON l.loan_id=p.loan_id\nWHERE p.status='FAILED'\nORDER BY l.loan_id;",
+      "columns": [
+        "loan_id"
+      ],
+      "explanation": "Select each matching loan ID just once even if several payments failed."
     },
     {
       "id": 29,
@@ -505,7 +1588,11 @@
       "topic": "Joins",
       "title": "Find customers who placed orders but have no loans.",
       "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
-      "solution": "SELECT c.customer_name\nFROM customers c\nWHERE EXISTS (SELECT 1\nFROM orders o\nWHERE o.customer_id=c.customer_id) AND NOT EXISTS (SELECT 1\nFROM loans l\nWHERE l.customer_id=c.customer_id)\nORDER BY c.customer_id;"
+      "solution": "SELECT c.customer_name\nFROM customers c\nWHERE EXISTS (SELECT 1\nFROM orders o\nWHERE o.customer_id=c.customer_id) AND NOT EXISTS (SELECT 1\nFROM loans l\nWHERE l.customer_id=c.customer_id)\nORDER BY c.customer_id;",
+      "columns": [
+        "customer_name"
+      ],
+      "explanation": "Check that an order exists and a loan does not for the same customer."
     },
     {
       "id": 30,
@@ -513,7 +1600,13 @@
       "topic": "Joins",
       "title": "Find pairs of products in the same category.",
       "hint": "Name the parent and child tables before writing SQL. Choose LEFT JOIN when the question says include rows with no related record.",
-      "solution": "SELECT a.product_name AS p1, b.product_name AS p2\nFROM products a\nJOIN products b ON a.category=b.category AND a.product_id<b.product_id\nORDER BY a.product_id, b.product_id;"
+      "solution": "SELECT a.product_name AS p1, b.product_name AS p2\nFROM products a\nJOIN products b ON a.category=b.category AND a.product_id<b.product_id\nORDER BY a.product_id, b.product_id;",
+      "columns": [
+        "p1",
+        "p2"
+      ],
+      "explanation": "Pair different products in one category. Put the smaller product ID first to avoid reversed pairs.",
+      "constraint": "Return each pair once, with the lower product ID first."
     },
     {
       "id": 31,
@@ -521,7 +1614,13 @@
       "topic": "Advanced SQL",
       "title": "Find all employees who earn more than Rahul.",
       "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
-      "solution": "SELECT emp_name, salary\nFROM employees\nWHERE salary>(SELECT salary\nFROM employees\nWHERE emp_id=2)\nORDER BY salary DESC, emp_id;"
+      "solution": "SELECT emp_name, salary\nFROM employees\nWHERE salary>(SELECT salary\nFROM employees\nWHERE emp_id=2)\nORDER BY salary DESC, emp_id;",
+      "columns": [
+        "emp_name",
+        "salary"
+      ],
+      "explanation": "Compare each salary against the single salary belonging to Rahul, employee 2.",
+      "constraint": "Rahul is employee 2."
     },
     {
       "id": 32,
@@ -529,7 +1628,13 @@
       "topic": "Advanced SQL",
       "title": "Find employees with the third-highest distinct salary without windows.",
       "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
-      "solution": "SELECT emp_name, salary\nFROM employees\nWHERE salary=(SELECT DISTINCT salary\nFROM employees\nORDER BY salary DESC\nLIMIT 1 OFFSET 2)\nORDER BY emp_id;"
+      "solution": "SELECT emp_name, salary\nFROM employees\nWHERE salary=(SELECT DISTINCT salary\nFROM employees\nORDER BY salary DESC\nLIMIT 1 OFFSET 2)\nORDER BY emp_id;",
+      "columns": [
+        "emp_name",
+        "salary"
+      ],
+      "explanation": "Sort unique salaries from highest to lowest and skip two levels. Keep everyone tied on the third.",
+      "constraint": "Include everyone tied at the third pay level."
     },
     {
       "id": 33,
@@ -537,7 +1642,13 @@
       "topic": "Advanced SQL",
       "title": "Find highest priced product in each category using a correlated subquery.",
       "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
-      "solution": "SELECT p.product_name, p.price\nFROM products p\nWHERE p.price=(SELECT MAX(q.price)\nFROM products q\nWHERE q.category=p.category)\nORDER BY p.product_id;"
+      "solution": "SELECT p.product_name, p.price\nFROM products p\nWHERE p.price=(SELECT MAX(q.price)\nFROM products q\nWHERE q.category=p.category)\nORDER BY p.product_id;",
+      "columns": [
+        "product_name",
+        "price"
+      ],
+      "explanation": "Compare each price to the maximum calculated for that row’s category, keeping ties.",
+      "constraint": "Keep tied products."
     },
     {
       "id": 34,
@@ -545,7 +1656,11 @@
       "topic": "Advanced SQL",
       "title": "Find customers having loans but no successful loan repayment.",
       "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
-      "solution": "SELECT c.customer_name\nFROM customers c\nWHERE EXISTS (SELECT 1\nFROM loans l\nWHERE l.customer_id=c.customer_id) AND NOT EXISTS (SELECT 1\nFROM loans l\nJOIN payments p ON l.loan_id=p.loan_id\nWHERE l.customer_id=c.customer_id AND p.status='SUCCESS')\nORDER BY c.customer_id;"
+      "solution": "SELECT c.customer_name\nFROM customers c\nWHERE EXISTS (SELECT 1\nFROM loans l\nWHERE l.customer_id=c.customer_id) AND NOT EXISTS (SELECT 1\nFROM loans l\nJOIN payments p ON l.loan_id=p.loan_id\nWHERE l.customer_id=c.customer_id AND p.status='SUCCESS')\nORDER BY c.customer_id;",
+      "columns": [
+        "customer_name"
+      ],
+      "explanation": "Require at least one loan and exclude customers with any successful payment across all loans."
     },
     {
       "id": 35,
@@ -553,7 +1668,12 @@
       "topic": "Advanced SQL",
       "title": "Use CASE to count success and failure repayment records.",
       "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
-      "solution": "SELECT SUM(CASE WHEN status='SUCCESS' THEN 1 ELSE 0 END) AS successes, SUM(CASE WHEN\nstatus='FAILED' THEN 1 ELSE 0 END) AS failures\nFROM payments;"
+      "solution": "SELECT SUM(CASE WHEN status='SUCCESS' THEN 1 ELSE 0 END) AS successes, SUM(CASE WHEN\nstatus='FAILED' THEN 1 ELSE 0 END) AS failures\nFROM payments;",
+      "columns": [
+        "successes",
+        "failures"
+      ],
+      "explanation": "Turn each status into a one or zero flag and sum the two flags separately."
     },
     {
       "id": 36,
@@ -561,7 +1681,12 @@
       "topic": "Advanced SQL",
       "title": "Use a CTE to find customers whose total order value exceeds 1000 (all statuses).",
       "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
-      "solution": "WITH t AS (SELECT customer_id, SUM(total) AS total\nFROM orders\nGROUP BY customer_id) SELECT customer_id, total\nFROM t\nWHERE total>1000\nORDER BY customer_id;"
+      "solution": "WITH t AS (SELECT customer_id, SUM(total) AS total\nFROM orders\nGROUP BY customer_id) SELECT customer_id, total\nFROM t\nWHERE total>1000\nORDER BY customer_id;",
+      "columns": [
+        "customer_id",
+        "total"
+      ],
+      "explanation": "Total all orders by customer in a named step, then filter the resulting totals."
     },
     {
       "id": 37,
@@ -569,7 +1694,13 @@
       "topic": "Advanced SQL",
       "title": "Find top two distinct salary levels in each assigned department, including ties.",
       "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
-      "solution": "WITH r AS (SELECT dept_id, emp_name, salary, DENSE_RANK() OVER(PARTITION BY dept_id\nORDER BY salary DESC) AS dr\nFROM employees\nWHERE dept_id IS NOT NULL) SELECT dept_id, emp_name, salary\nFROM r\nWHERE dr<=2\nORDER BY dept_id, salary DESC, emp_name;"
+      "solution": "WITH r AS (SELECT dept_id, emp_name, salary, DENSE_RANK() OVER(PARTITION BY dept_id\nORDER BY salary DESC) AS dr\nFROM employees\nWHERE dept_id IS NOT NULL) SELECT dept_id, emp_name, salary\nFROM r\nWHERE dr<=2\nORDER BY dept_id, salary DESC, emp_name;",
+      "columns": [
+        "dept_id",
+        "emp_name",
+        "salary"
+      ],
+      "explanation": "Rank distinct salaries inside each assigned team. Keep ranks one and two with all ties."
     },
     {
       "id": 38,
@@ -577,7 +1708,13 @@
       "topic": "Advanced SQL",
       "title": "Calculate each employee salary difference from their department average (rounded).",
       "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
-      "solution": "SELECT emp_name, ROUND(salary-AVG(salary) OVER(PARTITION BY dept_id), 2) AS difference\nFROM employees\nORDER BY emp_id;"
+      "solution": "SELECT emp_name, ROUND(salary-AVG(salary) OVER(PARTITION BY dept_id), 2) AS difference\nFROM employees\nORDER BY emp_id;",
+      "columns": [
+        "emp_name",
+        "difference"
+      ],
+      "explanation": "Compute the department mean alongside each person, subtract it and round to two decimals. Include the unassigned group.",
+      "constraint": "Round to two decimals. Treat an unassigned department as a group."
     },
     {
       "id": 39,
@@ -585,7 +1722,13 @@
       "topic": "Advanced SQL",
       "title": "Get each customer's latest loan using applied date and ID.",
       "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
-      "solution": "WITH r AS (SELECT customer_id, loan_id, ROW_NUMBER() OVER(PARTITION BY customer_id\nORDER BY applied_on DESC, loan_id DESC) AS rn\nFROM loans) SELECT customer_id, loan_id\nFROM r\nWHERE rn=1\nORDER BY customer_id;"
+      "solution": "WITH r AS (SELECT customer_id, loan_id, ROW_NUMBER() OVER(PARTITION BY customer_id\nORDER BY applied_on DESC, loan_id DESC) AS rn\nFROM loans) SELECT customer_id, loan_id\nFROM r\nWHERE rn=1\nORDER BY customer_id;",
+      "columns": [
+        "customer_id",
+        "loan_id"
+      ],
+      "explanation": "Number loans newest first per customer. Prefer the higher loan ID on the same date.",
+      "constraint": "When dates match, choose the higher loan ID."
     },
     {
       "id": 40,
@@ -593,7 +1736,14 @@
       "topic": "Advanced SQL",
       "title": "Calculate cumulative successful credits by transaction date and ID.",
       "hint": "Break the problem into smaller result sets. A subquery or CTE can calculate the intermediate value before the final filter or ranking.",
-      "solution": "SELECT txn_id, amount, SUM(amount) OVER(ORDER BY txn_date, txn_id ROWS BETWEEN UNBOUNDED\nPRECEDING AND CURRENT ROW) AS running_credit\nFROM ledger\nWHERE status='SUCCESS' AND txn_type='CREDIT'\nORDER BY txn_date, txn_id;"
+      "solution": "SELECT txn_id, amount, SUM(amount) OVER(ORDER BY txn_date, txn_id ROWS BETWEEN UNBOUNDED\nPRECEDING AND CURRENT ROW) AS running_credit\nFROM ledger\nWHERE status='SUCCESS' AND txn_type='CREDIT'\nORDER BY txn_date, txn_id;",
+      "columns": [
+        "txn_id",
+        "amount",
+        "running_credit"
+      ],
+      "order": "transaction date, then txn_id ascending",
+      "explanation": "Filter to successful credits first. Add each amount to the sum of all preceding credits in date and ID order."
     },
     {
       "id": 41,
@@ -601,7 +1751,12 @@
       "topic": "QA validation",
       "title": "Identify all staged records that violate non-null email, positive salary or valid department.",
       "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
-      "solution": "SELECT s.stage_id\nFROM employee_stage s\nLEFT JOIN departments d ON s.dept_id=d.dept_id\nWHERE s.email IS NULL OR s.salary IS NULL OR s.salary<=0 OR s.dept_id IS NULL OR\nd.dept_id IS NULL\nORDER BY s.stage_id;"
+      "solution": "SELECT s.stage_id\nFROM employee_stage s\nLEFT JOIN departments d ON s.dept_id=d.dept_id\nWHERE s.email IS NULL OR s.salary IS NULL OR s.salary<=0 OR s.dept_id IS NULL OR\nd.dept_id IS NULL\nORDER BY s.stage_id;",
+      "columns": [
+        "stage_id"
+      ],
+      "explanation": "Keep staged records where any rule fails, including missing or unmatched department IDs.",
+      "constraint": "An absent department or salary is also invalid."
     },
     {
       "id": 42,
@@ -609,7 +1764,13 @@
       "topic": "QA validation",
       "title": "Return API rows with mismatched or missing totals for matched orders (NULL-safe).",
       "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
-      "solution": "SELECT a.event_id\nFROM api_audit a\nJOIN orders o ON a.order_id=o.order_id\nWHERE NOT(a.reported_total<=>o.total)\nORDER BY a.event_id;"
+      "solution": "SELECT a.event_id\nFROM api_audit a\nJOIN orders o ON a.order_id=o.order_id\nWHERE a.reported_total IS NOT o.total\nORDER BY a.event_id;",
+      "mysql": "SELECT a.event_id\nFROM api_audit a\nJOIN orders o ON a.order_id=o.order_id\nWHERE NOT(a.reported_total<=>o.total)\nORDER BY a.event_id;",
+      "columns": [
+        "event_id"
+      ],
+      "explanation": "Compare totals only for matched orders. SQLite IS NOT catches mismatches even when one total is NULL.",
+      "constraint": "Compare NULLs safely. MySQL’s <=> operator is unavailable in SQLite."
     },
     {
       "id": 43,
@@ -617,7 +1778,12 @@
       "topic": "QA validation",
       "title": "Find successful API requests whose order is missing.",
       "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
-      "solution": "SELECT a.event_id\nFROM api_audit a\nLEFT JOIN orders o ON a.order_id=o.order_id\nWHERE a.http_status BETWEEN 200 AND 299 AND o.order_id IS NULL\nORDER BY a.event_id;"
+      "solution": "SELECT a.event_id\nFROM api_audit a\nLEFT JOIN orders o ON a.order_id=o.order_id\nWHERE a.http_status BETWEEN 200 AND 299 AND o.order_id IS NULL\nORDER BY a.event_id;",
+      "columns": [
+        "event_id"
+      ],
+      "explanation": "Preserve successful API rows without a matching order. Success includes HTTP 200 through 299.",
+      "constraint": "Successful HTTP responses cover the 200–299 range."
     },
     {
       "id": 44,
@@ -625,7 +1791,13 @@
       "topic": "QA validation",
       "title": "Find orders with duplicate request audit events.",
       "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
-      "solution": "SELECT order_id, COUNT(*) AS hits\nFROM api_audit\nWHERE order_id IS NOT NULL\nGROUP BY order_id\nHAVING COUNT(*)>1\nORDER BY order_id;"
+      "solution": "SELECT order_id, COUNT(*) AS hits\nFROM api_audit\nWHERE order_id IS NOT NULL\nGROUP BY order_id\nHAVING COUNT(*)>1\nORDER BY order_id;",
+      "columns": [
+        "order_id",
+        "hits"
+      ],
+      "explanation": "Group non-missing order IDs and return counts above one.",
+      "constraint": "Ignore events without an order ID."
     },
     {
       "id": 45,
@@ -633,7 +1805,11 @@
       "topic": "QA validation",
       "title": "Find orders whose total differs from sum of line items, treating missing items as zero.",
       "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
-      "solution": "SELECT o.order_id\nFROM orders o\nLEFT JOIN order_items i ON o.order_id=i.order_id\nGROUP BY o.order_id, o.total\nHAVING o.total<>COALESCE(SUM(i.qty*i.unit_price), 0);"
+      "solution": "SELECT o.order_id\nFROM orders o\nLEFT JOIN order_items i ON o.order_id=i.order_id\nGROUP BY o.order_id, o.total\nHAVING o.total<>COALESCE(SUM(i.qty*i.unit_price), 0);",
+      "columns": [
+        "order_id"
+      ],
+      "explanation": "Calculate each order’s line sum. Treat an absent sum as zero and compare against its recorded total."
     },
     {
       "id": 46,
@@ -641,7 +1817,12 @@
       "topic": "QA validation",
       "title": "Find paid orders with insufficient successful payment sum.",
       "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
-      "solution": "WITH p AS (SELECT order_id, SUM(amount) AS paid\nFROM order_payments\nWHERE status='SUCCESS'\nGROUP BY order_id) SELECT o.order_id\nFROM orders o\nLEFT JOIN p ON o.order_id=p.order_id\nWHERE o.status='PAID' AND COALESCE(p.paid, 0)<o.total;"
+      "solution": "WITH p AS (SELECT order_id, SUM(amount) AS paid\nFROM order_payments\nWHERE status='SUCCESS'\nGROUP BY order_id) SELECT o.order_id\nFROM orders o\nLEFT JOIN p ON o.order_id=p.order_id\nWHERE o.status='PAID' AND COALESCE(p.paid, 0)<o.total;",
+      "columns": [
+        "order_id"
+      ],
+      "explanation": "Sum successful receipts before joining to paid orders. Treat missing receipts as zero.",
+      "constraint": "Count successful receipts only. Treat missing payments as zero."
     },
     {
       "id": 47,
@@ -649,7 +1830,11 @@
       "topic": "QA validation",
       "title": "Find orders with successful refund exceeding their stored total.",
       "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
-      "solution": "SELECT o.order_id\nFROM orders o\nJOIN refunds r ON o.order_id=r.order_id\nWHERE r.status='SUCCESS'\nGROUP BY o.order_id, o.total\nHAVING SUM(r.amount)>o.total;"
+      "solution": "SELECT o.order_id\nFROM orders o\nJOIN refunds r ON o.order_id=r.order_id\nWHERE r.status='SUCCESS'\nGROUP BY o.order_id, o.total\nHAVING SUM(r.amount)>o.total;",
+      "columns": [
+        "order_id"
+      ],
+      "explanation": "Sum successful refunds per order and compare with the full stored total."
     },
     {
       "id": 48,
@@ -657,7 +1842,12 @@
       "topic": "QA validation",
       "title": "Find accounts whose recorded balance violates the demo ledger equation.",
       "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
-      "solution": "WITH n AS (SELECT account_id, SUM(CASE WHEN txn_type='CREDIT' THEN amount WHEN\ntxn_type='DEBIT' THEN -amount ELSE 0 END) AS movement\nFROM ledger\nWHERE status='SUCCESS'\nGROUP BY account_id) SELECT a.account_id\nFROM accounts a\nLEFT JOIN n ON a.account_id=n.account_id\nWHERE a.balance<>a.opening_balance+COALESCE(n.movement, 0);"
+      "solution": "WITH n AS (SELECT account_id, SUM(CASE WHEN txn_type='CREDIT' THEN amount WHEN\ntxn_type='DEBIT' THEN -amount ELSE 0 END) AS movement\nFROM ledger\nWHERE status='SUCCESS'\nGROUP BY account_id) SELECT a.account_id\nFROM accounts a\nLEFT JOIN n ON a.account_id=n.account_id\nWHERE a.balance<>a.opening_balance+COALESCE(n.movement, 0);",
+      "columns": [
+        "account_id"
+      ],
+      "explanation": "Add successful credits and subtract successful debits from opening balance. Missing movement counts as zero.",
+      "constraint": "Expected balance equals opening balance plus successful credits minus successful debits."
     },
     {
       "id": 49,
@@ -665,7 +1855,12 @@
       "topic": "QA validation",
       "title": "Find closed accounts that have nonzero balances (review against actual close rules).",
       "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
-      "solution": "SELECT account_id,balance FROM accounts WHERE status='CLOSED' AND balance<>0;"
+      "solution": "SELECT account_id,balance FROM accounts WHERE status='CLOSED' AND balance<>0;",
+      "columns": [
+        "account_id",
+        "balance"
+      ],
+      "explanation": "Check only CLOSED accounts and keep every nonzero balance for policy review."
     },
     {
       "id": 50,
@@ -673,7 +1868,15 @@
       "topic": "QA validation",
       "title": "Produce a daily paid-order dashboard with count, total and average ticket.",
       "hint": "State the data-quality rule in plain English first. Then compare keys, totals, statuses or missing rows while treating NULL and duplicates deliberately.",
-      "solution": "SELECT order_date, COUNT(*) AS n, SUM(total) AS total, ROUND(AVG(total), 2) AS avg_ticket\nFROM orders\nWHERE status='PAID'\nGROUP BY order_date\nORDER BY order_date;"
+      "solution": "SELECT order_date, COUNT(*) AS n, SUM(total) AS total, ROUND(AVG(total), 2) AS avg_ticket\nFROM orders\nWHERE status='PAID'\nGROUP BY order_date\nORDER BY order_date;",
+      "columns": [
+        "order_date",
+        "n",
+        "total",
+        "avg_ticket"
+      ],
+      "explanation": "Group paid orders by day. Count orders, sum totals and round the mean ticket to two decimals.",
+      "constraint": "Report one row per paid order date. Round the mean ticket to two decimals."
     }
   ]
 }
